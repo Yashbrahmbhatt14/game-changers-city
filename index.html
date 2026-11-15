@@ -125,6 +125,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-o
 #tbGun{right:190px;bottom:24px;width:54px;height:54px}
 #tbAim{right:182px;bottom:98px;width:58px;height:58px;border-color:rgba(255,210,63,.8)!important}
 body.nfy{--nfy:60px}
+.runCard{border:1px solid #ffffff22;border-radius:12px;padding:10px 12px;margin:8px 0;background:#ffffff0c}.runCard h3{margin:0 0 4px;font-family:var(--f-display);font-weight:400;color:var(--gold,#ffd23f)}.runCard p{margin:2px 0}
+.runRes{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#3df5c41f;border:1px solid #3df5c466;margin-bottom:6px}.runRes b{font-family:var(--f-display);font-weight:400;font-size:18px}
 #clock{font-size:12px;color:#e9e1f5;background:#000a;border-radius:6px;padding:2px 8px;font-weight:600;letter-spacing:.5px}
 #labels{clip-path:polygon(calc(250px + env(safe-area-inset-left,0px)) 0,100% 0,100% 100%,0 100%,0 260px,calc(250px + env(safe-area-inset-left,0px)) 260px)}
 .introBox{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;width:min(720px,100%)}
@@ -240,6 +242,7 @@ kbd{font-family:var(--f-ui);font-weight:700;background:#ffffff1c;border:1px soli
     <div class="btnrow"><button class="btn primary" id="playBtn">PLAY</button></div>
     <div class="btnrow">
       <button class="btn" id="helpBtn">HOW TO PLAY</button>
+      <button class="btn mint" id="miniBtn">MINI GAMES</button>
       <button class="btn" id="storyBtn">TGC STORY</button>
       <button class="btn" id="cheatsBtn">CHEAT CODES</button>
       <button class="btn" id="newBtn" hidden>NEW GAME</button>
@@ -393,6 +396,7 @@ kbd{font-family:var(--f-ui);font-weight:700;background:#ffffff1c;border:1px soli
       <button class="btn primary" id="resumeBtn">RESUME</button>
       <button class="btn mint" id="tasksBtn">STORY TASKS</button>
       <button class="btn" id="garageBtn">MY GARAGE</button>
+      <button class="btn" id="pMini">MINI GAMES</button>
       <button class="btn" id="voiceBtn">VOICES: ON</button>
       <button class="btn" id="pHelp">HOW TO PLAY</button>
       <button class="btn" id="pCheats">CHEATS</button>
@@ -960,9 +964,9 @@ const playerShirt=new THREE.MeshLambertMaterial({map:shirtTex});
 const HEROES=[
   {id:'yash',name:'TGC YASH',call:'Yash Bhai',role:'OWNER OF TGC',desc:'The owner and founder of TGC. Black jacket, gold watch, sharp style. Brotherhood first, always.',o:{shirt:'#141418',inner:'#f2f2f2',sleeves:'long',pants:'#1f2a44',skin:'#c68642',hair:'#141414',hairStyle:'quiff',beard:true,shoes:'#f2f2f2',sole:'#141418',watch:'#d4af37',belt:true,collar:true}},
   {id:'parth',name:'TGC PARTH',role:'FOUNDING MEMBER',desc:'Founding member and the brain of TGC. Calm, loyal, always three steps ahead.',o:{shirt:'#2f3e2a',inner:'#e8e2d8',sleeves:'long',pants:'#2d3142',skin:'#d9a066',hair:'#1b1b1b',hairStyle:'short',specs:true,shoes:'#3a2a1e',belt:true}},
-  {id:'snowy',name:'TGC SNOWY',role:'MAIN CREW · ICE COLD',desc:'Snowy never panics. Ice cold behind the wheel and in the sky.',o:{shirt:'#f4f6fa',inner:'#7cc6ff',sleeves:'long',pants:'#2b2a33',skin:'#e0ac69',hair:'#e8eef7',hairStyle:'spiky',shoes:'#ffffff',sole:'#7cc6ff',scarf:'#7cc6ff'}},
+  {id:'shahrukh',name:'TGC SHAHRUKH',role:'MAIN CREW · ICE COLD',desc:'Shahrukh never panics. Cool head, sharp style, and the best pilot in the crew.',o:{shirt:'#5a1220',inner:'#111114',sleeves:'long',pants:'#1a1a22',skin:'#c68642',hair:'#141414',hairStyle:'quiff',shoes:'#2a1a12',belt:true,collar:true}},
   {id:'sunny',name:'TGC SUNNY',role:'MAIN CREW · SPEED',desc:'Sunny lives for speed. If it has an engine, he pushes it to the limit.',o:{shirt:'#ffb000',inner:'#14141a',sleeves:'short',pants:'#14141a',skin:'#c68642',hair:'#1b1b1b',hairStyle:'cap',cap:'#14141a',shoes:'#ff3d7f',watch:'#14141a'}},
-  {id:'aditi',name:'TGC ADITI',role:'MAIN CREW · THE ACE',desc:'The ace of TGC. Sharp, fearless and unbeatable at badminton.',o:{female:true,shirt:'#0f766e',inner:'#ffffff',sleeves:'long',pants:'#1d1c22',skin:'#e0ac69',hair:'#1b1b1b',hairStyle:'pony',shoes:'#ffffff',sole:'#0f766e'}},
+  {id:'khushi',name:'TGC KHUSHI',role:'MAIN CREW · FUTURE LAWYER',desc:'Khushi is studying to be a lawyer. Black coat, sharp mind, and she never loses an argument.',o:{female:true,shirt:'#15151a',coat:true,coatCol:'#15151a',inner:'#ffffff',tie:'#ffffff',pants:'#15151a',sleeves:'long',skin:'#e0ac69',hair:'#1b1b1b',hairStyle:'pony',specs:true,shoes:'#15151a'}},
   {id:'maxi',name:'TGC MAXI',role:'CREW · THE MUSCLE',desc:'Trains every single day. The muscle of TGC and the boss of the race track.',o:{shirt:'#c1121f',sleeves:'none',muscle:true,pants:'#2b2a33',skin:'#a86b3c',hair:'#1b1b1b',hairStyle:'buzz',beard:true,shoes:'#1d1c22'}},
   {id:'kai',name:'KAI',role:'Street Ronin',desc:'Silver spiky hair, red bomber jacket. Born for chaos.',o:{shirt:'#d62839',inner:'#f2f2f2',sleeves:'long',pants:'#1d1c22',skin:'#e0ac69',hair:'#e8eef7',hairStyle:'spiky',shoes:'#f2f2f2',sole:'#d62839',anime:false,scarf:'#14081c'}},
   {id:'vice',name:'VICE',role:'Beach Boss',desc:'Hawaiian shirt, shades, khaki shorts. Owns the strip.',o:{shirtMat:playerShirt,sleeves:'short',pants:'#d9cfb8',shorts:true,skin:'#d9a066',hair:'#3b2416',hairStyle:'short',shoes:'#f2f2f2',shades:true}},
@@ -2213,6 +2217,8 @@ const VENUES=[
   {id:'cricket',name:'TGC Cricket Stadium',x:CR.x,z:CR.z+CR.R+46,col:'#3df5c4'},
   {id:'football',name:'TGC Football Stadium',x:FB.x,z:FB.z-FB.L-44,col:'#ff3d7f'},
   {id:'badminton',name:'TGC Badminton Arena',x:BD.x,z:BD.z-17,col:'#ffd23f'},
+  {id:'vrun',name:'TGC Village Run',x:-44,z:icx(3)-13,col:'#8ac926'},
+  {id:'mdash',name:'TGC Metro Dash',x:-44,z:icx(3)+13,col:'#7cc6ff'},
 ];
 const crowdList=[],crowdCols=['#ff3d7f','#3df5c4','#ffd23f','#2e86ab','#ffffff','#e94f37','#7c5cff','#14081c','#f6ae2d'];
 function addCrowd(x,y,z,ry){if(crowdList.length<(isTouch?2600:7000))crowdList.push([x,y,z,ry])}
@@ -2292,7 +2298,7 @@ function readPress(){const a1=!!(mouse.down||K.KeyJ||TB.fire),a2=!!(mouse.rdown|
 const ballGeo=new THREE.SphereGeometry(1,14,10);
 let sport=null;
 const DIFF=['easy','medium','hard'];
-function openSportMenu(v){state='sportmenu';sportVenue=v;const el=$('#sportMenu');$('#smTitle').textContent=v.name;
+function openSportMenu(v){if(RUNINFO[v.id]){sportVenue=v;openMiniGames(null);return}state='sportmenu';sportVenue=v;const el=$('#sportMenu');$('#smTitle').textContent=v.name;
   const modes=v.id==='cricket'?[['bat','BATTING'],['bowl','BOWLING']]:[['play','PLAY MATCH']];
   const rewards={badminton:[2000,6000,15000],cricket:[3000,8000,20000],football:[5000,15000,40000]}[v.id];
   $('#smBody').innerHTML=(v.id==='badminton'?'<p>First to 11 points. Move with the stick or WASD, press HIT when the shuttle reaches you. Hold forward for a drop shot, back for a deep clear, and HIT high shuttles to smash.</p>':
@@ -2306,8 +2312,8 @@ function startSport(id,mode,diff){
   initAudio();show(null);state='sport';$('#hud').classList.add('sporting');$('#sportHud').hidden=false;player.h.root.visible=false;
   if(player.car)exitCar(true);
   for(const p of peds)p.h.root.visible=false;
-  sport=id==='badminton'?newBadminton(diff):id==='cricket'?newCricket(mode,diff):newFootball(diff);sport.id=id;sport.diff=diff;
-  crowdOn();cheer(false);
+  sport=RUNINFO[id]?newRunner(id,diff):id==='badminton'?newBadminton(diff):id==='cricket'?newCricket(mode,diff):newFootball(diff);sport.id=id;sport.diff=diff;
+  if(!RUNINFO[id]){crowdOn();cheer(false)}
 }
 function endSport(result,reward){
   const s=sport;if(!s)return;
@@ -2329,6 +2335,175 @@ function venueCheck(){
   if(state!=='play'||player.car)return;
   for(const v of VENUES){const inside=d2(v.x,v.z,player.x,player.z)<2.4*2.4;if(inside&&giverLock!=='venue:'+v.id){giverLock='venue:'+v.id;openSportMenu(v);return}if(!inside&&giverLock==='venue:'+v.id)giverLock=null}
 }
+// ---------- v6: endless runners (TGC Village Run, TGC Metro Dash) ----------
+const RUN={hi:{},c:{}};try{RUN.hi=JSON.parse(localStorage.getItem('tgc-run-hi')||'{}')}catch(e){}
+const RUNINFO={
+  vrun:{name:'TGC Village Run',theme:'village',tag:'Run through the village. A wild bull is right behind you!',how:'Swipe left or right to change lane, up to jump, down to slide. At a wall, swipe towards the open side to turn. Keyboard: arrows or W A S D.'},
+  mdash:{name:'TGC Metro Dash',theme:'metro',tag:'Dash down the metro tracks. Dodge the trains, the guard is chasing you!',how:'Swipe left or right to change track, up to jump barriers, down to slide under gates. Keyboard: arrows or W A S D.'},
+};
+const swipe={on:false,id:0,x:0,y:0,q:[]};
+addEventListener('touchstart',e=>{if(state!=='sport'||!sport||!sport.runner)return;const t=e.changedTouches[0];if(e.target&&e.target.closest&&e.target.closest('.tb,#topbar,#stick'))return;swipe.on=true;swipe.id=t.identifier;swipe.x=t.clientX;swipe.y=t.clientY},{passive:true});
+addEventListener('touchmove',e=>{if(!swipe.on)return;for(const t of e.changedTouches){if(t.identifier!==swipe.id)continue;const dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;if(Math.hypot(dx,dy)>24){swipe.q.push(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'));swipe.on=false}}},{passive:true});
+addEventListener('touchend',()=>{swipe.on=false},{passive:true});
+addEventListener('keydown',e=>{if(state!=='sport'||!sport||!sport.runner||e.repeat)return;const d={KeyA:'L',ArrowLeft:'L',KeyD:'R',ArrowRight:'R',KeyW:'U',ArrowUp:'U',Space:'U',KeyS:'D',ArrowDown:'D'}[e.code];if(d){swipe.q.push(d);e.preventDefault()}});
+function runCache(k,f){return RUN.c[k]||(RUN.c[k]=f())}
+function openMiniGames(res){state='sportmenu';$('#smTitle').textContent='TGC Mini Games';
+  const card=id=>{const I=RUNINFO[id];return`<div class="runCard"><h3>${I.name}</h3><p>${I.tag}</p><p class="small">${I.how}</p><p class="small">Best score: <b>${(RUN.hi[id]||0).toLocaleString()}</b></p><div class="smRow"><b>RUN</b>${DIFF.map((d,i)=>`<button class="btn" data-run="${id}:${i}">${d.toUpperCase()}<small>cash ×${i+1}</small></button>`).join('')}</div></div>`};
+  $('#smBody').innerHTML=(res?`<div class="runRes"><b>${res.title}</b><span>Score ${res.score.toLocaleString()} · ${res.coins} coins · ${res.dist} m</span><span>${res.best?'NEW BEST SCORE! ':''}You earned ${fmtMoney(res.cash)}</span></div>`:'')+(res&&res.id==='mdash'?card('mdash')+card('vrun'):card('vrun')+card('mdash'));
+  $('#smBody').querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.run.split(':');startSport(id,'play',+i)});
+  show('sportMenu');if(pointerLocked&&document.exitPointerLock)document.exitPointerLock()}
+function newRunner(id,diff){
+  const I=RUNINFO[id],V=I.theme==='village',OX=7000,OZ=V?7000:7700,LW=2.3,SPAN=240;
+  const root=new THREE.Group();root.position.set(OX,0,OZ);scene.add(root);
+  const mk=(geo,mat,x,y,z,par)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x||0,y||0,z||0);(par||root).add(m);return m};
+  const G=(k,f)=>runCache(k,f);
+  // ----- ground -----
+  const gtex=G('gt'+id,()=>{const t=canvasTex(256,256,(g,W,H)=>{
+    if(V){g.fillStyle='#5aa04a';g.fillRect(0,0,W,H);for(let i=0;i<1800;i++){g.fillStyle=Math.random()<0.5?'#66ad55':'#4c8f3f';g.fillRect(Math.random()*W,Math.random()*H,3,3)}
+      g.fillStyle='#b58a5a';g.fillRect(W*0.5-34,0,68,H);for(let i=0;i<900;i++){g.fillStyle=Math.random()<0.5?'#c29a69':'#a37a4c';g.fillRect(W*0.5-34+Math.random()*68,Math.random()*H,3,2)}
+      g.fillStyle='rgba(90,60,30,.35)';for(const x of[-11.5,11.5])g.fillRect(W*0.5+x-1,0,2,H)}
+    else{g.fillStyle='#4a4750';g.fillRect(0,0,W,H);for(let i=0;i<2400;i++){g.fillStyle=Math.random()<0.5?'#56535d':'#3d3a43';g.fillRect(Math.random()*W,Math.random()*H,3,3)}
+      for(const lx of[-21,0,21]){const cx=W*0.5+lx;g.fillStyle='#5a4028';for(let y=0;y<H;y+=32)g.fillRect(cx-9,y+6,18,9);g.fillStyle='#c9ccd4';g.fillRect(cx-6.5,0,2,H);g.fillRect(cx+4.5,0,2,H)}}
+  },true);t.repeat.set(1,SPAN/28);return t});
+  const ground=mk(new THREE.PlaneGeometry(28,SPAN),new THREE.MeshLambertMaterial({map:gtex}),0,0,-SPAN/2+24);ground.rotation.x=-Math.PI/2;
+  const far=mk(new THREE.PlaneGeometry(260,SPAN),M(V?'#5aa04a':'#2f2d36'),0,-0.02,-SPAN/2+24);far.rotation.x=-Math.PI/2;
+  // ----- scenery (recycled) -----
+  const props=[];
+  const mats=G('m'+id,()=>V?{wall:M('#d9b98a'),roof:M('#8a6a3a'),trunk:M('#6b4a2a'),leaf:M('#3f8f3a'),leaf2:M('#58a84a'),hay:M('#e0b84a'),stone:M('#9a958c'),wood:M('#7a5230'),red:M('#c8102e'),white:M('#f2efe6'),dark:M('#2b2018'),water:new THREE.MeshPhongMaterial({color:0x3f7fa8,shininess:90}),saff:M('#ff9a1f'),cow:M('#efe9dc'),cowb:M('#3a2a1e')}
+    :{wall:M('#6f7280'),pillar:M('#8c8f9a'),plat:M('#b9bcc4'),roof:M('#3a3944'),yellow:M('#ffd23f'),red:M('#e8213a'),white:M('#f2f2f2'),dark:M('#1d1c22'),tr1:M('#2e86ab'),tr2:M('#e94f37'),tr3:M('#3df5c4'),glass:new THREE.MeshPhongMaterial({color:0x14202e,shininess:100,specular:0xaabbcc}),steel:M('#c9ccd4'),ad:new THREE.MeshBasicMaterial({map:fasciaTex('#ff3d7f')}),bl:M('#3c4a66'),bl2:M('#5a4a66')});
+  function prop(kind,side){const g=new THREE.Group();const m=mats;
+    if(V){if(kind===0){mk(new THREE.BoxGeometry(5,2.6,4.4),m.wall,0,1.3,0,g);const r=mk(new THREE.ConeGeometry(4.4,2.4,4),m.roof,0,3.8,0,g);r.rotation.y=Math.PI/4;mk(new THREE.BoxGeometry(1,1.8,0.1),m.dark,-side*2.52,0.9,0.4,g).rotation.y=Math.PI/2}
+      else if(kind===1){mk(new THREE.CylinderGeometry(0.28,0.4,3.2,7),m.trunk,0,1.6,0,g);mk(new THREE.SphereGeometry(2.1,9,7),m.leaf,0,4.3,0,g);mk(new THREE.SphereGeometry(1.5,8,6),m.leaf2,0.9,5.2,0.4,g)}
+      else if(kind===2){mk(new THREE.ConeGeometry(1.7,2.6,10),m.hay,0,1.3,0,g);mk(new THREE.ConeGeometry(1.2,1.8,10),m.hay,2.4,0.9,0.8,g)}
+      else if(kind===3){mk(new THREE.CylinderGeometry(1.1,1.1,0.9,14),m.stone,0,0.45,0,g);for(const s of[-1,1])mk(new THREE.BoxGeometry(0.14,2.2,0.14),m.wood,s*0.95,1.5,0,g);mk(new THREE.BoxGeometry(2.1,0.14,0.14),m.wood,0,2.6,0,g)}
+      else if(kind===4){for(let i=0;i<4;i++)mk(new THREE.BoxGeometry(3-i*0.7,1.3,3-i*0.7),i%2?m.white:m.saff,0,0.65+i*1.3,0,g);mk(new THREE.ConeGeometry(0.5,1.4,8),m.saff,0,5.9,0,g);mk(new THREE.BoxGeometry(0.05,1.1,0.05),m.wood,0,7,0,g);mk(new THREE.BoxGeometry(0.7,0.4,0.03),m.red,0.36,7.3,0,g)}
+      else{mk(new THREE.CylinderGeometry(0.2,0.26,4.6,6),m.trunk,0,2.3,0,g);for(let i=0;i<6;i++){const l=mk(new THREE.BoxGeometry(0.5,0.06,2.4),m.leaf2,0,4.7,0,g);l.rotation.y=i*1.05;l.rotation.x=0.5;l.translateZ(1.1)}}}
+    else{if(kind===0){mk(new THREE.BoxGeometry(0.6,5,10),m.wall,0,2.5,0,g);mk(new THREE.BoxGeometry(0.1,1.3,7),m.ad,-side*0.36,2.4,0,g)}
+      else if(kind===1){mk(new THREE.BoxGeometry(0.8,7,0.8),m.pillar,0,3.5,0,g);mk(new THREE.BoxGeometry(2.4,0.5,1.2),m.pillar,-side*0.8,7,0,g)}
+      else if(kind===2){mk(new THREE.BoxGeometry(5,1.1,16),m.plat,side*1.2,0.55,0,g);mk(new THREE.BoxGeometry(0.3,0.06,16),m.yellow,-side*1.1,1.12,0,g);for(const z of[-6,6])mk(new THREE.BoxGeometry(0.3,3.2,0.3),m.steel,side*2,2.7,z,g);mk(new THREE.BoxGeometry(5.6,0.25,16.5),m.roof,side*1.2,4.4,0,g);mk(new THREE.BoxGeometry(2.4,0.7,0.1),new THREE.MeshBasicMaterial({map:signT('tgcm','TGC METRO','#14081c','#3df5c4')}),side*1.2,3.5,0,g).rotation.y=Math.PI/2}
+      else if(kind===3){mk(new THREE.CylinderGeometry(0.1,0.1,4.4,6),m.steel,0,2.2,0,g);mk(new THREE.BoxGeometry(0.5,1.1,0.3),m.dark,0,4.3,0,g);mk(new THREE.SphereGeometry(0.14,8,6),new THREE.MeshBasicMaterial({color:Math.random()<0.5?0x1aff6a:0xff2a3c}),0,4.5,0.17,g)}
+      else{const h=8+Math.random()*14;mk(new THREE.BoxGeometry(9,h,9),Math.random()<0.5?m.bl:m.bl2,side*7,h/2,0,g);for(let y=2;y<h-1;y+=2.6)mk(new THREE.BoxGeometry(0.1,1,6.5),new THREE.MeshBasicMaterial({color:0xffe9a8}),side*7-side*4.56,y,0,g)}}
+    root.add(g);return g}
+  {const order=V?[1,0,1,2,5,1,3,0,1,4,2,5]:[0,1,3,0,2,1,4,0,3,1,4,0];let k=0;
+    for(let z=20;z>-SPAN+20;z-=10)for(const side of[-1,1]){const kind=order[(k++)%order.length];const g=prop(kind,side);const off=V?(kind===1||kind===5?7+Math.random()*9:9+Math.random()*7):(kind===0?5.2:kind===1?6.2:kind===2?6.4:kind===3?4.6:7);
+      g.position.set(side*off,0,z+Math.random()*4);if(V&&kind===0)g.rotation.y=0;props.push(g)}}
+  if(V){const fm=mats.wood;for(const side of[-1,1])for(let i=0;i<2;i++){const f=mk(new THREE.BoxGeometry(0.1,0.1,SPAN),fm,side*4.7,0.5+i*0.4,-SPAN/2+24)}}
+  else{for(const side of[-1,1])mk(new THREE.BoxGeometry(0.25,0.9,SPAN),mats.plat,side*4.3,0.45,-SPAN/2+24)}
+  // ----- obstacle builders -----
+  const pools={};
+  function build(type){const g=new THREE.Group(),m=mats;
+    if(V){
+      if(type==='low'){const l=mk(new THREE.CylinderGeometry(0.36,0.36,2.1,10),m.trunk,0,0.36,0,g);l.rotation.z=Math.PI/2;for(const s of[-1,1])mk(new THREE.CircleGeometry(0.36,10),m.hay,s*1.051,0.36,0,g).rotation.y=s*Math.PI/2}
+      else if(type==='wlow'){const l=mk(new THREE.CylinderGeometry(0.4,0.4,7.6,10),m.trunk,0,0.4,0,g);l.rotation.z=Math.PI/2;mk(new THREE.SphereGeometry(0.7,7,5),m.leaf,3.2,0.5,0.3,g)}
+      else if(type==='pit'){const p=mk(new THREE.PlaneGeometry(2.1,2.6),m.water,0,0.03,0,g);p.rotation.x=-Math.PI/2}
+      else if(type==='high'||type==='whigh'){const w=type==='whigh'?7.4:2.1;for(const s of[-1,1])mk(new THREE.CylinderGeometry(0.07,0.07,2.4,6),m.hay,s*w/2,1.2,0,g);const b=mk(new THREE.CylinderGeometry(0.07,0.07,w+0.3,6),m.hay,0,1.55,0,g);b.rotation.z=Math.PI/2;for(let x=-w/2+0.3;x<w/2;x+=0.5)mk(new THREE.BoxGeometry(0.3,0.36,0.02),[m.red,m.saff,m.white,m.leaf2][Math.floor(Math.random()*4)],x,1.3,0,g)}
+      else if(type==='block'){if(Math.random()<0.5){mk(new THREE.BoxGeometry(1.9,0.9,2.6),m.wood,0,1.05,0,g);mk(new THREE.BoxGeometry(1.7,0.7,2.2),m.hay,0,1.8,0,g);for(const s of[-1,1]){const w=mk(new THREE.CylinderGeometry(0.6,0.6,0.14,12),m.dark,s*1.02,0.6,0,g);w.rotation.z=Math.PI/2}}
+        else{mk(new THREE.BoxGeometry(0.9,0.95,2.0),m.cow,0,1.15,0,g);mk(new THREE.BoxGeometry(0.5,0.5,0.6),m.cow,0,1.55,1.2,g);mk(new THREE.BoxGeometry(0.92,0.4,0.7),m.cowb,0,1.3,-0.3,g);for(const sx of[-0.3,0.3])for(const sz of[-0.75,0.75])mk(new THREE.BoxGeometry(0.16,0.7,0.16),m.cow,sx,0.35,sz,g);for(const s of[-1,1])mk(new THREE.ConeGeometry(0.05,0.3,6),m.white,s*0.2,1.9,1.3,g)}}
+      else if(type==='long'){for(let i=0;i<5;i++){mk(new THREE.CylinderGeometry(0.95,0.95,1.5,12),m.hay,0,0.95,-4+i*2,g).rotation.z=Math.PI/2;if(i%2===0)mk(new THREE.CylinderGeometry(0.85,0.85,1.4,12),m.hay,0,2.5,-4+i*2,g).rotation.z=Math.PI/2}}
+      else if(type==='junc'){mk(new THREE.BoxGeometry(34,7,1.4),m.stone,0,3.5,-2.5,g);for(let x=-15;x<=15;x+=5)mk(new THREE.BoxGeometry(1.6,1.2,1.6),m.saff,x,7.5,-2.5,g);const a=mk(new THREE.PlaneGeometry(5,2.4),new THREE.MeshBasicMaterial({map:signT('tl','<<  TURN','#14081c','#ffd23f')}),0,3.4,-1.75,g);g.userData.sign=a}
+    }else{
+      if(type==='low'||type==='wlow'){const w=type==='wlow'?7.4:2.0;const st=G('stripe',()=>canvasTex(64,16,(c)=>{for(let i=0;i<8;i++){c.fillStyle=i%2?'#f4f4f4':'#e8213a';c.fillRect(i*8,0,8,16)}},true));mk(new THREE.BoxGeometry(w,0.5,0.16),new THREE.MeshLambertMaterial({map:st}),0,0.62,0,g);for(const s of[-1,1])mk(new THREE.BoxGeometry(0.12,0.9,0.4),m.steel,s*(w/2-0.1),0.45,0,g)}
+      else if(type==='pit'){const p=mk(new THREE.BoxGeometry(1.8,0.5,1.0),m.yellow,0,0.25,0,g);mk(new THREE.BoxGeometry(1.8,0.1,1.0),m.dark,0,0.55,0,g)}
+      else if(type==='high'||type==='whigh'){const w=type==='whigh'?7.4:2.1;for(const s of[-1,1])mk(new THREE.BoxGeometry(0.16,2.7,0.16),m.steel,s*w/2,1.35,0,g);mk(new THREE.BoxGeometry(w+0.3,1.15,0.18),m.yellow,0,2.12,0,g);mk(new THREE.BoxGeometry(w*0.7,0.5,0.2),m.dark,0,2.12,0,g)}
+      else if(type==='block'){mk(new THREE.BoxGeometry(1.9,1.9,1.2),m.red,0,0.95,0,g);mk(new THREE.BoxGeometry(2.0,0.3,1.3),m.white,0,1.3,0,g);for(const s of[-0.55,0.55])mk(new THREE.CylinderGeometry(0.22,0.22,0.3,10),m.dark,s,1.0,0.7,g).rotation.x=Math.PI/2}
+      else if(type==='long'){const c=[m.tr1,m.tr2,m.tr3][Math.floor(Math.random()*3)];mk(new THREE.BoxGeometry(2.1,2.9,15.6),c,0,1.85,0,g);mk(new THREE.BoxGeometry(2.14,0.9,15),m.glass,0,2.3,0,g);mk(new THREE.BoxGeometry(2.16,0.14,15.7),m.white,0,1.45,0,g);mk(new THREE.BoxGeometry(1.7,1.0,0.1),m.glass,0,2.4,7.82,g);mk(new THREE.BoxGeometry(1.9,0.3,0.6),m.dark,0,0.35,7.6,g);for(const s of[-0.6,0.6])mk(new THREE.SphereGeometry(0.14,8,6),new THREE.MeshBasicMaterial({color:0xfff6c8}),s,1.0,7.85,g);mk(new THREE.BoxGeometry(1.4,0.3,0.06),new THREE.MeshBasicMaterial({map:signT('tgcl','TGC LINE','#14081c','#ffd23f')}),0,3.05,7.83,g)}
+    }
+    root.add(g);return g}
+  function take(type){const p=pools[type]||(pools[type]=[]);const g=p.pop()||build(type);g.visible=true;return g}
+  const obs=[];function freeOb(o){o.g.visible=false;(pools[o.type]||(pools[o.type]=[])).push(o.g)}
+  const lx=i=>(i-1)*LW;
+  function addOb(type,kind,lanes,z,len,mv){const g=take(type);g.position.set(lanes.length===3?0:lx(lanes[0]),0,z);obs.push({type,kind,lanes,z,len:len||0.5,g,mv:mv||0});return g}
+  // ----- coins + power-ups -----
+  const coinGeo=G('coing',()=>{const g=new THREE.CylinderGeometry(0.32,0.32,0.07,14);g.rotateX(Math.PI/2);return g});
+  const coinIM=new THREE.InstancedMesh(coinGeo,G('coinm',()=>new THREE.MeshPhongMaterial({color:0xffd23f,shininess:120,specular:0xffffff,emissive:0x664400})),90);root.add(coinIM);coinIM.frustumCulled=false;
+  const coins=[];const cd=new THREE.Object3D();
+  function addCoins(lane,z,n,arc){for(let i=0;i<n;i++){if(coins.length>=88)break;const t=n>1?i/(n-1):0;coins.push({x:lx(lane),y:0.9+(arc?Math.sin(t*Math.PI)*1.5:0),z:z-i*1.9})}}
+  const pus=[];const puMat={magnet:new THREE.MeshPhongMaterial({color:0xe8213a,shininess:100,emissive:0x440000}),shield:new THREE.MeshPhongMaterial({color:0x3fa8ff,transparent:true,opacity:0.75,shininess:120,emissive:0x0a2a55}),x2:new THREE.MeshPhongMaterial({color:0x3df5c4,shininess:120,emissive:0x0a4a3a})};
+  function addPU(lane,z){const kind=pick(['magnet','shield','x2']);const g=new THREE.Group();
+    if(kind==='magnet'){const t=mk(new THREE.TorusGeometry(0.34,0.12,8,16,Math.PI),puMat.magnet,0,0,0,g);for(const s of[-1,1])mk(new THREE.BoxGeometry(0.24,0.2,0.24),M('#f2f2f2'),s*0.34,-0.1,0,g)}
+    else if(kind==='shield')mk(new THREE.SphereGeometry(0.45,14,10),puMat.shield,0,0,0,g);
+    else{mk(new THREE.BoxGeometry(0.7,0.7,0.7),puMat.x2,0,0,0,g);mk(new THREE.PlaneGeometry(0.6,0.34),new THREE.MeshBasicMaterial({map:signT('x2','x2','#14081c','#3df5c4')}),0,0,0.36,g)}
+    g.position.set(lx(lane),1.1,z);root.add(g);pus.push({kind,g,lane,z})}
+  // ----- player + chaser -----
+  const P=makeAthlete(Object.assign({},HEROES[heroIdx].o));P.x=OX;P.z=OZ;P.a=Math.PI;P.spd=8;
+  const shieldFx=mk(new THREE.SphereGeometry(1.1,14,10),new THREE.MeshBasicMaterial({color:0x3fa8ff,transparent:true,opacity:0.22,depthWrite:false}),0,1,0);shieldFx.visible=false;
+  let chaser,chEnt=null;
+  if(V){chaser=new THREE.Group();const b=M('#2a1d16');mk(new THREE.BoxGeometry(1.1,1.1,2.2),b,0,1.2,0,chaser);mk(new THREE.BoxGeometry(0.75,0.7,0.8),b,0,1.5,-1.4,chaser);mk(new THREE.BoxGeometry(0.9,0.5,0.9),M('#3a2a20'),0,1.95,0.4,chaser);
+    for(const s of[-1,1]){const h=mk(new THREE.ConeGeometry(0.09,0.6,6),M('#efe9dc'),s*0.42,1.95,-1.5,chaser);h.rotation.z=-s*0.9;mk(new THREE.SphereGeometry(0.06,6,5),new THREE.MeshBasicMaterial({color:0xff2a2a}),s*0.2,1.62,-1.81,chaser)}
+    chaser.legs=[];for(const sx of[-0.36,0.36])for(const sz of[-0.8,0.8])chaser.legs.push(mk(new THREE.BoxGeometry(0.2,0.75,0.2),b,sx,0.37,sz,chaser));root.add(chaser)}
+  else{const h=makeHumanX({shirt:'#1d3557',pants:'#14141a',skin:'#c68642',hair:'#1b1b1b',hairStyle:'cap',cap:'#1d3557',sleeves:'short',lite:isTouch});chEnt={h,x:OX,z:OZ+3,a:Math.PI,spd:8,phase:0,seed:2,weapon:0};chaser=h.root}
+  // ----- state -----
+  const S={runner:true,labels:['','JUMP','SLIDE','',''],prev:{},t:0,dist:0,coinsN:0,score:0,lane:1,px:0,y:0,vy:0,slide:0,
+    speed:[10.5,12.5,14.5][diff],maxSp:[21,25,29][diff],acc:[0.16,0.2,0.25][diff],next:38,lastFree:1,mag:0,x2:0,shield:false,dead:0,chase:2.6,stumbleT:0,
+    turnIn:V?24:1e9,junc:null,whip:0,beat:0,bi:0,puIn:22,started:0};S.obs=obs;
+  function spawnRow(z){
+    if(S.junc)return 60;
+    if(V&&S.turnIn<=0){const dir=Math.random()<0.5?-1:1;const g=take('junc');g.position.set(0,0,z);const sg=g.userData.sign;if(sg){sg.material.map=dir<0?signT('tl','<<  TURN','#14081c','#ffd23f'):signT('tr','TURN  >>','#14081c','#ffd23f')}S.junc={g,z,dir};S.turnIn=26+Math.random()*16;return 60}
+    const r=Math.random();let free=clamp(S.lastFree+Math.floor(Math.random()*3)-1,0,2);
+    if(r<0.15){addOb('wlow','low',[0,1,2],z,0.5);addCoins(free,z+4,5,true)}
+    else if(r<0.28){addOb('whigh','high',[0,1,2],z,0.4);addCoins(free,z+3,4,false)}
+    else if(r<0.6){const a=[0,1,2].filter(l=>l!==free);const b=pick(a);addOb('block','block',[b],z,V?1.4:0.7);const c=a.find(l=>l!==b);const q=Math.random();if(q<0.35)addOb('low','low',[c],z,0.5);else if(q<0.6)addOb('high','high',[c],z,0.4);else if(q<0.75)addOb('pit','low',[c],z,V?1.3:0.5);addCoins(free,z+3,5,false)}
+    else if(r<0.82){for(const l of[0,1,2])if(l!==free)addOb('block','block',[l],z-(l*1.2),V?1.4:0.7);addCoins(free,z+5,6,false)}
+    else{const a=[0,1,2].filter(l=>l!==free);const n=Math.random()<0.45?2:1;for(let i=0;i<n;i++){const mv=!V&&Math.random()<0.4?9:0;addOb('long','block',[a[i]],z-8-(mv?26:0),V?5.2:7.9,mv)}addCoins(free,z,8,false);S.lastFree=free;return (V?26:32)}
+    S.lastFree=free;return Math.max(15,S.speed*1.05)}
+  function crash(why){if(S.dead)return;if(S.shield){S.shield=false;shieldFx.visible=false;addShake(0.4);sfx('clang');toast('Shield saved you!',1.2);return true}
+    S.dead=0.001;P.down=1;P.spd=0;S.chase=1.3;addShake(0.9);sfx('crash');sfx('fail');big(V?'CAUGHT!':'BUSTED!',why||'',"#ff3d7f");return false}
+  function finish(){const score=Math.floor(S.score),cash=Math.floor((S.coinsN*25+S.dist*3)*(diff+1));const best=score>(RUN.hi[id]||0);if(best){RUN.hi[id]=score;try{localStorage.setItem('tgc-run-hi',JSON.stringify(RUN.hi))}catch(e){}}
+    player.money+=cash;stats.runs=(stats.runs||0)+1;storyEvent('run',id,score>=1500?1:0);
+    endSport('quit',0);save();openMiniGames({id,title:I.name+' · '+DIFF[diff].toUpperCase(),score,coins:S.coinsN,dist:Math.floor(S.dist),cash,best})}
+  function runInput(){const out=[];while(swipe.q.length)out.push(swipe.q.shift());
+    const st=stick.active?{L:stick.x<-0.55,R:stick.x>0.55,U:stick.y<-0.55,D:stick.y>0.55}:{};const tb={U:TB.jump,D:TB.fire};
+    for(const d of['L','R','U','D']){const now=!!(st[d]||tb[d]);if(now&&!S.prev[d])out.push(d);S.prev[d]=now}return out}
+  S.update=function(dt){
+    S.t+=dt;
+    if(S.dead){S.dead+=dt;animEnt(P,dt);P.h.root.position.y=0;if(V){chaser.position.z+=(1.4-chaser.position.z)*Math.min(1,dt*4)}else{chEnt.z+=(OZ+1.2-chEnt.z)*Math.min(1,dt*4);chEnt.spd=0;animHuman(chEnt.h,chEnt,dt);chaser.position.set(P.x,0,chEnt.z)}
+      if(S.dead>1.9)finish();return}
+    S.speed=Math.min(S.maxSp,S.speed+S.acc*dt);const v=S.speed,dz=v*dt;S.dist+=dz;S.score+=dz*(S.x2>0?2:1);
+    // input
+    for(const d of runInput()){
+      if(S.junc&&S.junc.z>-20&&S.junc.z<-1.5&&(d==='L'||d==='R')){if((d==='L'?-1:1)===S.junc.dir){S.whip=S.junc.dir*1.35;S.junc.g.visible=false;(pools.junc||(pools.junc=[])).push(S.junc.g);S.junc=null;for(const o of obs.splice(0))freeOb(o);coins.length=0;S.next=30;S.lane=1;sfx('pass');floatText(P.x,2.4,P.z,'NICE TURN!','#ffd23f');S.score+=100}else{crash('Wrong way!')}continue}
+      if(d==='L'&&S.lane>0){S.lane--;if(AC&&!muted)tone(420,520,0.06,'sine',0.05)}else if(d==='R'&&S.lane<2){S.lane++;if(AC&&!muted)tone(520,420,0.06,'sine',0.05)}
+      else if(d==='U'&&S.y<=0.01){S.vy=10.4;S.slide=0;if(AC&&!muted)tone(380,760,0.12,'sine',0.07)}
+      else if(d==='D'){if(S.y>0.01)S.vy=-16;else{S.slide=0.75;if(AC&&!muted)noise(0.25,700,'bandpass',0.12)}}}
+    S.px+=(lx(S.lane)-S.px)*Math.min(1,dt*13);S.vy-=30*dt;S.y=Math.max(0,S.y+S.vy*dt);if(S.y===0&&S.vy<0)S.vy=0;if(S.slide>0)S.slide-=dt;
+    // world scroll
+    gtex.offset.y+=dz/28;
+    for(const g of props){g.position.z+=dz;if(g.position.z>26)g.position.z-=SPAN}
+    S.next-=dz;if(S.next<=0)S.next=spawnRow(-120);if(V)S.turnIn-=dt;
+    S.puIn-=dt;if(S.puIn<=0&&!S.junc){S.puIn=[26,30,34][diff]+Math.random()*10;addPU(Math.floor(Math.random()*3),-118)}
+    if(S.junc){const J=S.junc;J.z+=dz;J.g.position.z=J.z;if(J.z>-3.2){crash('You missed the turn!');if(!S.dead){J.g.visible=false;(pools.junc||(pools.junc=[])).push(J.g);S.junc=null}}}
+    const sliding=S.slide>0;
+    for(let i=obs.length-1;i>=0;i--){const o=obs[i];o.z+=dz+o.mv*dt;o.g.position.z=o.z;
+      if(o.z>16){freeOb(o);obs.splice(i,1);continue}
+      if(Math.abs(o.z)<o.len+0.35){let hitLane=o.lanes.length===3;if(!hitLane)for(const l of o.lanes)if(Math.abs(S.px-lx(l))<1.0)hitLane=true;
+        if(hitLane){const hit=o.kind==='block'?S.y<(o.type==='long'?3.2:2.0):o.kind==='low'?S.y<0.75:!sliding&&S.y<2.2;
+          if(hit){const saved=crash(o.kind==='low'?'Jump next time!':o.kind==='high'?'Slide next time!':V?'The bull got you!':'The guard got you!');if(saved){freeOb(o);obs.splice(i,1)}break}}}}
+    // coins
+    let n=0;for(let i=coins.length-1;i>=0;i--){const c=coins[i];c.z+=dz;if(S.mag>0&&c.z>-14&&c.z<3){c.x+=(S.px-c.x)*Math.min(1,dt*9);c.y+=(S.y+1-c.y)*Math.min(1,dt*9)}
+      if(c.z>6){coins.splice(i,1);continue}
+      if(Math.abs(c.z)<0.9&&Math.abs(c.x-S.px)<1.0&&Math.abs(c.y-(S.y+1))<1.3){coins.splice(i,1);S.coinsN++;S.score+=10*(S.x2>0?2:1);if(AC&&!muted)tone(1250,1700,0.07,'square',0.045);continue}}
+    for(const c of coins){cd.position.set(c.x,c.y,c.z);cd.rotation.y=S.t*5+c.z*0.3;cd.updateMatrix();coinIM.setMatrixAt(n++,cd.matrix)}coinIM.count=n;coinIM.instanceMatrix.needsUpdate=true;
+    for(let i=pus.length-1;i>=0;i--){const p=pus[i];p.z+=dz;p.g.position.z=p.z;p.g.rotation.y+=dt*3;p.g.position.y=1.1+Math.sin(S.t*4)*0.15;
+      if(p.z>8){root.remove(p.g);pus.splice(i,1);continue}
+      if(Math.abs(p.z)<1&&Math.abs(lx(p.lane)-S.px)<1.1){root.remove(p.g);pus.splice(i,1);sfx('pickup');if(p.kind==='magnet'){S.mag=9;toast('Coin magnet!',1.2)}else if(p.kind==='shield'){S.shield=true;shieldFx.visible=true;toast('Shield on!',1.2)}else{S.x2=10;toast('Double score!',1.2)}}}
+    if(S.mag>0)S.mag-=dt;if(S.x2>0)S.x2-=dt;
+    // player pose
+    P.x=OX+S.px;P.z=OZ;P.spd=Math.min(9,v*0.55);P.air=S.y>0.05;animEnt(P,dt);const r=P.h.root;r.position.y=sliding?0.28:S.y;r.rotation.x=sliding?1.15:0;r.rotation.z=(lx(S.lane)-S.px)*-0.12;
+    shieldFx.position.set(S.px,1+S.y,0);
+    // chaser falls back after the start, then stays just out of sight
+    S.chase+=((S.t<2.6?2.6:9.5)-S.chase)*Math.min(1,dt*1.2);
+    if(V){chaser.position.set(S.px*0.8,Math.abs(Math.sin(S.t*11))*0.12,S.chase);chaser.legs.forEach((l,i)=>l.rotation.x=Math.sin(S.t*14+(i%2?Math.PI:0))*0.7)}
+    else{chEnt.spd=8;chEnt.x=OX+S.px*0.8;chEnt.z=OZ+S.chase;animHuman(chEnt.h,chEnt,dt);chaser.position.set(chEnt.x,0,chEnt.z);chaser.rotation.y=Math.PI}
+    if(S.whip)S.whip*=Math.pow(0.0008,dt);if(Math.abs(S.whip)<0.004)S.whip=0;
+    // running beat
+    if(AC&&!muted){S.beat-=dt;if(S.beat<=0){S.beat=60/(V?132:148)/2;const i=S.bi++%8;if(i%2===0)tone(110,55,0.12,'sine',0.22,musicGain);if(i===4)noise(0.09,2200,'bandpass',0.14,musicGain);const bl=(V?[57,0,60,0,62,60,57,0]:[45,45,0,48,0,50,48,0])[i];if(bl)tone(mtof(bl),mtof(bl),0.1,V?'triangle':'sawtooth',0.06,musicGain)}}
+    const fx=(S.x2>0?' · x2 '+Math.ceil(S.x2)+'s':'')+(S.mag>0?' · MAGNET '+Math.ceil(S.mag)+'s':'')+(S.shield?' · SHIELD':'');
+    sportHud(I.name.toUpperCase()+' · '+DIFF[diff].toUpperCase(),`${Math.floor(S.score).toLocaleString()}  ·  ${S.coinsN} COINS`,(S.junc&&S.junc.z>-45?(S.junc.dir<0?'<<  SWIPE LEFT TO TURN':'SWIPE RIGHT TO TURN  >>'):Math.floor(S.dist)+' m · best '+(RUN.hi[id]||0).toLocaleString())+fx)};
+  S.cam=function(dt){const a=S.whip,ca=Math.cos(a),sa=Math.sin(a);const ox=S.px*0.55,oy=4.1+S.y*0.35,oz=7.6;camera.position.set(OX+S.px*0.45+sa*oz+(shake?rnd(-shake,shake)*0.3:0),oy,OZ+ca*oz);camera.lookAt(OX+S.px*0.5-sa*9,1.5+S.y*0.3,OZ-ca*9)};
+  S.cleanup=()=>{scene.remove(root);scene.remove(P.h.root);if(chEnt)scene.remove(chEnt.h.root);swipe.q.length=0};
+  toast(isTouch?'Swipe to move, jump and slide!':'Arrows or W A S D to move, jump and slide!',3);
+  spawnRow(-60);
+  return S}
 // ---------- BADMINTON ----------
 function newBadminton(diff){
   const bx=BD.x,bz=BD.z,HW=3.05,HL=6.7,NET=1.55;
@@ -2658,9 +2833,9 @@ const TASKS=[
   {id:'kirana',t:'Kirana Run',story:'Sharma Uncle at the kirana store has supported TGC since day one. Go and say hello.',goal:'Visit a Kirana store (KIRANA STORE sign)',where:()=>DOORS.find(d=>d.type==='kirana'),ev:'shop:kirana',reward:800},
   {id:'eat',t:'Chai Break',story:'Big days need fuel. TGC Sunny says the samosas here are legendary.',goal:'Buy food at a food shop',where:()=>DOORS.find(d=>d.type==='food'),ev:'buy',reward:600},
   {id:'gym',t:'Get Strong',story:'TGC Maxi trains at TGC Fitness every day. One session and your punches really land.',goal:'Do a training session at the gym',where:()=>DOORS.find(d=>d.type==='gym'),ev:'gym',reward:1200},
-  {id:'race',t:'Street Race',story:'A rival crew says TGC drivers are slow. TGC Snowy says prove them wrong.',goal:'Win the Street Race mission at TGC HQ',where:()=>GIVERS[0],check:()=>done.race>0,reward:2000},
+  {id:'race',t:'Street Race',story:'A rival crew says TGC drivers are slow. TGC Shahrukh says prove them wrong.',goal:'Win the Street Race mission at TGC HQ',where:()=>GIVERS[0],check:()=>done.race>0,reward:2000},
   {id:'fight',t:'Gully Fight',story:'The rival crew did not like losing. They are coming for the TGC crew. Protect the brotherhood.',goal:'Win the Street Fight mission at TGC HQ',where:()=>GIVERS[2],check:()=>done.fight>0,reward:3000},
-  {id:'badminton',t:'Sports Day',story:'TGC Sports City is open. TGC Aditi wants the crew to win something today.',goal:'Win a badminton match at TGC Badminton Arena',where:()=>VENUES[2],ev:'sportwin:badminton',reward:3000},
+  {id:'badminton',t:'Sports Day',story:'TGC Sports City is open. TGC Khushi wants the crew to win something today.',goal:'Win a badminton match at TGC Badminton Arena',where:()=>VENUES[2],ev:'sportwin:badminton',reward:3000},
   {id:'six',t:'Six Machine',story:'The whole city is watching the cricket. Give them a show.',goal:'Hit a SIX at TGC Cricket Stadium',where:()=>VENUES[0],ev:'six',reward:3500},
   {id:'goal',t:'Golden Goal',story:'TGC FC needs a striker. Show them what TGC is made of.',goal:'Score a goal at TGC Football Stadium',where:()=>VENUES[1],ev:'goal',reward:3500},
   {id:'mall',t:'Mall Day',story:'TGC Mall has a mega sale. The crew is meeting there.',goal:'Visit TGC Mall',where:()=>DOORS.find(d=>d.type==='mall'),ev:'shop:mall',reward:1500},
@@ -2668,9 +2843,10 @@ const TASKS=[
   {id:'sky',t:'Sky High',story:'Parth wants an aerial view of the city we built. Fly a helicopter above 30 metres.',goal:'Fly a helicopter above 30 m',where:()=>SPOTS[0],check:()=>player.car&&player.car.kind==='heli'&&player.car.y>30,reward:4000},
   {id:'buy',t:'Big Shopper',story:'Real bosses own their rides. Buy a car at TGC Motors or TGC Exclusive.',goal:'Buy any vehicle at TGC Motors',where:()=>SHOP_MARK,ev:'buycar',reward:5000},
   {id:'wanted',t:'Most Wanted',story:'The police chief wants TGC off the streets. Show him TGC cannot be caught.',goal:'Complete the Most Wanted mission at TGC HQ',where:()=>GIVERS[3],check:()=>done.escape>0,reward:8000},
-  {id:'snowy',t:"Snowy's Ice Cold Landing",story:'CRAZY TASK. TGC Snowy says only a true boss can land a helicopter on top of TGC HQ tower. Ice cold, no shaking.',goal:'Land a helicopter on the roof of TGC HQ tower',where:()=>SPOTS[0],check:heliOnHQ,reward:15000},
+  {id:'shahrukh',t:"Shahrukh's Sky Landing",story:'CRAZY TASK. TGC Shahrukh says only a true boss can land a helicopter on top of TGC HQ tower. Cool head, no shaking.',goal:'Land a helicopter on the roof of TGC HQ tower',where:()=>SPOTS[0],check:heliOnHQ,reward:15000},
   {id:'sunny',t:"Sunny's 300 Club",story:'CRAZY TASK. TGC Sunny lives for speed and says nobody in the crew can touch 300 km/h. Prove him wrong.',goal:'Reach 300 km/h in any car (TGC Exclusive hypercars can do it)',where:()=>EXCL.door,check:()=>!!(player.car&&!player.car.k.air&&Math.abs(player.car.speed)*3.6>=300),reward:20000},
-  {id:'aditi',t:"Aditi's Hard Match",story:'CRAZY TASK. TGC Aditi never loses at badminton. Beat the arena on HARD and earn her respect.',goal:'Win a badminton match on Hard',where:()=>VENUES[2],ev:'sportwin:badminton:2',reward:20000},
+  {id:'khushi',t:"Khushi's Case Files",story:'CRAZY TASK. TGC Khushi is studying to be a lawyer, and the court closes soon. Carry her case files down the metro line before time runs out.',goal:'Score 1,500 or more in TGC Metro Dash',where:()=>VENUES[4],ev:'run:mdash:1',reward:20000},
+  {id:'vrun',t:'Village Run',story:'The crew went back to the village for a festival, and a wild bull got loose. Run!',goal:'Play TGC Village Run (Sports City gate, or MINI GAMES in the menu)',where:()=>VENUES[3],ev:'run:vrun',reward:6000},
   {id:'parth',t:"Parth's Loyalty Test",story:'CRAZY TASK. Brotherhood means you never give up. TGC Parth wants you to survive a 5-star chase for 60 seconds.',goal:'Survive 60 seconds at 5 stars without getting wasted or busted',check:()=>{if(stars()>=5&&state==='play'){if(!story.s5){story.s5=gtime;toast('Loyalty test started. Survive 60 seconds!',3)}return gtime-story.s5>=60}story.s5=0;return false},reward:30000},
   {id:'maxi',t:"Maxi's Grand Prix",story:'CRAZY TASK. TGC Maxi built the TGC Formula circuit north of the city. Win the Grand Prix on HARD against the whole crew.',goal:'Win the TGC Formula race on Hard',where:()=>F1.join,ev:'f1win:2',reward:40000},
   {id:'legend',t:'Brotherhood Forever',story:'Final test, Yash Bhai. Win the big football match on HARD and the whole city will know: TGC is family.',goal:'Win a football match on Hard',where:()=>VENUES[1],ev:'sportwin:football:2',reward:50000},
@@ -2682,7 +2858,7 @@ function completeTask(){const T=curTask();if(!T)return;player.money+=T.reward;st
   setTimeout(()=>{if(N&&state==='play')toast('New task: '+N.t+'. '+N.goal,5);else if(!N)big('STORY COMPLETE','TGC forever. Brotherhood, loyalty, trust, faith.','#ffd23f')},3000)}
 function storyTick(){const T=curTask();if(T&&T.check&&T.check())completeTask();if(job&&inside&&inside.door===job.target){player.money+=job.reward;big('DELIVERED','+'+fmtMoney(job.reward),'#3df5c4');sfx('cash');job=null;save()}}
 function storyTarget(){if(job)return job.target;const T=curTask();return T&&T.where?T.where():null}
-function bossTalk(){const T=curTask();const me=callMe();if(T&&T.id==='meet'){showDialog(BOSS.name,`Welcome back, ${me}! The whole crew is here. Snowy, Sunny, Aditi and Maxi are waiting for your orders. This city is ours, and every member has a crazy task for you. First, get some wheels.`,[{t:'Let us go!',f:()=>storyEvent('boss')}],{pitch:0.9,rate:0.98})}
+function bossTalk(){const T=curTask();const me=callMe();if(T&&T.id==='meet'){showDialog(BOSS.name,`Welcome back, ${me}! The whole crew is here. Shahrukh, Sunny, Khushi and Maxi are waiting for your orders. This city is ours, and every member has a crazy task for you. First, get some wheels.`,[{t:'Let us go!',f:()=>storyEvent('boss')}],{pitch:0.9,rate:0.98})}
   else{const lines=T?[`${me}, your task: ${T.t}. ${T.story}`]:['You did it all. TGC forever. Brotherhood, loyalty, trust and faith.'];showDialog(BOSS.name,lines[0],[{t:'Got it'}],{pitch:0.9,rate:0.98})}}
 function openTasks(){$('#taskBody').innerHTML=TASKS.map((T,i)=>`<div class="taskRow ${i<story.i?'done':i===story.i?'cur':''}"><b>${i+1}. ${T.t}</b><small>${i<=story.i?T.story:'Locked'}</small><span>${i<story.i?'✓ DONE':i===story.i?T.goal:''}</span><em>${fmtMoney(T.reward)}</em></div>`).join('');show('tasks')}
 
@@ -2749,7 +2925,7 @@ const ICONS={
 };
 function svgI(n){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[n]||ICONS.dot)+'</svg>'}
 function setBtn(id,icon,label){const b=typeof id==='string'?document.getElementById(id):id;if(!b)return;const key=icon+'|'+label;if(b.dataset.ic===key)return;b.dataset.ic=key;b.innerHTML=svgI(icon)+(label?'<span>'+label+'</span>':'');b.setAttribute('aria-label',label||icon)}
-function iconForLabel(L){L=(L||'').toUpperCase();if(/SHOOT|HIT|BOWL|SMASH|FIRE|SWING/.test(L))return'target';if(/PASS|TACKLE/.test(L))return'pass';if(/THROUGH|LOFT|UP/.test(L))return'up';if(/SPRINT|RUN/.test(L))return'run';if(/QUIT|EXIT|LEAVE/.test(L))return'exit';if(/KICK/.test(L))return'kick';return'dot'}
+function iconForLabel(L){L=(L||'').toUpperCase();if(/SHOOT|HIT|BOWL|SMASH|FIRE|SWING/.test(L))return'target';if(/PASS|TACKLE/.test(L))return'pass';if(/THROUGH|LOFT|UP/.test(L))return'up';if(/SPRINT|RUN/.test(L))return'run';if(/QUIT|EXIT|LEAVE/.test(L))return'exit';if(/JUMP/.test(L))return'jump';if(/SLIDE/.test(L))return'down';if(/KICK/.test(L))return'kick';return'dot'}
 function touchButtons(){
   const c=player.car,av=c&&c.k.air;
   $('#rotHint').hidden=!((state==='play'||state==='sport')&&VH>VW);
@@ -2893,12 +3069,12 @@ function exoRows(atShop){const g=player.garage||[];return'<h3>TGC Exclusive hype
 const CREW=[
   {id:'parth',name:'TGC Parth',tag:'FOUNDING MEMBER',giver:true,o:{shirt:'#2f3e2a',inner:'#e8e2d8',sleeves:'long',pants:'#2d3142',skin:'#d9a066',hair:'#1b1b1b',hairStyle:'short',specs:true,shoes:'#3a2a1e',belt:true},
     lines:['I was there on day one when TGC started. Brotherhood, loyalty, trust and faith. That is our rule, Yash Bhai.','The crew trusts you completely. Lead us and this city is ours.','Every member of TGC has a story. Talk to them, they will give you their own crazy tasks.']},
-  {id:'snowy',name:'TGC Snowy',tag:'MAIN CREW · ICE COLD',o:{shirt:'#f4f6fa',inner:'#7cc6ff',sleeves:'long',pants:'#2b2a33',skin:'#e0ac69',hair:'#e8eef7',hairStyle:'spiky',shoes:'#ffffff',sole:'#7cc6ff',scarf:'#7cc6ff'},
-    lines:['They call me Snowy because I never panic. Ice cold, every time.','My crazy task for you: land a helicopter on top of TGC HQ tower. No shaking.','Bhai, a real boss stays calm when the whole city is on fire.']},
+  {id:'shahrukh',name:'TGC Shahrukh',tag:'MAIN CREW · ICE COLD',o:{shirt:'#5a1220',inner:'#111114',sleeves:'long',pants:'#1a1a22',skin:'#c68642',hair:'#141414',hairStyle:'quiff',shoes:'#2a1a12',belt:true,collar:true},
+    lines:['I am Shahrukh. I never panic, Bhai. Cool head, every time.','My crazy task for you: land a helicopter on top of TGC HQ tower. No shaking.','A real boss stays calm when the whole city is on fire.']},
   {id:'sunny',name:'TGC Sunny',tag:'MAIN CREW · SPEED',o:{shirt:'#ffb000',inner:'#14141a',sleeves:'short',pants:'#14141a',skin:'#c68642',hair:'#1b1b1b',hairStyle:'cap',cap:'#14141a',shoes:'#ff3d7f',watch:'#14141a'},
     lines:['Speed is life, Bhai. If it has an engine, I will push it to the limit.','My crazy task: touch 300 km/h. Only TGC Exclusive cars can really do it.','Have you seen the TGC Formula circuit up north? I live there.']},
-  {id:'aditi',name:'TGC Aditi',tag:'MAIN CREW · THE ACE',o:{female:true,shirt:'#0f766e',inner:'#ffffff',sleeves:'long',pants:'#1d1c22',skin:'#e0ac69',hair:'#1b1b1b',hairStyle:'pony',shoes:'#ffffff',sole:'#0f766e'},voice:{female:true,pitch:1.15},
-    lines:['I am the ace of TGC. Nobody beats me at badminton.','My crazy task: win the badminton arena on HARD. Then we talk.','Loyalty means showing up for the crew, every single time.']},
+  {id:'khushi',name:'TGC Khushi',tag:'MAIN CREW · FUTURE LAWYER',o:{female:true,shirt:'#15151a',coat:true,coatCol:'#15151a',inner:'#ffffff',tie:'#ffffff',pants:'#15151a',sleeves:'long',skin:'#e0ac69',hair:'#1b1b1b',hairStyle:'pony',specs:true,shoes:'#15151a'},voice:{female:true,pitch:1.15},
+    lines:['I am Khushi. I am studying law, and one day I will fight every case for TGC. And win.','My crazy task: my case files must reach court on time. Score 1,500 in TGC Metro Dash.','Objection! Nobody talks badly about the crew while I am here.','Loyalty is my first law. Trust is my second.']},
   {id:'maxi',name:'TGC Maxi',tag:'CREW · THE MUSCLE',o:{shirt:'#c1121f',sleeves:'none',muscle:true,pants:'#2b2a33',skin:'#a86b3c',hair:'#1b1b1b',hairStyle:'buzz',beard:true,shoes:'#1d1c22'},voice:{pitch:0.82},
     lines:['I train every day, Bhai. The muscle of TGC.','I built the TGC Formula circuit north of the city. Beat me there on HARD.','Nobody touches the crew while I am around.']},
   {id:'yash',name:'TGC Yash',tag:'OWNER OF TGC',o:{shirt:'#141418',inner:'#f2f2f2',sleeves:'long',pants:'#1f2a44',skin:'#c68642',hair:'#141414',hairStyle:'quiff',beard:true,shoes:'#f2f2f2',sole:'#141418',watch:'#d4af37',belt:true,collar:true},
@@ -2938,8 +3114,8 @@ function callMe(){const H=HEROES[heroIdx]||{};return H.call||H.name||'Bhai'}
 const INTRO=[
   {k:'A TGC PRODUCTION',h:'WELCOME TO TGC',p:'TGC, The Game Changers, is not just a group. It is a bond. Brotherhood, loyalty, trust and faith. That is what holds us together.'},
   {k:'THE OWNER',h:'TGC YASH',p:'This city was built by TGC Yash, the owner of TGC, together with the TGC core crew. We made it so that our friends and close ones can come in, play and enjoy it together.'},
-  {k:'THE CORE CREW',h:'THE BROTHERHOOD',p:'TGC Parth, our founding member. TGC Snowy, TGC Sunny and TGC Aditi, the main crew. TGC Seal, HM, DM and SM. And the whole TGC family: Maxi, Maddie, Aru, Ekkar, Akaza, Anni, Anuj, BNL Anmol, Hasan, Tarshan, Itlex, Jicks, Kratos, Mafia, Mohit, Rahul, Sadik and Sarkar.'},
-  {k:'THE CITY',h:'CRAZY THINGS HAPPEN HERE',p:'A football stadium, a cricket ground, a badminton arena and the TGC Formula race track. Shops, a mall, TGC Club, and TGC Exclusive with hypercars nobody can steal. The crew has crazy, hard tasks waiting for you.'},
+  {k:'THE CORE CREW',h:'THE BROTHERHOOD',p:'TGC Parth, our founding member. TGC Shahrukh, TGC Sunny and TGC Khushi, the main crew. TGC Seal, HM, DM and SM. And the whole TGC family: Maxi, Maddie, Aru, Ekkar, Akaza, Anni, Anuj, BNL Anmol, Hasan, Tarshan, Itlex, Jicks, Kratos, Mafia, Mohit, Rahul, Sadik and Sarkar.'},
+  {k:'THE CITY',h:'CRAZY THINGS HAPPEN HERE',p:'A football stadium, a cricket ground, a badminton arena, the TGC Formula race track, and two endless runners: TGC Village Run and TGC Metro Dash. Shops, a mall, TGC Club, and TGC Exclusive with hypercars nobody can steal. The crew has crazy, hard tasks waiting for you.'},
   {k:'WHAT IS NEXT',h:'MULTIPLAYER IS COMING',p:'Multiplayer is coming very soon. New features arrive day by day, and the TGC crew keeps making every part of the city better. Now go. The crew is waiting for you at TGC HQ.'},
 ];
 let introI=0,introDone=null;
@@ -2991,7 +3167,7 @@ function cricketUpgrade(){const R0=CR.R;
 // ---------- v5: TGC Formula circuit ----------
 const F1={W:14,pts:[],sv:[],tan:[],curv:[],N:0,grid:new Map(),bbox:[0,0,0,0],gap:new Set(),join:{x:168,z:-36,name:'TGC FORMULA'},race:null,lock:false,lights:[]};
 const RACE_REW=[[8000,4000,2000],[20000,9000,4000],[50000,22000,10000]];
-const RIVALS=[{n:'TGC Snowy',c:'#7cc6ff'},{n:'TGC Sunny',c:'#ffb000'},{n:'TGC Aditi',c:'#0f766e'},{n:'TGC Maxi',c:'#c1121f'},{n:'TGC Seal',c:'#7c5cff'}];
+const RIVALS=[{n:'TGC Shahrukh',c:'#8a1c30'},{n:'TGC Sunny',c:'#ffb000'},{n:'TGC Khushi',c:'#e8e8ee'},{n:'TGC Maxi',c:'#c1121f'},{n:'TGC Seal',c:'#7c5cff'}];
 function crPt(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t,f=(a,b,c,d)=>0.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);return[f(p0[0],p1[0],p2[0],p3[0]),f(p0[1],p1[1],p2[1],p3[1])]}
 function circuitLayout(){
   const ctrl=[[250,-70],[380,-70],[425,-84],[442,-128],[425,-185],[370,-214],[312,-200],[282,-160],[240,-150],[205,-196],[140,-222],[84,-198],[66,-136],[92,-88],[150,-70]];
@@ -3064,7 +3240,7 @@ function trackWalls(c){const F=F1;if(!F.N||c.k.air||c.k.water||c.x<F.bbox[0]||c.
   else if(c.onTrk===false&&ad<wo&&ad>wi-1){c.x+=v[0]*s*(wo-ad);c.z+=v[1]*s*(wo-ad);const vn=-(c.vx*v[0]*s+c.vz*v[1]*s);if(vn>0){c.vx+=v[0]*s*vn*1.5;c.vz+=v[1]*s*vn*1.5}}}
 // race
 function openRaceMenu(){state='sportmenu';$('#smTitle').textContent='TGC Formula Grand Prix';
-  $('#smBody').innerHTML='<p>3 laps against the TGC crew: Snowy, Sunny, Aditi, Maxi and Seal. Wait for the five red lights to go out, then GO! Stay inside the walls. Phones: arrow pads to steer, GAS and BRAKE. Keyboard: W A S D.</p><div class="smRow"><b>RACE</b>'+DIFF.map((d,i)=>`<button class="btn" data-rc="${i}">${d.toUpperCase()}<small>win $${RACE_REW[i][0]/1000}K</small></button>`).join('')+'</div>';
+  $('#smBody').innerHTML='<p>3 laps against the TGC crew: Shahrukh, Sunny, Khushi, Maxi and Seal. Wait for the five red lights to go out, then GO! Stay inside the walls. Phones: arrow pads to steer, GAS and BRAKE. Keyboard: W A S D.</p><div class="smRow"><b>RACE</b>'+DIFF.map((d,i)=>`<button class="btn" data-rc="${i}">${d.toUpperCase()}<small>win $${RACE_REW[i][0]/1000}K</small></button>`).join('')+'</div>';
   $('#smBody').querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{show(null);state='play';startRace(+b.dataset.rc)});show('sportMenu');if(pointerLocked&&document.exitPointerLock)document.exitPointerLock()}
 function slotPose(k){const N=F1.N,i=(N-5-k*5)%N,p=F1.pts[i],v=F1.sv[i],t=F1.tan[i],lat=k%2?-3:3;return{x:p[0]+v[0]*lat,z:p[1]+v[1]*lat,a:Math.atan2(t[0],t[1]),i}}
 function startRace(diff){if(mission){toast('Finish your mission first.',2);return}if(F1.race)endRace('quit');if(player.car)exitCar(true);
@@ -3119,7 +3295,7 @@ function initV5(){
   if(/netlify\.app$/i.test(location.hostname))document.body.classList.add('nfy');
   PR.cur=prCap();renderer.setPixelRatio(PR.cur);resize();
   const pb=$('#playBtn').onclick;$('#playBtn').onclick=e=>{if(!introSeen()){goFullscreen();openIntro(()=>pb&&pb(e))}else pb&&pb(e)};
-  $('#storyBtn').onclick=()=>openIntro(null);$('#inNext').onclick=()=>{if(introI<INTRO.length-1){introI++;renderIntro()}else closeIntro()};$('#inSkip').onclick=closeIntro;
+  $('#storyBtn').onclick=()=>openIntro(null);$('#miniBtn').onclick=()=>{goFullscreen();initAudio();player.dance=false;player.act=null;startGame(false);openMiniGames(null)};$('#pMini').onclick=()=>{show(null);openMiniGames(null)};$('#inNext').onclick=()=>{if(introI<INTRO.length-1){introI++;renderIntro()}else closeIntro()};$('#inSkip').onclick=closeIntro;
 }
 let lastHeroV5=-1;
 function v5Tick(dt){
