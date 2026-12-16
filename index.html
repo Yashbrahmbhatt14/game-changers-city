@@ -1412,8 +1412,20 @@ function isFull(){return !!(document.fullscreenElement||document.webkitFullscree
 const isIOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 // ---------- v4: voices + dialogue ----------
 let voicesOn=true;
-function speak(text,o){o=o||{};try{if(!voicesOn||muted||!window.speechSynthesis)return;speechSynthesis.cancel();text=String(text).replace(/\bTGC\b/g,'T G C').replace(/\bYash\b/gi,'Yaash').replace(/\b(HM|DM|SM|BNL)\b/g,m=>m.split('').join(' ')).replace(/\bBhai\b/gi,'Bhaai');const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.pitch=o.pitch||1;u.rate=o.rate||1.02;u.volume=0.9;
-  const vs=speechSynthesis.getVoices();const want=vs.filter(v=>/en[-_](IN|GB|US)/i.test(v.lang));if(want.length){const f=o.female;const pickV=want.find(v=>f?/female|woman|zira|samantha|veena|heera|google uk english female/i.test(v.name):/male|man|david|daniel|rishi|ravi|google uk english male/i.test(v.name))||want[0];u.voice=pickV}
+// Voice picker: prefers the most natural-sounding voice the device has (Edge/Windows "Natural" and Google voices),
+// Indian English first, and never gives a male character a female voice (old check matched "female" as "male").
+const VOICE_CACHE={};
+function bestVoice(f){const key=f?'f':'m';const vs=window.speechSynthesis?speechSynthesis.getVoices():[];if(VOICE_CACHE[key]&&VOICE_CACHE.n===vs.length)return VOICE_CACHE[key];
+  let best=null,bs=-1e9;for(const v of vs){const n=v.name.toLowerCase(),l=(v.lang||'').toLowerCase().replace('_','-');if(!l.startsWith('en'))continue;let sc=0;
+    if(/natural|neural|enhanced|premium/.test(n))sc+=60;if(/online/.test(n))sc+=20;if(/google/.test(n))sc+=15;
+    if(l==='en-in')sc+=25;else if(l==='en-gb'||l==='en-us')sc+=8;
+    const isF=/female|woman|zira|samantha|veena|heera|neerja|swara|aria|jenny|sonia|libby|hazel|susan|karen|moira|tessa|fiona|emma|ava|michelle/.test(n);
+    const isM=!isF&&/(^|[^e])male|\bman\b|david|daniel|rishi|ravi|prabhat|madhur|guy|ryan|george|aaron|arthur|thomas|christopher|eric|andrew|brian/.test(n);
+    if(f?isF:isM)sc+=35;else if(f?isM:isF)sc-=50;
+    if(sc>bs){bs=sc;best=v}}
+  VOICE_CACHE[key]=best;VOICE_CACHE.n=vs.length;return best}
+function speak(text,o){o=o||{};try{if(!voicesOn||muted||!window.speechSynthesis)return;speechSynthesis.cancel();text=String(text).replace(/\bTGC\b/g,'T G C').replace(/\bYash\b/gi,'Yaash').replace(/\b(HM|DM|SM|BNL)\b/g,m=>m.split('').join(' ')).replace(/\bBhai\b/gi,'Bhaai');const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.pitch=o.pitch||1;u.rate=o.rate||0.97;u.volume=0.9;
+  const pickV=bestVoice(!!o.female);if(pickV){u.voice=pickV;u.lang=pickV.lang}
   speechSynthesis.speak(u)}catch(e){}}
 let dlg=null;
 function showDialog(name,text,opts,voice){dlg={name,opts:opts||[]};$('#dlgName').textContent=name;$('#dlgText').textContent=text;
