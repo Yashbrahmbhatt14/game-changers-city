@@ -408,6 +408,8 @@ kbd{font-family:var(--f-ui);font-weight:700;background:#ffffff1c;border:1px soli
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/GLTFLoader.js"></script>
+<script src="js/SkeletonUtils.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -1015,7 +1017,7 @@ function makeHuman(o){
   const gun=new THREE.Mesh(HG.gun,M('#15151a'));gun.position.y=-0.36;eR.add(gun);gun.visible=false;
   const tube=new THREE.Mesh(HG.tube,M('#4a5a30'));tube.position.y=-0.32;eR.add(tube);tube.visible=false;
   scene.add(root);
-  return{root,hips,torso,head,aL,eL,aR,eR,lL,kL,lR,kR,gun,tube};
+  return{root,hips,torso,head,aL,eL,aR,eR,lL,kL,lR,kR,gun,tube,o};
 }
 
 function animHuman(h,s,dt){
@@ -1047,6 +1049,7 @@ function animHuman(h,s,dt){
   Lr(h.torso,'x',tX);Lr(h.torso,'y',tY);Lr(h.head,'x',headX);
   h.hips.position.y+=(hy-h.hips.position.y)*k;
   h.root.rotation.x+=(rootX-h.root.rotation.x)*Math.min(1,dt*8);
+  if(charsReady&&!h.sk&&!h.noSkin)skinHuman(h);if(h.sk)skinTick(h,s,dt,sp,down);
 }
 
 // ---------- cars ----------
@@ -1441,6 +1444,55 @@ function makeHumanX(o){const h=makeHuman(o);
   if(o.scale)h.root.scale.setScalar(o.scale);
   if(o.stoop)h.torso.rotation.x=o.stoop;h.stoop=o.stoop||0;
   return h}
+// ---------- v5: real animated characters (Quaternius, CC0 licence) ----------
+// Each human keeps its old box skeleton as an invisible "logic" rig; a real 3D model is
+// attached on top and plays proper animations (idle, walk, run, jump, punch, shoot, sit).
+const CHAR_M=['Casual_Male','Casual2_Male','Casual3_Male','Worker_Male'],CHAR_F=['Casual_Female','Casual2_Female','Casual3_Female'];
+const CHAR_TPL={};var charsReady=false;
+function loadChars(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;const ld=new THREE.GLTFLoader();
+  const names=[...CHAR_M,...CHAR_F,'Suit_Male','Suit_Female'];let left=names.length;
+  const done=()=>{if(--left===0&&Object.keys(CHAR_TPL).length)charsReady=true};
+  for(const n of names)ld.load('models/chars/'+n+'.gltf',g=>{try{const sc=g.scene;sc.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(sc);
+    const ht=b.max.y-b.min.y;if(ht>0)CHAR_TPL[n]={scene:sc,clips:g.animations,scale:1.78/ht,minY:b.min.y}}catch(e){}done()},undefined,done)}
+function pickTpl(o){const f=!!o.female||!!o.dress;let n;
+  if(o.tie||o.coat||o.collar)n=f?'Suit_Female':'Suit_Male';
+  else{const L=f?CHAR_F:CHAR_M;let hsh=0;const key=(o.shirt||'')+(o.pants||'')+(o.hair||'')+(o.skin||'');for(let i=0;i<key.length;i++)hsh=(hsh*31+key.charCodeAt(i))|0;n=L[Math.abs(hsh)%L.length]}
+  return CHAR_TPL[n]||CHAR_TPL[f?'Casual_Female':'Casual_Male']||Object.values(CHAR_TPL)[0]}
+const skinMatCache=new Map();
+function skinMat(base,col,shine){const key=base.uuid+(col||'')+(shine?1:0);let m=skinMatCache.get(key);if(m)return m;
+  m=new THREE.MeshStandardMaterial({color:col?new THREE.Color(col):base.color.clone(),roughness:shine?0.45:0.78,metalness:0,skinning:true});
+  if(base.map)m.map=base.map;skinMatCache.set(key,m);return m}
+function skinHuman(h){const o=h.o||{};const T=pickTpl(o);if(!T){h.noSkin=true;return}
+  const model=THREE.SkeletonUtils.clone(T.scene);
+  const recol={Skin:o.skin||'#c68642',Shirt:o.shirt,Pants:o.shorts?null:o.pants,Hair:o.hair,Belt:o.pants?shadeHex(o.pants,-0.25):null};
+  model.traverse(m=>{if(!m.isMesh)return;const mats=Array.isArray(m.material)?m.material:[m.material];
+    const nm=mats.map(b=>skinMat(b,recol[b.name]||null,b.name==='Face'));m.material=Array.isArray(m.material)?nm:nm[0];
+    m.castShadow=SHADOWS&&!o.lite;m.frustumCulled=false});
+  const wrap=new THREE.Group();model.scale.setScalar(T.scale);model.position.y=-T.minY*T.scale;wrap.add(model);
+  // hide the old box body (keep weapons visible)
+  h.root.traverse(m=>{if(m.isMesh&&m!==h.gun&&m!==h.tube&&!(h.gun&&h.gun.children.includes(m)))m.visible=false});
+  h.root.add(wrap);
+  const mixer=new THREE.AnimationMixer(model),A={};
+  for(const c of T.clips)A[c.name]=mixer.clipAction(c);
+  for(const k of['Jump','SitDown','SwordSlash','RecieveHit','Shoot_OneHanded']){if(A[k]){A[k].setLoop(THREE.LoopOnce);A[k].clampWhenFinished=true}}
+  h.sk={mixer,A,cur:null,wrap};skinPlay(h,'Idle',0)}
+function skinPlay(h,name,fade){const S=h.sk;const a=S.A[name]||S.A.Idle;if(!a||S.cur===a)return;a.reset();a.setEffectiveWeight(1);a.play();
+  if(S.cur)S.cur.crossFadeTo(a,fade==null?0.18:fade,false);S.cur=a}
+function skinTick(h,s,dt,sp,down){const S=h.sk;let clip='Idle',ts=1;
+  if(s.seated)clip='SitDown';
+  else if(down)clip='Idle';
+  else if(s.act==='punch'||s.act==='kick')clip='SwordSlash',ts=1.6;
+  else if(s.act==='hit')clip='RecieveHit';
+  else if(s.air)clip='Jump';
+  else if(s.dance)clip='Victory';
+  else if(s.aim>0&&s.weapon>0)clip=sp>0.15?'Walk':'Shoot_OneHanded';
+  else if(sp>3.2)clip='Run',ts=clamp(sp/6,0.7,1.6);
+  else if(sp>0.15)clip='Walk',ts=clamp(sp/1.7,0.6,1.5);
+  skinPlay(h,clip);S.cur&&(S.cur.timeScale=ts);
+  // keep the model upright on the ground; the box rig's lying-down tilt is applied to the root already
+  S.wrap.position.y=s.seated?-0.35:0;
+  S.mixer.update(dt)}
+loadChars();
 // ---------- v4: footsteps, speed feel, crash feel ----------
 let lastStep=0;
 function footsteps(){if(!AC||muted||state!=='play'||player.car||player.air||player.spd<0.5)return;const k=Math.floor(player.phase/Math.PI);if(k!==lastStep){lastStep=k;noise(0.05,player.spd>6?520:380,'lowpass',player.spd>6?0.32:0.2)}}
@@ -1501,7 +1553,7 @@ let heli=null,mission=null,giverLock=null,sprayLock=false,deathT=0,deathKind='',
 const cheats={god:false,nitro:false,chaos:0,disco:false,moon:false,giant:false};
 const stats={ko:0,cars:0,maxStars:0,time:0};
 const done={race:0,rampage:0,fight:0,escape:0};
-const START={x:HQ.x0+BS/2,z:HQ.z0+BS-2};
+const START={x:HQ.x0+BS/2+2.5,z:HQ.z0+BS-2};
 const player={x:START.x,z:START.z,y:0,vy:0,a:Math.PI,hp:100,armor:0,car:null,money:0,ammo:[1,0,0,0,0,0],w:0,cool:0,spd:0,phase:0,act:null,actT:0,actDur:0,side:1,combo:0,comboT:0,aim:0,air:false,down:0,dead:false,seed:1.3,bustT:0,weapon:0,hitDone:true,pendingKind:null};
 let heroIdx=0;try{const hi=+(localStorage.getItem('tgc-hero5')||0);if(hi>=0&&hi<HEROES.length)heroIdx=hi}catch(e){}
 player.h=makeHero(HEROES[heroIdx].o);
