@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-o
 #xhair.on::before,#xhair.on::after{background:#ff3d5a}
 #aimMark{position:absolute;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:16px solid #ff3d5a;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 0 #000)}
 #camBtn{position:absolute;pointer-events:auto;left:calc(62px + env(safe-area-inset-left,0px));top:calc(12px + env(safe-area-inset-top,0px));height:42px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:#000a;color:var(--text);font-family:var(--f-display);font-size:12px}
-.sporting #taskHud,.sporting #fullBtn,.sporting #mini,.sporting #stats,.sporting #mission,.sporting #gps,.sporting #xhair,.sporting #keys,.sporting #camBtn,.sporting #aimMark{display:none!important}
+.sporting #taskHud,.sporting #fullBtn,.sporting #mini,.sporting #stats,.sporting #mission,.sporting #gps,.sporting #xhair,.sporting #keys,.sporting #camBtn,.sporting #aimMark,.sporting #labels{display:none!important}
 #sportHud{position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));text-align:center;pointer-events:none;background:#000b;border:1px solid var(--line);border-bottom:3px solid var(--pink);border-radius:10px;padding:6px 16px;max-width:92vw}
 #spTitle{font-family:var(--f-display);font-size:12px;color:var(--mint);letter-spacing:1px}#spScore{font-family:var(--f-display);font-size:22px;color:#fff;font-variant-numeric:tabular-nums}#spInfo{font-size:13px;color:var(--dim)}
 .smRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}.smRow b{font-family:var(--f-display);font-weight:400;min-width:110px;color:var(--sodium)}.smRow .btn small{display:block;font-family:var(--f-ui);font-size:11px;color:var(--dim)}
@@ -2380,6 +2380,7 @@ let sportVenue=null;
 // Frees GPU memory for a finished mini-game track (shapes + textures). Without this every replay leaked ~170 shapes and caused lag.
 function freeTree(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();const ms=m.material?(Array.isArray(m.material)?m.material:[m.material]):[];for(const x of ms)for(const t of['map','emissiveMap','alphaMap'])if(x[t]&&x[t].dispose)x[t].dispose()})}
 function startSport(id,mode,diff){
+  toastQ.length=0;toastT=0;toastEl.style.opacity=0;
   initAudio();show(null);state='sport';$('#hud').classList.add('sporting');$('#sportHud').hidden=false;player.h.root.visible=false;
   if(player.car)exitCar(true);
   for(const p of peds)p.h.root.visible=false;
@@ -2505,7 +2506,7 @@ function newRunner(id,diff){
   else{const h=makeHumanX({shirt:'#1d3557',pants:'#14141a',skin:'#c68642',hair:'#1b1b1b',hairStyle:'cap',cap:'#1d3557',sleeves:'short',lite:isTouch});chEnt={h,x:OX,z:OZ+3,a:Math.PI,spd:8,phase:0,seed:2,weapon:0};chaser=h.root}
   // ----- state -----
   const S={runner:true,labels:['','JUMP','SLIDE','',''],prev:{},t:0,dist:0,coinsN:0,score:0,lane:1,px:0,y:0,vy:0,slide:0,
-    speed:[10.5,12.5,14.5][diff],maxSp:[21,25,29][diff],acc:[0.16,0.2,0.25][diff],next:38,lastFree:1,mag:0,x2:0,shield:false,dead:0,chase:2.6,stumbleT:0,
+    speed:[10.5,12.5,14.5][diff],maxSp:[21,25,29][diff],acc:[0.16,0.2,0.25][diff],next:38,lastFree:1,mag:0,x2:0,shield:false,dead:0,chase:5.2,stumbleT:0,
     turnIn:V?24:1e9,junc:null,whip:0,beat:0,bi:0,puIn:22,started:0};S.obs=obs;
   function spawnRow(z){
     if(S.junc)return 60;
@@ -2562,7 +2563,7 @@ function newRunner(id,diff){
     P.x=OX+S.px;P.z=OZ;P.spd=Math.min(9,v*0.55);P.air=S.y>0.05;animEnt(P,dt);const r=P.h.root;r.position.y=sliding?0.28:S.y;r.rotation.x=sliding?1.15:0;r.rotation.z=(lx(S.lane)-S.px)*-0.12;
     shieldFx.position.set(S.px,1+S.y,0);
     // chaser falls back after the start, then stays just out of sight
-    S.chase+=((S.t<2.6?2.6:9.5)-S.chase)*Math.min(1,dt*1.2);
+    S.chase+=((S.t<2.2?5.2:15)-S.chase)*Math.min(1,dt*(S.t<2.2?1.2:2.2));if(V)chaser.visible=S.chase<7||S.dead>0;else chEnt.h.root.visible=S.chase<7||S.dead>0;
     if(V){chaser.position.set(S.px*0.8,Math.abs(Math.sin(S.t*11))*0.12,S.chase);chaser.legs.forEach((l,i)=>l.rotation.x=Math.sin(S.t*14+(i%2?Math.PI:0))*0.7)}
     else{chEnt.spd=8;chEnt.x=OX+S.px*0.8;chEnt.z=OZ+S.chase;animHuman(chEnt.h,chEnt,dt);chaser.position.set(chEnt.x,0,chEnt.z);chaser.rotation.y=Math.PI}
     if(S.whip)S.whip*=Math.pow(0.0008,dt);if(Math.abs(S.whip)<0.004)S.whip=0;
@@ -2570,8 +2571,9 @@ function newRunner(id,diff){
     if(AC&&!muted){S.beat-=dt;if(S.beat<=0){S.beat=60/(V?132:148)/2;const i=S.bi++%8;if(i%2===0)tone(110,55,0.12,'sine',0.22,musicGain);if(i===4)noise(0.09,2200,'bandpass',0.14,musicGain);const bl=(V?[57,0,60,0,62,60,57,0]:[45,45,0,48,0,50,48,0])[i];if(bl)tone(mtof(bl),mtof(bl),0.1,V?'triangle':'sawtooth',0.06,musicGain)}}
     const fx=(S.x2>0?' · x2 '+Math.ceil(S.x2)+'s':'')+(S.mag>0?' · MAGNET '+Math.ceil(S.mag)+'s':'')+(S.shield?' · SHIELD':'');
     sportHud(I.name.toUpperCase()+' · '+DIFF[diff].toUpperCase(),`${Math.floor(S.score).toLocaleString()}  ·  ${S.coinsN} COINS`,(S.junc&&S.junc.z>-45?(S.junc.dir<0?'<<  SWIPE LEFT TO TURN':'SWIPE RIGHT TO TURN  >>'):Math.floor(S.dist)+' m · best '+(RUN.hi[id]||0).toLocaleString())+fx)};
-  S.cam=function(dt){const a=S.whip,ca=Math.cos(a),sa=Math.sin(a);const ox=S.px*0.55,oy=4.1+S.y*0.35,oz=7.6;camera.position.set(OX+S.px*0.45+sa*oz+(shake?rnd(-shake,shake)*0.3:0),oy,OZ+ca*oz);camera.lookAt(OX+S.px*0.5-sa*9,1.5+S.y*0.3,OZ-ca*9)};
-  S.cleanup=()=>{scene.remove(root);freeTree(root);scene.remove(P.h.root);if(chEnt)scene.remove(chEnt.h.root);swipe.q.length=0};
+  S.cam=function(dt){const a=S.whip,ca=Math.cos(a),sa=Math.sin(a);const ox=S.px*0.55,oy=4.6+S.y*0.35,oz=8.2;camera.position.set(OX+S.px*0.45+sa*oz+(shake?rnd(-shake,shake)*0.3:0),oy,OZ+ca*oz);camera.lookAt(OX+S.px*0.5-sa*9,1.5+S.y*0.3,OZ-ca*9)};
+  const fogWas={c:scene.fog.color.getHex(),n:scene.fog.near,f:scene.fog.far};scene.fog.color.set(V?0xcfe8f5:0xb9c6d6);scene.fog.near=40;scene.fog.far=170;
+  S.cleanup=()=>{scene.fog.color.setHex(fogWas.c);scene.fog.near=fogWas.n;scene.fog.far=fogWas.f;scene.remove(root);freeTree(root);scene.remove(P.h.root);if(chEnt)scene.remove(chEnt.h.root);swipe.q.length=0};
   toast(isTouch?'Swipe to move, jump and slide!':'Arrows or W A S D to move, jump and slide!',3);
   spawnRow(-60);
   return S}
