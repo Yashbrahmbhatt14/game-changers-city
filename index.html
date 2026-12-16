@@ -1482,11 +1482,13 @@ function skinHuman(h){const o=h.o||{};const T=pickTpl(o);if(!T){h.noSkin=true;re
     m.castShadow=SHADOWS&&!o.lite;m.frustumCulled=false});
   const wrap=new THREE.Group();model.scale.setScalar(T.scale);model.position.y=-T.minY*T.scale;wrap.add(model);
   // hide the old box body (keep weapons visible)
-  h.root.traverse(m=>{if(m.isMesh&&m!==h.gun&&m!==h.tube&&!(h.gun&&h.gun.children.includes(m)))m.visible=false});
+  const props=h.eR?h.eR.children.filter(c=>c.userData&&c.userData.prop!==undefined):[];const keepVis=new Set();for(const pr of props)pr.traverse(m=>keepVis.add(m));
+  h.root.traverse(m=>{if(m.isMesh&&m!==h.gun&&m!==h.tube&&!keepVis.has(m)&&!(h.gun&&h.gun.children.includes(m)))m.visible=false});
   h.root.add(wrap);
   // put weapons in the model's right hand (they used to float on the hidden box arm)
   const fist=model.getObjectByName('FistR')||model.getObjectByName('Fist.R');
   if(fist){h.root.updateMatrixWorld(true);const vb=new THREE.Vector3(),vr=new THREE.Vector3();fist.getWorldScale(vb);h.root.getWorldScale(vr);const k=vr.x/vb.x;
+    for(const pr of props){const hand=pr.userData.prop;const y0=pr.position.y;fist.add(pr);pr.scale.setScalar(k);pr.rotation.set(Math.PI,0,0);pr.position.set(0,(hand?hand-y0:0)*k,0)}
     for(const w of[h.gun,h.tube]){if(!w)continue;fist.add(w);w.scale.setScalar(k);w.rotation.set(Math.PI,0,0);w.position.set(0,(w===h.tube?0.05:0.1)/k*k*0+0.08/vb.x*vr.x,0.04/vb.x*vr.x)}}
   const mixer=new THREE.AnimationMixer(model),A={};
   for(const c of T.clips)A[c.name]=mixer.clipAction(c);
@@ -2354,8 +2356,8 @@ function crowdOff(){if(crowdSrc){try{crowdSrc.s.stop()}catch(e){}crowdSrc=null}}
 function cheer(big){if(crowdSrc&&AC){const g=crowdSrc.g.gain;g.cancelScheduledValues(AC.currentTime);g.setValueAtTime(big?0.32:0.18,AC.currentTime);g.exponentialRampToValueAtTime(0.05,AC.currentTime+(big?4:2))}sfx('pass')}
 // ---------- athletes ----------
 function makeAthlete(o,racket,bat){const h=makeHuman(Object.assign({lite:isTouch,sleeves:'short'},o));
-  if(racket){const r=new THREE.Group();r.position.y=-0.36;h.eR.add(r);const hd=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.4,5),M('#222'));hd.position.y=-0.2;r.add(hd);const ring=new THREE.Mesh(new THREE.TorusGeometry(0.12,0.012,5,16),M('#ff3d7f'));ring.position.y=-0.52;r.add(ring);const str=new THREE.Mesh(new THREE.CircleGeometry(0.115,14),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.35,side:THREE.DoubleSide}));str.position.y=-0.52;r.add(str)}
-  if(bat){const b=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.85,0.05),M('#e8d2a0'));b.position.y=-0.75;h.eR.add(b);const hd=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.3,6),M('#222'));hd.position.y=-0.42;h.eR.add(hd)}
+  if(racket){const r=new THREE.Group();r.position.y=-0.36;r.userData.prop=0;h.eR.add(r);const hd=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.4,5),M('#222'));hd.position.y=-0.2;r.add(hd);const ring=new THREE.Mesh(new THREE.TorusGeometry(0.12,0.012,5,16),M('#ff3d7f'));ring.position.y=-0.52;r.add(ring);const str=new THREE.Mesh(new THREE.CircleGeometry(0.115,14),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.35,side:THREE.DoubleSide}));str.position.y=-0.52;r.add(str)}
+  if(bat){const b=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.85,0.05),M('#e8d2a0'));b.position.y=-0.75;b.userData.prop=-0.36;h.eR.add(b);const hd=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.3,6),M('#222'));hd.position.y=-0.42;hd.userData.prop=-0.36;h.eR.add(hd)}
   return{h,x:0,z:0,a:0,spd:0,phase:Math.random()*6,seed:Math.random()*10,act:null,actT:0,actDur:0.3,side:1,combo:0,weapon:0,aim:0,down:0,dead:false,air:false,dance:false}}
 function animEnt(e,dt){if(e.act){e.actT+=dt;if(e.actT>=e.actDur)e.act=null}animHuman(e.h,e,dt);e.h.root.position.set(e.x,0,e.z);e.h.root.rotation.y=e.a}
 function swing(e,kind){e.act=kind==='kick'?'kick':'punch';e.actT=0;e.actDur=kind==='kick'?0.45:(kind==='over'?0.42:0.3);e.combo=kind==='over'?2:0;e.side=-1}
@@ -2378,7 +2380,10 @@ function openSportMenu(v){if(RUNINFO[v.id]){sportVenue=v;openMiniGames(null);ret
   show('sportMenu');if(pointerLocked&&document.exitPointerLock)document.exitPointerLock()}
 let sportVenue=null;
 // Frees GPU memory for a finished mini-game track (shapes + textures). Without this every replay leaked ~170 shapes and caused lag.
-function freeTree(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();const ms=m.material?(Array.isArray(m.material)?m.material:[m.material]):[];for(const x of ms)for(const t of['map','emissiveMap','alphaMap'])if(x[t]&&x[t].dispose)x[t].dispose()})}
+function runKeep(){const k=new Set();const add=(v,d)=>{if(!v||d>2)return;if(v.isBufferGeometry||v.isTexture)k.add(v);else if(v.isMaterial){for(const t of['map','emissiveMap','alphaMap'])if(v[t])k.add(v[t])}else if(typeof v==='object'&&!v.isObject3D)for(const x of Object.values(v))add(x,d+1)};
+  if(typeof RUN!=='undefined'&&RUN.c)for(const v of Object.values(RUN.c))add(v,0);return k}
+// Shared pieces (cached for every run) are kept, so the next game starts instantly; one-time pieces are freed.
+function freeTree(o){const keep=runKeep();o.traverse(m=>{if(m.geometry&&!keep.has(m.geometry)&&!m.isSkinnedMesh)m.geometry.dispose();const ms=m.material?(Array.isArray(m.material)?m.material:[m.material]):[];for(const x of ms)for(const t of['map','emissiveMap','alphaMap'])if(x[t]&&x[t].dispose&&!keep.has(x[t]))x[t].dispose()})}
 function startSport(id,mode,diff){
   toastQ.length=0;toastT=0;toastEl.style.opacity=0;
   initAudio();show(null);state='sport';$('#hud').classList.add('sporting');$('#sportHud').hidden=false;player.h.root.visible=false;
@@ -2595,13 +2600,13 @@ function newBadminton(diff){
     return{x:clamp(bx+biasX*2.4+rnd(-0.6,0.6),bx-HW+0.3,bx+HW-0.3),z:bz+sgn*depth}}
   function serve(who){S.phase='rally';const e=who==='P'?P:A;const tz=who==='P'?-1:1;const t=target(who==='P'?'A':'P','clear',rnd(-0.5,0.5));launch({x:e.x+0.3,y:1.0,z:e.z+tz*0.3},t.x,t.z,1.35);S.last=who;swing(e,'low')}
   function point(to,why){S.live=false;S.phase='point';S.t=1.6;if(to==='P'){S.sp++;cheer(false)}else S.sa++;S.server=to;toast(why,1.4)}
-  function inReach(e,s){return Math.hypot(s.x-e.x,s.z-e.z)<1.35&&s.y>0.45&&s.y<3.4}
+  function inReach(e,s){return Math.hypot(s.x-e.x,s.z-e.z)<(e===P?1.75:1.35)&&s.y>0.35&&s.y<3.6}
   function resetPos(){P.x=bx+(S.server==='P'?0.8:0);P.z=bz+(S.server==='P'?4.2:3.5);A.x=bx-(S.server==='A'?0.8:0);A.z=bz-(S.server==='A'?4.2:3.5);const s=S.s;s.vx=s.vy=s.vz=0}
   resetPos();
   S.update=function(dt){
     const inp=moveInput(),pr=readPress();
     const run=pr.sprint?1.3:1;let mx=inp.x,mz=inp.y;const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
-    const pv=5.2*run;P.x=clamp(P.x+mx*pv*dt,bx-HW-0.8,bx+HW+0.8);P.z=clamp(P.z+mz*pv*dt,bz+0.5,bz+HL+1.2);P.spd=ml>0.1?pv*Math.min(1,ml):0;
+    const pv=6.0*run;P.x=clamp(P.x+mx*pv*dt,bx-HW-0.8,bx+HW+0.8);P.z=clamp(P.z+mz*pv*dt,bz+0.5,bz+HL+1.2);P.spd=ml>0.1?pv*Math.min(1,ml):0;
     const s=S.s;
     if(S.phase==='point'){S.t-=dt;if(S.t<=0){if(S.sp>=11||S.sa>=11){const win=S.sp>S.sa;endSport(win?'win':'lose',[2000,6000,15000][S.diff]);return}S.phase='serve';S.t=1.2;resetPos()}}
     else if(S.phase==='serve'){const e=S.server==='P'?P:A;s.x=e.x+0.3;s.y=1.0;s.z=e.z+(S.server==='P'?-0.3:0.3);
@@ -2609,7 +2614,7 @@ function newBadminton(diff){
     else if(S.live){
       const prevZ=s.z;step(s,dt);
       if((prevZ-bz)*(s.z-bz)<=0&&s.y<NET&&Math.abs(s.x-bx)<HW+0.2){s.z=prevZ;s.vz*=-0.15;s.vx*=0.3;sfx('clang')}
-      if(pr.a1)S.buf=0.25;S.buf-=dt;
+      if(pr.a1)S.buf=0.4;S.buf-=dt;
       if(s.z>bz&&S.last==='A'&&inReach(P,s)&&S.buf>0){S.buf=0;const high=s.y>2.15;let kind=high&&inp.y<=0.3?'smash':inp.y<-0.4?'drop':inp.y>0.4?'clear':'drive';
         const t=target('A',kind,inp.x);launch({x:s.x,y:s.y,z:s.z},t.x,t.z,kind==='smash'?0.5:kind==='clear'?1.45:kind==='drop'?1.05:0.75);S.last='P';swing(P,high?'over':'low');if(kind==='smash'){addShake(0.1);floatText(s.x,3,s.z,'SMASH!','#ffd23f')}}
       if(s.z<bz&&S.last==='P'){S.react-=dt;if(S.react<=0&&S.pred){const tx=clamp(S.pred.x,bx-HW-0.5,bx+HW+0.5),tz=clamp(S.pred.z-0.5,bz-HL-1,bz-0.6);const dx=tx-A.x,dz=tz-A.z,dd=Math.hypot(dx,dz);const st=Math.min(dd,S.spd*dt);if(dd>0.05){A.x+=dx/dd*st;A.z+=dz/dd*st}A.spd=dd>0.1?S.spd:0}
@@ -2624,7 +2629,7 @@ function newBadminton(diff){
     sh.position.set(s.x,s.y,s.z);const v=Math.hypot(s.vx,s.vy,s.vz);if(v>0.5){sh.lookAt(s.x-s.vx,s.y-s.vy,s.z-s.vz);sh.rotateX(Math.PI/2)}
     sportHud('TGC BADMINTON · '+DIFF[S.diff].toUpperCase(),`YOU ${S.sp} – ${S.sa} CPU`,S.phase==='serve'&&S.server==='P'?'Press HIT to serve':'First to 11');
   };
-  S.cam=function(dt){camera.position.set(bx+(P.x-bx)*0.4,6.2,bz+13.5);camera.lookAt(bx+(P.x-bx)*0.2,0.6,bz-1.5)};
+  S.cam=function(dt){camera.position.set(bx+(P.x-bx)*0.35,5.6,bz+11.6);camera.lookAt(bx+(P.x-bx)*0.2,0.8,bz-1.0)};
   S.cleanup=()=>{scene.remove(P.h.root);scene.remove(A.h.root);scene.remove(sh)};
   return S;
 }
@@ -2649,9 +2654,9 @@ function newCricket(mode,diff){
     const sim={...b};let bounced=false,t=0;S.arr=null;for(let i=0;i<300;i++){t+=1/120;sim.vy-=G/120;sim.x+=sim.vx/120;sim.y+=sim.vy/120;sim.z+=sim.vz/120;if(sim.y<=0&&!bounced){sim.y=0;sim.vy*=-0.55;sim.vx*=0.92;sim.vz*=0.92;sim.vx+=rnd(-0.5,0.5);bounced=true}if(sim.z>=gz+8.0){S.arr={x:sim.x,y:sim.y,t};break}}
     S.seam=sim.vx;swing(bowler,'over')}
   function shot(dtErr,dirBias,loft){
-    const a=Math.abs(dtErr);const q=a<0.055?'perfect':a<0.12?'good':a<0.2?'edge':'miss';
+    const a=Math.abs(dtErr);const q=a<0.08?'perfect':a<0.16?'good':a<0.24?'edge':'miss';
     if(q==='miss'||!S.arr||Math.abs(S.arr.x-gx)>1.4){S.swung=true;return false}
-    const b=S.b;let ang=clamp(dtErr/0.2,-1,1)*1.0+dirBias*0.6;let pw=q==='perfect'?37:q==='good'?29:15,el=loft?(q==='perfect'?0.62:0.5):0.07;
+    const b=S.b;let ang=clamp(dtErr/0.2,-1,1)*1.0+dirBias*0.6;let pw=q==='perfect'?38:q==='good'?33:15,el=loft?(q==='perfect'?0.64:0.58):0.07;
     if(q==='edge'){ang=Math.PI+rnd(-0.5,0.5);el=rnd(0.4,0.9);pw=rnd(10,18)}
     const dx=-Math.sin(ang)*-1,dz=-Math.cos(ang);const h=Math.cos(el)*pw;b.vx=Math.sin(ang)*h;b.vz=-Math.cos(ang)*h;b.vy=Math.sin(el)*pw;b.x=gx;b.z=batZ;b.y=Math.max(0.4,b.y);
     S.hit=true;S.bounced=false;S.shotT=0;S.tried=false;sfx('punch');swing(bat,'over');if(q==='perfect')floatText(gx,2.5,batZ,'PERFECT!','#ffd23f');return true}
@@ -2666,13 +2671,13 @@ function newCricket(mode,diff){
     else if(S.phase==='ball'){
       S.tDel+=dt;
       if(!S.hit){const prevY=b.y;b.vy-=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;if(b.y<=0&&!S.bounced){b.y=0;b.vy*=-0.55;b.vx*=0.92;b.vz*=0.92;b.vx+=(S.seam?0:0);S.bounced=true;emit(smokePool,b.x,0.05,b.z,0,0.5,0,0.4,0.4,'#c9ad7a',1)}
-        if(human){if(pr.a1&&!S.swung){const err=S.tDel-(S.arr?S.arr.t:0);if(!shot(err,inp.x,pr.loft))swing(bat,'over')}}
+        if(human){if(pr.loft)S.loftArm=true;if(pr.a1&&!S.swung){const err=S.tDel-(S.arr?S.arr.t:0);const lf=pr.loft||S.loftArm;S.loftArm=false;if(!shot(err,inp.x,lf))swing(bat,'over')}}
         else if(!S.swung&&S.arr&&S.tDel>=S.arr.t-0.25){const good=Math.abs(S.mk.x-gx)<0.25&&S.mk.z<batZ-3.5&&S.mk.z>batZ-6.5;const err=(Math.random()+Math.random()+Math.random()-1.5)*S.aiSigma*(good?1.35:0.85)*1.6;S.swung=true;setTimeout(()=>{},0);if(!shot(err,rnd(-1,1),Math.random()<0.35))swing(bat,'over')}
         if(!S.hit&&b.z>=stZ){if(Math.abs(b.x-gx)<0.13&&b.y<0.72){ballDone(0,'BOWLED!');for(let i=0;i<4;i++)emit(firePool,gx,0.6,stZ,rnd(-2,2),rnd(1,3),rnd(0,2),0.3,0.2,'#f2e6c8')}else{ballDone(0,null,S.swung?'Swing and a miss':'Dot ball')}}
       }else{S.shotT+=dt;b.vy-=G*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;
         if(b.y<=0){b.y=0;if(Math.abs(b.vy)>2){b.vy*=-0.45;S.bounced=true}else{b.vy=0;S.bounced=true}const f=Math.max(0,1-1.1*dt);b.vx*=f;b.vz*=f}
         const dist=Math.hypot(b.x-gx,b.z-gz);
-        if(dist>=CR.R){ballDone(S.bounced?4:6);}
+        if(dist>=CR.R){const six=!S.bounced;ballDone(six?6:4);if(six){addShake(0.25);for(let i=0;i<40;i++)emit(firePool,b.x+rnd(-3,3),rnd(4,14),b.z+rnd(-3,3),rnd(-6,6),rnd(2,9),rnd(-6,6),rnd(0.8,1.6),rnd(0.3,0.7),pick(['#ffd23f','#ff3d7f','#3df5c4','#ffffff']))}}
         else{const fut={x:b.x+b.vx*0.5,z:b.z+b.vz*0.5};const order=fielders.map(f=>({f,d:Math.hypot(f.x-fut.x,f.z-fut.z)})).sort((a,c)=>a.d-c.d);
           for(let i=0;i<fielders.length;i++){const f=fielders[i];const chase=order[0].f===f||order[1].f===f;const tx=chase?fut.x:f.hx,tz=chase?fut.z:f.hz;const dx=tx-f.x,dz=tz-f.z,dd=Math.hypot(dx,dz);const sp=chase?S.fspd:2;if(dd>0.3){f.x+=dx/dd*Math.min(dd,sp*dt);f.z+=dz/dd*Math.min(dd,sp*dt);f.spd=sp;f.a=Math.atan2(dx,dz)}else f.spd=0;
             const near=Math.hypot(f.x-b.x,f.z-b.z);
@@ -2686,7 +2691,7 @@ function newCricket(mode,diff){
     bat.a=0;bowler.a=0;animEnt(bat,dt);animEnt(bowler,dt);for(const f of fielders)animEnt(f,dt);
     bm.position.set(b.x,Math.max(0.07,b.y),b.z);
     const need=S.target-S.runs;
-    sportHud('TGC CRICKET · '+(human?'BATTING':'BOWLING')+' · '+DIFF[S.diff].toUpperCase(),`${human?'YOU':'CPU'} ${S.runs}/${S.wk}  ·  ${12-S.balls} balls left`,human?(need>0?`Need ${need} to win · press HIT as the ball arrives`:'Target reached!'):(need>0?`CPU needs ${need}. Move the marker, press BOWL`:'They chased it'));
+    sportHud('TGC CRICKET · '+(human?'BATTING':'BOWLING')+' · '+DIFF[S.diff].toUpperCase(),`${human?'YOU':'CPU'} ${S.runs}/${S.wk}  ·  ${12-S.balls} balls left`,human?(need>0?(S.loftArm?`LOFT ON · next hit goes for SIX · need ${need}`:`Need ${need} to win · tap LOFT then HIT for a six`):'Target reached!'):(need>0?`CPU needs ${need}. Move the marker, press BOWL`:'They chased it'));
   };
   S.cam=function(dt){if(human){camera.position.set(gx+0.4,3.1,batZ+6.5);camera.lookAt(gx,1.0,gz-4)}else{camera.position.set(gx-0.6,3.4,relZ-19);camera.lookAt(gx,0.4,batZ-3)}
     if(S.hit&&S.phase==='ball'){const b=S.b;camera.position.set(gx+(b.x-gx)*0.3,14,batZ+12);camera.lookAt(b.x,0,b.z)}};
