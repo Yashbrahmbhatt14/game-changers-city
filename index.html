@@ -1484,6 +1484,10 @@ function skinHuman(h){const o=h.o||{};const T=pickTpl(o);if(!T){h.noSkin=true;re
   // hide the old box body (keep weapons visible)
   h.root.traverse(m=>{if(m.isMesh&&m!==h.gun&&m!==h.tube&&!(h.gun&&h.gun.children.includes(m)))m.visible=false});
   h.root.add(wrap);
+  // put weapons in the model's right hand (they used to float on the hidden box arm)
+  const fist=model.getObjectByName('FistR')||model.getObjectByName('Fist.R');
+  if(fist){h.root.updateMatrixWorld(true);const vb=new THREE.Vector3(),vr=new THREE.Vector3();fist.getWorldScale(vb);h.root.getWorldScale(vr);const k=vr.x/vb.x;
+    for(const w of[h.gun,h.tube]){if(!w)continue;fist.add(w);w.scale.setScalar(k);w.rotation.set(Math.PI,0,0);w.position.set(0,(w===h.tube?0.05:0.1)/k*k*0+0.08/vb.x*vr.x,0.04/vb.x*vr.x)}}
   const mixer=new THREE.AnimationMixer(model),A={};
   for(const c of T.clips)A[c.name]=mixer.clipAction(c);
   for(const k of['Jump','SitDown','SwordSlash','RecieveHit','Shoot_OneHanded']){if(A[k]){A[k].setLoop(THREE.LoopOnce);A[k].clampWhenFinished=true}}
@@ -2373,6 +2377,8 @@ function openSportMenu(v){if(RUNINFO[v.id]){sportVenue=v;openMiniGames(null);ret
   $('#smBody').querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{const[m,i]=b.dataset.sm.split(':');startSport(v.id,m,+i)});
   show('sportMenu');if(pointerLocked&&document.exitPointerLock)document.exitPointerLock()}
 let sportVenue=null;
+// Frees GPU memory for a finished mini-game track (shapes + textures). Without this every replay leaked ~170 shapes and caused lag.
+function freeTree(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();const ms=m.material?(Array.isArray(m.material)?m.material:[m.material]):[];for(const x of ms)for(const t of['map','emissiveMap','alphaMap'])if(x[t]&&x[t].dispose)x[t].dispose()})}
 function startSport(id,mode,diff){
   initAudio();show(null);state='sport';$('#hud').classList.add('sporting');$('#sportHud').hidden=false;player.h.root.visible=false;
   if(player.car)exitCar(true);
@@ -2565,7 +2571,7 @@ function newRunner(id,diff){
     const fx=(S.x2>0?' · x2 '+Math.ceil(S.x2)+'s':'')+(S.mag>0?' · MAGNET '+Math.ceil(S.mag)+'s':'')+(S.shield?' · SHIELD':'');
     sportHud(I.name.toUpperCase()+' · '+DIFF[diff].toUpperCase(),`${Math.floor(S.score).toLocaleString()}  ·  ${S.coinsN} COINS`,(S.junc&&S.junc.z>-45?(S.junc.dir<0?'<<  SWIPE LEFT TO TURN':'SWIPE RIGHT TO TURN  >>'):Math.floor(S.dist)+' m · best '+(RUN.hi[id]||0).toLocaleString())+fx)};
   S.cam=function(dt){const a=S.whip,ca=Math.cos(a),sa=Math.sin(a);const ox=S.px*0.55,oy=4.1+S.y*0.35,oz=7.6;camera.position.set(OX+S.px*0.45+sa*oz+(shake?rnd(-shake,shake)*0.3:0),oy,OZ+ca*oz);camera.lookAt(OX+S.px*0.5-sa*9,1.5+S.y*0.3,OZ-ca*9)};
-  S.cleanup=()=>{scene.remove(root);scene.remove(P.h.root);if(chEnt)scene.remove(chEnt.h.root);swipe.q.length=0};
+  S.cleanup=()=>{scene.remove(root);freeTree(root);scene.remove(P.h.root);if(chEnt)scene.remove(chEnt.h.root);swipe.q.length=0};
   toast(isTouch?'Swipe to move, jump and slide!':'Arrows or W A S D to move, jump and slide!',3);
   spawnRow(-60);
   return S}
