@@ -1460,7 +1460,8 @@ try{const pm=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();const
   envTex=pm.fromScene(es,0.02).texture;pm.dispose()}catch(e){envTex=null}
 var paintCache=new Map();
 function paint(col){if(!paintCache)return M(col);let m=paintCache.get(col);if(!m){m=envTex?new THREE.MeshStandardMaterial({color:col,metalness:0.45,roughness:0.24,envMap:envTex,envMapIntensity:1.1}):M(col);paintCache.set(col,m)}return m}
-if(envTex){carGlass.envMap=envTex;carGlass.reflectivity=0.7;carGlass.combine=THREE.MixOperation;heliGlass.envMap=envTex;heliGlass.reflectivity=0.8;rimMat.envMap=envTex;rimMat.reflectivity=0.9;goldMat.envMap=envTex;goldMat.reflectivity=0.6;for(const g of GLASS_MATS){g.envMap=envTex;g.reflectivity=0.35;g.combine=THREE.MixOperation}}
+// Fix: three r128 cannot compile Phong materials with a PMREM env map (shader error), which made glass, rims and gold fail to render. Phong materials keep their shine without it.
+
 carGlass.transparent=false;carGlass.opacity=1;carGlass.depthWrite=true;carGlass.color.set(0x1d2a38);carGlass.shininess=120;
 
 // ---------- particles ----------
