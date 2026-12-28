@@ -1,0 +1,22 @@
+{
+ "name": "Game Changers City",
+ "short_name": "TGC City",
+ "description": "Play Game Changers City free in your browser. Steal cars, race, fight and escape five-star police chases with the TGC crew. No download, on phone or PC.",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#0d0a14",
+ "theme_color": "#0d0a14",
+ "start_url": "/",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
