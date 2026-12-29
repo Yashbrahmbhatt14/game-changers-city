@@ -42,7 +42,7 @@
 /* Layout: full-bleed 3D view. HUD sits in the corners. Menus are a left navigation column over the live game. */
 :root{
   --ink:#0b0d0f; --surface:rgba(13,15,18,.82); --solid:#14171a; --rule:rgba(255,255,255,.13); --hover:rgba(255,255,255,.08);
-  --text:#f3f2ee; --dim:#a3a7aa; --accent:#f0b23a; --red:#d9392f; --green:#5fa35a; --blue:#4a87b5;
+  --text:#f3f2ee; --dim:#a3a7aa; --accent:#f0b23a; --red:#d9392f; --green:#5fa35a; --money:#8fd07f; --blue:#4a87b5;
   --mint:var(--accent); --pink:var(--red); --sodium:var(--accent); --line:var(--rule); --panel2:var(--solid);
   --f-display:'Barlow Condensed','Arial Narrow',sans-serif; --f-ui:'Barlow','Segoe UI',system-ui,sans-serif;
   --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px); --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
@@ -125,8 +125,8 @@ kbd{font:600 12px/1 var(--f-ui);display:inline-block;padding:4px 6px;margin:0 1p
 .btn{font:600 18px/1.1 var(--f-display);letter-spacing:.01em;padding:11px 18px;min-height:42px;border:0;border-radius:2px;background:rgba(255,255,255,.1);color:var(--text);transition:background .12s,color .12s}
 .btn:hover{background:rgba(255,255,255,.2)}
 .btn:active{background:#fff;color:#111}
-.btn.primary{background:var(--text);color:#101214}
-.btn.primary:hover{background:var(--accent)}
+.btn.primary{background:var(--accent);color:#15120a}
+.btn.primary:hover{background:#ffcb5c}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .btn small{display:block;font:500 12px/1.3 var(--f-ui);color:var(--dim)}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px}
@@ -151,18 +151,30 @@ kbd{font:600 12px/1 var(--f-ui);display:inline-block;padding:4px 6px;margin:0 1p
 #cheatMsg{min-height:22px;color:var(--accent);font-weight:500;margin:8px 0}
 
 /* title screen */
-#menu{background:linear-gradient(90deg,rgba(6,8,10,.86) 0,rgba(6,8,10,.55) 30%,transparent 62%),linear-gradient(transparent 70%,rgba(6,8,10,.6));-webkit-backdrop-filter:none;backdrop-filter:none}
+#menu{background:linear-gradient(90deg,rgba(6,8,10,.8) 0,rgba(6,8,10,.5) 30%,transparent 60%),linear-gradient(transparent 70%,rgba(6,8,10,.6));-webkit-backdrop-filter:none;backdrop-filter:none}
 .menuBox{display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;padding:calc(28px + var(--st)) 24px calc(44px + var(--sb)) calc(64px + var(--sl));width:min(560px,100%)}
-.logo{margin:0 0 6px;font:700 clamp(54px,8.4vw,112px)/.82 var(--f-display);letter-spacing:-.012em;text-transform:uppercase;color:#fff}
+.logo{margin:0 0 6px;font:700 clamp(48px,min(8.4vw,11vh),112px)/.82 var(--f-display);letter-spacing:-.012em;text-transform:uppercase;color:#fff}
 .logo span{display:block}.logo em{font-style:normal;color:var(--accent)}
 .by{font:500 17px/1.2 var(--f-display);color:#d8d6cf;margin:0 0 14px}
 .tag{margin:0 0 26px;max-width:40ch;color:#d8d6cf;font-size:16px}
 .incar #keys{display:none}
-.nav{margin-left:-14px;display:flex;flex-direction:column;align-items:flex-start}
-.nav .btn{position:relative;width:100%;max-width:330px;text-align:left;background:none;font:600 25px/1 var(--f-display);padding:9px 14px;min-height:44px;color:#cfcdc6;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.nav .btn:hover,.nav .btn:focus-visible{background:var(--text);color:#101214}
-.nav .btn.primary{color:#fff}.nav .btn.primary:hover{color:#101214}
-.nav .btn s{text-decoration:none;font:500 17px/1 var(--f-display);color:var(--dim)}.nav .btn:hover s{color:#444}
+.nav{display:flex;flex-direction:column;align-items:flex-start}
+.nav .btn{position:relative;width:100%;max-width:340px;text-align:left;background:none;font:600 25px/1 var(--f-display);padding:9px 14px 9px 0;min-height:44px;color:#dad8d1;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:padding .16s ease-out,color .12s,background .12s}
+.nav .btn::before{content:'';position:absolute;left:0;top:9px;bottom:9px;width:4px;background:var(--accent);transform:scaleY(0);transition:transform .16s ease-out}
+.nav .btn:hover,.nav .btn:focus-visible{background:linear-gradient(90deg,rgba(240,178,58,.24),transparent);color:#fff;padding-left:18px;outline:0}
+.nav .btn:hover::before,.nav .btn:focus-visible::before{transform:none}
+.nav .btn:active{background:rgba(240,178,58,.4);color:#fff}
+.nav .btn s{text-decoration:none;font:500 17px/1 var(--f-display);color:var(--accent)}
+.nav .btn.primary{background:var(--accent);color:#15120a;padding:12px 16px 12px 18px;min-height:58px;font-size:29px;font-weight:700;margin-bottom:8px}
+.nav .btn.primary::before{display:none}
+.nav .btn.primary:hover,.nav .btn.primary:focus-visible{background:#ffcb5c;color:#15120a;padding-left:26px}
+.nav .btn.primary small{font:500 15px/1.25 var(--f-ui);color:#3d300f;margin-top:4px}
+.nav .btn.primary svg{flex:none;width:20px;height:20px;fill:#15120a}
+#menuStats{position:absolute;right:calc(56px + var(--sr));bottom:calc(46px + var(--sb));display:flex;gap:40px;text-align:right;text-shadow:var(--sh)}
+#menuStats b{display:block;font:700 40px/1 var(--f-display);font-variant-numeric:tabular-nums}#menuStats span{font-size:14px;color:#e4e2db}
+#menuStats div:first-child b,.stat:first-child b,.taskRow em{color:var(--money)}
+#cash{color:var(--money)!important}
+#game{transition:opacity .45s}
 .nav hr{width:100%;max-width:330px;height:1px;border:0;background:var(--rule);margin:8px 0}
 #menuNote,#iosTip{margin-top:20px;color:#c4c2bb}
 
@@ -242,7 +254,7 @@ body.nfy{--nfy:60px}
 
 @media (max-width:760px){
   .pauseGrid{grid-template-columns:1fr;padding-left:calc(20px + var(--sl));padding-right:20px;gap:26px}.pStat{order:2;padding-left:14px}
-  .panel{padding-left:calc(22px + var(--sl));padding-right:22px}.menuBox,.selBox,.introBox{padding-left:calc(24px + var(--sl));width:100%}
+  #menuStats{display:none}.panel{padding-left:calc(22px + var(--sl));padding-right:22px}.menuBox,.selBox,.introBox{padding-left:calc(24px + var(--sl));width:100%}
   #menu,#select.sel{background:linear-gradient(transparent 18%,rgba(6,8,10,.9) 62%)}
   .touch #mission,.touch #taskHud{left:calc(14px + var(--sl));top:calc(136px + var(--st));max-width:60vw}
   .touch #toast{max-width:86vw;top:calc(190px + var(--st))}.touch #speedo{left:calc(22px + var(--sl));bottom:calc(122px + var(--sb))}
@@ -250,9 +262,9 @@ body.nfy{--nfy:60px}
 @media (max-height:480px){
   .panel{padding-top:calc(16px + var(--st));padding-bottom:16px}.panel h2{font-size:34px}
   .pauseGrid{padding-top:calc(14px + var(--st));padding-bottom:12px;gap:0 44px}.pauseGrid h2{font-size:36px;margin-bottom:6px}
-  .nav .btn{font-size:20px;min-height:36px;padding:6px 12px}.nav hr{margin:3px 0}
+  .nav .btn{font-size:20px;min-height:36px;padding:6px 12px 6px 0}.nav .btn.primary{font-size:23px;min-height:46px;padding:7px 14px;margin-bottom:4px}#menuStats{gap:22px;right:calc(22px + var(--sr));bottom:calc(16px + var(--sb))}#menuStats b{font-size:26px}#menuStats span{font-size:12px}#menu .nav .btn.primary{width:100%;max-width:340px}.nav hr{margin:3px 0}
   .stat{padding:5px 0}.stat:first-child b{font-size:38px}.stat:first-child{padding-bottom:6px}.pStat{align-self:start}
-  .menuBox{padding-bottom:calc(16px + var(--sb));padding-top:12px;width:min(620px,100%)}.logo{font-size:clamp(40px,15vh,62px)}.tag{display:none}
+  .menuBox{padding-bottom:calc(16px + var(--sb));padding-top:12px;width:min(620px,100%)}.logo{font-size:clamp(34px,12.5vh,54px)}.tag{display:none}
   #menu .nav{flex-flow:row wrap}#menu .nav .btn{width:50%;max-width:250px}#menu hr{display:none}#menuNote{margin-top:8px}
   .selBox{padding-bottom:calc(16px + var(--sb));gap:10px}.introBox{padding-bottom:calc(18px + var(--sb))}
 }
@@ -309,7 +321,7 @@ body.nfy{--nfy:60px}
     <h1 class="logo"><span>Game</span><span>Changers</span><span><em>City</em></span></h1>
     <p class="tag">An open city built by The Game Changers. Drive it, fight for it, or just take the long way home.</p>
     <div class="nav">
-      <button class="btn primary" id="playBtn">Play</button>
+      <button class="btn primary" id="playBtn"><span>Play</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg></button>
       <button class="btn" id="newBtn" hidden>New game</button>
       <button class="btn" id="miniBtn">Mini games</button>
       <button class="btn" id="storyBtn">The TGC story</button>
@@ -319,6 +331,7 @@ body.nfy{--nfy:60px}
     <div class="small" id="iosTip" hidden>On iPhone, tap Share, then <b>Add to Home Screen</b>, to play full screen.</div>
     <div class="small" id="menuNote">Best with headphones</div>
   </div>
+  <div id="menuStats" hidden></div>
 </div>
 
 <div id="help" class="screen" hidden>
@@ -460,7 +473,7 @@ body.nfy{--nfy:60px}
   <div class="pauseGrid">
     <div><h2>Paused</h2>
     <div class="nav">
-      <button class="btn primary" id="resumeBtn">Resume</button>
+      <button class="btn primary" id="resumeBtn"><span>Resume</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500v17l14-8.500z"/></svg></button>
       <button class="btn" id="tasksBtn">Story</button>
       <button class="btn" id="garageBtn">Garage</button>
       <button class="btn" id="pMini">Mini games</button>
@@ -487,6 +500,7 @@ const $=s=>document.querySelector(s);
 if(matchMedia('(pointer:coarse)').matches||'ontouchstart' in window)document.documentElement.classList.add('touch');
 if(!window.THREE){$('#menuNote').textContent='The 3D engine could not load. Check your internet connection and reload the page.';$('#playBtn').disabled=true;return}
 let isTouch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||('ontouchstart' in window&&navigator.maxTouchPoints>0);
+{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl'))){$('#menuNote').textContent='This browser has 3D graphics turned off. Open the game in Chrome, Edge or Safari with hardware acceleration on.';$('#playBtn').disabled=true;return}}
 let HIGH=true;
 const SHADOWS=!isTouch;
 
@@ -641,7 +655,8 @@ const glowTex=canvasTex(64,64,(g)=>{const gr=g.createRadialGradient(32,32,0,32,3
 const smokeTex=canvasTex(64,64,(g)=>{for(let i=0;i<10;i++){const x=20+Math.random()*24,y=20+Math.random()*24,r=10+Math.random()*12;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)}});
 const shirtTex=canvasTex(128,128,(g)=>{g.fillStyle='#19b3a6';g.fillRect(0,0,128,128);const f=mulberry(9);for(let i=0;i<14;i++){const x=f()*128,y=f()*128;g.fillStyle=f()<0.5?'#ff4f8b':'#f0b23a';for(let p=0;p<5;p++){const a=p/5*Math.PI*2;g.beginPath();g.arc(x+Math.cos(a)*6,y+Math.sin(a)*6,5,0,7);g.fill()}g.fillStyle='#fff3c4';g.beginPath();g.arc(x,y,3,0,7);g.fill()}g.strokeStyle='#0d7a70';g.lineWidth=3;for(let i=0;i<8;i++){g.beginPath();g.arc(f()*128,f()*128,10,0,2);g.stroke()}},true);
 const SIGNF=["700 {}px 'Barlow Condensed'","{}px 'Sign Oswald'","{}px 'Sign Archivo'","{}px 'Sign Yeseva'","{}px 'Sign Pacifico'"];
-function signTex(text,bg,fg,w,h){let k=0;for(const c of text)k=(k*31+c.charCodeAt(0))>>>0;
+function signTex(text,bg,fg,w,h){{const L=c=>{const n=parseInt(String(c).slice(1),16);return((n>>16)*0.3+(n>>8&255)*0.59+(n&255)*0.11)/255};if(/^#[0-9a-f]{6}$/i.test(bg)&&/^#[0-9a-f]{6}$/i.test(fg)&&Math.abs(L(bg)-L(fg))<0.3)fg=L(bg)>0.5?'#15181b':'#ffffff'}
+  let k=0;for(const c of text)k=(k*31+c.charCodeAt(0))>>>0;
   const soft=/CLUB|JUICE|CAFE|GARBA|FOOD|BAKER|SALON|BARBER|CHAI|SWEET|PIZZA/i.test(text),F=SIGNF[soft?(k%2?4:3):k%3];
   if(F.includes('Pacifico')||F.includes('Yeseva'))text=text.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace(/\bTgc\b/g,'TGC').replace(/\bDj\b/g,'DJ');
   return canvasTex(w||512,h||128,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);g.fillStyle=bg;g.fillRect(0,0,W,H);gr.addColorStop(0,'rgba(255,255,255,.13)');gr.addColorStop(.5,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(0,0,0,.22)');g.fillStyle=gr;g.fillRect(0,0,W,H);
@@ -2112,12 +2127,16 @@ function autoAim(ox,oz,def){let best=null,bs=1e9;
 let pointerLocked=false;
 function aimAngle(ox,oz,def){return computeAim(ox,oz,isTouch?0.16:0.06)}
 function cycleCam(){if(player.car){camS.carView=(camS.carView+1)%3;toast(['Chase camera','Close camera','Driver view'][camS.carView],1)}else{camS.distIdx=(camS.distIdx+1)%(player.drone?4:3);if(camS.distIdx===3)toast('Drone camera',1)}}
+let menuT=0,realDay=null;
+// x, height, z, drift per second x3, look at x, y, z (relative to start)
+const MENUSHOTS=[[icx(3)-1.5,1.9,icx(1)+18,0,0.02,0.75,-9,5.5,70],[icx(4)-14,3.2,icx(3)+3,-0.9,0,0,-70,6,10],[icx(4)+30,30,icx(2)+4,-0.8,-0.15,0.5,-80,6,60]];
 function updateCamera(dt){
   let tx,ty,tz;
   if(state==='sport'){sportCam(dt);return}
   if(state==='select'){camS.yaw+=dt*0.35;const hx=player.x,hz=player.z;camera.position.set(hx+Math.sin(camS.yaw)*3.9,1.75,hz+Math.cos(camS.yaw)*3.9);camera.lookAt(hx,0.62,hz);camFocus.x=hx;camFocus.z=hz;return}
-  if(state==='menu'){camS.yaw+=dt*0.06;const cxm=WORLD/2,czm=WORLD/2;tx=cxm;ty=0;tz=czm;
-    camera.position.set(cxm+Math.sin(camS.yaw)*210,95,czm+Math.cos(camS.yaw)*210);camera.lookAt(cxm,0,czm);camFocus.x=cxm+Math.sin(camS.yaw)*90;camFocus.z=czm+Math.cos(camS.yaw)*90;return}
+  if(state==='menu'){// slow street-level shots of the city at golden hour, cutting every ten seconds
+    menuT+=Math.max(0,dt)||0;const n=Math.floor(menuT/10)%MENUSHOTS.length,k=menuT%10,s=MENUSHOTS[n];cv.style.opacity=k<0.1&&menuT>1||k>9.55?0:1;
+    camera.position.set(s[0]+s[3]*k,s[1]+s[4]*k,s[2]+s[5]*k);camera.lookAt(s[0]+s[6],s[7],s[2]+s[8]);camFocus.x=s[0]+s[6]*0.4;camFocus.z=s[2]+s[8]*0.4;return}
   const c=player.car;
   if(c&&camS.carView===2&&seatFor(c)){const st=seatFor(c);c.mesh.updateMatrixWorld();const eye=new THREE.Vector3(st[0],st[1]+0.8,st[2]+0.12);c.mesh.localToWorld(eye);const at=new THREE.Vector3(st[0],st[1]+0.55,st[2]+20);c.mesh.localToWorld(at);camera.position.copy(eye);camera.lookAt(at);camFocus.x=c.x;camFocus.z=c.z;camS.init=false;return}
   if(c){tx=c.x;ty=1.4+c.y;tz=c.z;if(gtime-camS.lastLook>1.3&&Math.abs(c.speed)>2){const target=(c.speed<-2?c.a:c.a+Math.PI);camS.yaw+=angDiff(camS.yaw,target)*Math.min(1,dt*2.2);camS.pitch+=(0.26-camS.pitch)*Math.min(1,dt*2)}}
@@ -3298,8 +3317,10 @@ function clockText(){const h=gameHour(),hh=Math.floor(h),mm=Math.floor((h-hh)*60
 // ---------- v5: sharp, adaptive resolution ----------
 const PR={cur:1,acc:0,n:0,t:0,last:0};
 function prCap(){const d=window.devicePixelRatio||1;return HIGH?Math.min(d,isTouch?1.8:1.75):Math.min(d,isTouch?1.2:1)}
+let slowN=0;
 function adaptRes(){const now=performance.now();if(!PR.last){PR.last=now;return}const ft=(now-PR.last)/1000;PR.last=now;if(ft>0.5)return;PR.acc+=ft;PR.n++;if(PR.acc<3)return;
   const fps=PR.n/PR.acc;PR.acc=0;PR.n=0;const cap=prCap();let nv=PR.cur;if(fps<36)nv=Math.max(isTouch?1:0.85,PR.cur-0.15);else if(fps>55)nv=Math.min(cap,PR.cur+0.1);
+  if(fps<27&&PR.cur<=(isTouch?1:0.85)+0.01){if(++slowN===2){sun.castShadow=false;scene.fog.far=230}}else slowN=0;
   if(Math.abs(nv-PR.cur)>0.01){PR.cur=nv;renderer.setPixelRatio(nv);resize()}}
 
 // ---------- v5: touch buttons with icons ----------
@@ -4022,12 +4043,16 @@ $('#pHelp').onclick=()=>{returnTo='pause';show('help')};$('#pCheats').onclick=()
 $('#resumeBtn').onclick=()=>{goFullscreen();resume()};$('#fullBtn').onclick=e=>{e.stopPropagation();if(isFull()&&document.exitFullscreen&&document.fullscreenElement)document.exitFullscreen();else{goFullscreen();if(isIOS&&!isFull())toast('On iPhone: tap Share, then Add to Home Screen, to play full screen.',5)}};$('#tasksBtn').onclick=()=>{returnTo='pause';openTasks()};$('#taskHud').onclick=()=>{if(state==='play'){pause();openTasks()}};$('#tasksBack').onclick=()=>{renderStats();show('pause')};$('#voiceBtn').onclick=()=>{voicesOn=!voicesOn;$('#voiceBtn').lastElementChild.textContent=voicesOn?'On':'Off'};$('#garageBtn').onclick=()=>{openShop(false)};$('#smBack').onclick=closeOverlay;$('#shopBack').onclick=closeOverlay;$('#camBtn').onclick=e=>{e.stopPropagation();cycleCam()};$('#pauseBtn').onclick=e=>{e.stopPropagation();pause()};
 $('#quitBtn').onclick=()=>{save();state='menu';$('#hud').hidden=true;$('#touch').hidden=true;player.h.root.visible=false;engineOff();refreshMenu();show('menu')};
 $('#muteBtn').onclick=()=>{muted=!muted;$('#muteBtn').lastElementChild.textContent=muted?'Off':'On'};
-function applyQuality(){PR.cur=prCap();renderer.setPixelRatio(PR.cur);resize();scene.fog.far=HIGH?330:230;$('#qualBtn').lastElementChild.textContent=HIGH?'High':'Fast'}
+function applyQuality(){sun.castShadow=SHADOWS&&HIGH;slowN=0;PR.cur=prCap();renderer.setPixelRatio(PR.cur);resize();scene.fog.far=HIGH?330:230;$('#qualBtn').lastElementChild.textContent=HIGH?'High':'Fast'}
 $('#qualBtn').onclick=()=>{HIGH=!HIGH;applyQuality()};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{const id=b.dataset.close;if(id==='pause'){resume();return}if(returnTo==='pause'){renderStats();show('pause')}else show('menu')});
 function doCheat(){const v=$('#cheatInput').value;if(state==='menu'){$('#cheatMsg').textContent='Start the game first, then enter codes from the pause menu.';return}const r=runCheat(v)||trySecret(v);$('#cheatMsg').textContent=r?('Activated: '+r):'That code does nothing. Check the list below.';$('#cheatInput').value=''}
 $('#cheatGo').onclick=doCheat;$('#cheatInput').addEventListener('keydown',e=>{if(e.key==='Enter')doCheat()});
-function refreshMenu(){const s=load();$('#newBtn').hidden=!s;$('#playBtn').textContent=s?'Continue':'Play'}
+function refreshMenu(){const s=load();$('#newBtn').hidden=!s;const T=s&&TASKS[s.story||0],p=$('#playBtn').firstElementChild;p.textContent=s?'Continue':'Play';
+  if(s){const n=document.createElement('small');n.textContent=T?'Next job: '+T.t:'Story complete';p.appendChild(n)}
+  $('#menuStats').hidden=!s;if(s)$('#menuStats').innerHTML=`<div><b>${fmtMoney(+s.money||0)}</b><span>Cash</span></div><div><b>${Math.min(+s.story||0,TASKS.length)}/${TASKS.length}</b><span>Story jobs</span></div><div><b>${(s.tokens||[]).length}/${tokens.length||12}</b><span>Tokens</span></div>`}
+// arrow keys move through any open menu, Enter selects
+addEventListener('keydown',e=>{const d=e.code==='ArrowDown'?1:e.code==='ArrowUp'?-1:0;if(!d)return;const scr=['menu','pause'].map(i=>$('#'+i)).find(x=>!x.hidden);if(!scr)return;const L=[...scr.querySelectorAll('.nav .btn')].filter(b=>!b.hidden&&!b.disabled);let i=L.indexOf(document.activeElement);i=i<0?(d>0?0:L.length-1):(i+d+L.length)%L.length;L[i].focus({focusVisible:true});play('ui',0.25,{vary:0.03});e.preventDefault()});
 document.querySelectorAll('#help .kv span,#help .kv b,#help li').forEach(calmEl);refreshMenu();if(isIOS&&!isFull())$('#iosTip').hidden=false;if(isTouch)$('#menuNote').textContent='Turn your phone sideways for the best view';
 applyQuality();
 
@@ -4038,10 +4063,11 @@ for(let i=0;i<MAXCARS;i++)spawnTraffic();for(let i=0;i<MAXPEDS;i++)spawnPed();
 paintSky(DAYTOP,DAYHOR,null);
 let last=performance.now();
 function frame(t){
-  const dt=Math.min(0.05,(t-last)/1000)*(cheats.slow?0.4:1);last=t;
+  const dt=Math.max(0,Math.min(0.05,(t-last)/1000))*(cheats.slow?0.4:1);last=t;
   if(state==='play'||state==='menu'||state==='dead')update(state==='dead'?dt*0.35:dt);
   else if(state==='select')selectTick(dt);
   else if(state==='sport')sportTick(dt);
+  if(state==='menu'){if(realDay===null)realDay=dayT;dayT=0.773}else if(realDay!==null){dayT=realDay;realDay=null;skyT=0;cv.style.opacity=1}
   updateCamera(state==='play'||state==='dead'||state==='menu'||state==='select'||state==='sport'?dt:0);
   sky.position.copy(camera.position);
   renderer.render(scene,camera);
