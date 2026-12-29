@@ -489,7 +489,7 @@ body.nfy{--nfy:60px}
     <div class="kicker">Choose your character</div>
     <div class="selInfo"><h2 id="heroName">Kai</h2><div id="heroRole" class="role"></div><p id="heroDesc"></p></div>
     <div class="selRow"><button class="arrow" id="heroPrev" aria-label="Previous character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow" id="heroNext" aria-label="Next character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div id="heroDots" class="dots"></div></div>
-    <div class="btnrow"><button class="btn primary" id="heroGo">Start</button><button class="btn" id="heroBack">Back</button></div>
+    <div class="btnrow"><button class="btn primary" id="heroGo">Start</button><button class="btn" id="heroLook" style="white-space:nowrap" hidden>Change outfit</button><button class="btn" id="heroBack">Back</button></div>
   </div>
 </div>
 <div id="sportMenu" class="screen" hidden><div class="panel"><div class="panelHead"><div><h2 id="smTitle">TGC Stadium</h2><p class="small" id="smSub">Win to earn cash and climb the league.</p></div><button class="close" id="smBack" aria-label="Leave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="smBody"></div></div></div>
@@ -1332,7 +1332,10 @@ const HEROES=[
   {id:'zara',name:'ZARA',role:'Gamer Queen',desc:'Purple bob, black hoodie, pink stripe. Never misses a shot.',o:{shirt:'#1d1c22',inner:'#d9392f',sleeves:'long',pants:'#3f5f8f',skin:'#c68642',hair:'#7c5cff',hairStyle:'short',shoes:'#ffffff',sole:'#7c5cff',female:true,anime:false}},
   {id:'riya',name:'RIYA',role:'Sports Star',desc:'Ponytail, neon jersey, quick feet. Runs the stadiums.',o:{shirt:'#c5f02c',sleeves:'short',pants:'#15181b',shorts:true,skin:'#e0ac69',hair:'#1b1b1b',hairStyle:'pony',shoes:'#ffffff',sole:'#d9392f',female:true,anime:false}},
   {id:'nova',name:'NOVA',role:'Neon Runner',desc:'Pink ponytail, purple jacket. Fastest fists in the city.',o:{shirt:'#7c3aed',inner:'#e9e6dc',sleeves:'long',pants:'#0f766e',skin:'#f1c27d',hair:'#ff5fa2',hairStyle:'pony',shoes:'#ffffff',sole:'#d9392f',female:true,anime:false}},
+  {id:'kexi',name:'TGC KEXI',call:'Kexi',role:'BUSINESS HEAD',desc:'Kexi runs the business side of TGC. Black suit, straight talk, no bad deals. She earns 10% more from every mission and match.',cut:0.1,looks:['Power suit','Long coat'],os:[{female:true,wear:'power',shirt:'#0c0c0e',coat:true,coatCol:'#0c0c0e',inner:'#141416',pants:'#0c0c0e',sleeves:'long',skin:'#e3b48c',hair:'#0f0d0d',hairStyle:'pony',shoes:'#0c0c0e',belt:true},
+    {female:true,wear:'coat',shirt:'#0c0c0e',coat:true,coatCol:'#0c0c0e',inner:'#ecebe6',tie:'#55585e',pants:'#0c0c0e',sleeves:'long',skin:'#e3b48c',hair:'#0f0d0d',hairStyle:'pony',shoes:'#0c0c0e',belt:true}]},
 ];
+{let k=0;try{k=+localStorage.getItem('tgc-look')||0}catch(e){}for(const H of HEROES)if(H.os){H.look=k%H.os.length;H.o=H.os[H.look]}}
 function makeHuman(o){
   const lite=!!o.lite;
   const root=new THREE.Group();root.rotation.order='YXZ';
@@ -1901,23 +1904,80 @@ function pickTpl(o){const f=!!o.female||!!o.dress;let n;
   else{const L=f?CHAR_F:CHAR_M;let hsh=0;const key=(o.shirt||'')+(o.pants||'')+(o.hair||'')+(o.skin||'');for(let i=0;i<key.length;i++)hsh=(hsh*31+key.charCodeAt(i))|0;n=L[Math.abs(hsh)%L.length]}
   return CHAR_TPL[n]||CHAR_TPL[f?'Casual_Female':'Casual_Male']||Object.values(CHAR_TPL)[0]}
 const skinMatCache=new Map();
-function skinMat(base,col,shine){const key=base.uuid+(col||'')+(shine?1:0);let m=skinMatCache.get(key);if(m)return m;
+function skinMat(base,col,shine,fem){fem=fem&&(base.name==='Face'||base.name==='Skin');const key=base.uuid+(col||'')+(shine?1:0)+(fem?'f':'');let m=skinMatCache.get(key);if(m)return m;
   m=envReg(new THREE.MeshStandardMaterial({color:col?new THREE.Color(col):base.color.clone(),roughness:base.name==='Skin'||shine?0.52:base.name==='Hair'?0.45:0.86,metalness:0,skinning:true}),0.5);
   if(base.name!=='Skin')m.color.setRGB(Math.max(m.color.r,0.02),Math.max(m.color.g,0.02),Math.max(m.color.b,0.023));
   // shoes: the original models are barefoot
   const foot={value:base.userData.footY||new THREE.Vector2(-1e9,1)};const isF=base.name==='Face';
-  if(isF||base.name==='Skin'){m.customProgramCacheKey=()=>isF?'tgcFace':'tgcSkin';m.onBeforeCompile=s=>{s.uniforms.uFoot=foot;
+  if(isF||base.name==='Skin'){m.customProgramCacheKey=()=>(isF?'tgcFace':'tgcSkin')+(fem?'W':'');m.onBeforeCompile=s=>{s.uniforms.uFoot=foot;
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vBP;uniform vec2 uFoot;').replace('#include <begin_vertex>','#include <begin_vertex>\n'+(isF?'float sx=sign(position.x);if(position.y<2.66){transformed.x=sx*(.225+(abs(position.x)-.2435)*1.75);transformed.y=2.545+(position.y-2.5585)*.60;transformed.z=position.z-(abs(transformed.x)-abs(position.x))*.55;}else{transformed.y=2.69+(position.y-2.716)*.62;}vBP=transformed;':'vBP=position;vBP.y-=uFoot.x+.0186;'));
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vBP;').replace('#include <color_fragment>','#include <color_fragment>\n'+(isF
       ?'if(vBP.y<2.62){float r=length(vec2(abs(vBP.x)-.222,vBP.y-2.547));vec3 e=mix(vec3(.62,.60,.57),vec3(.075,.032,.014),smoothstep(.040,.036,r));e=mix(e,vec3(.004),smoothstep(.020,.016,r));e*=smoothstep(2.602,2.578,vBP.y)*.85+.15;e+=smoothstep(.0095,.006,length(vec2(vBP.x-.212*sign(vBP.x)-.004,vBP.y-2.561)))*.8;diffuseColor.rgb=e;}'
       :'if(vBP.y<.26)diffuseColor.rgb=vBP.y<.058?vec3(.55):vec3(.04,.04,.05);else if(vBP.z>.22&&vBP.y>2.05){float ax=abs(vBP.x);vec2 q=vec2(ax/.135,(vBP.y-2.262-ax*ax*.5)/.030);float lip=1.-smoothstep(.72,1.,dot(q,q));vec3 k=diffuseColor.rgb;diffuseColor.rgb=mix(k,k*vec3(.72,.42,.42),lip*.85);diffuseColor.rgb*=1.-.55*lip*smoothstep(.006,.001,abs(vBP.y-2.262-ax*ax*.5));float ns=(1.-smoothstep(.3,1.,dot(vec2(ax/.075,(vBP.y-2.385)/.022),vec2(ax/.075,(vBP.y-2.385)/.022))));diffuseColor.rgb*=1.-.42*ns;float br=(1.-smoothstep(.5,1.,ax/.032))*smoothstep(2.38,2.41,vBP.y)*(1.-smoothstep(2.5,2.62,vBP.y));diffuseColor.rgb*=1.+.22*br;float sd=smoothstep(.028,.045,ax)*(1.-smoothstep(.05,.095,ax))*smoothstep(2.37,2.42,vBP.y)*(1.-smoothstep(2.46,2.6,vBP.y));diffuseColor.rgb*=1.-.22*sd;}'))}}
-  if(base.map)m.map=base.map;skinMatCache.set(key,m);return m}
+  if(fem&&(isF||base.name==='Skin')){const f0=m.onBeforeCompile;m.onBeforeCompile=q=>{f0(q);if(isF){q.vertexShader=q.vertexShader.replace('(position.y-2.716)*.62','(position.y-2.716)*.36-.004');q.fragmentShader=q.fragmentShader.replace('smoothstep(2.602,2.578,vBP.y)*.85+.15','smoothstep(2.588,2.566,vBP.y)*.95+.05')}else q.fragmentShader=q.fragmentShader.replace('k*vec3(.72,.42,.42)','k*vec3(.74,.27,.29)')}}
+  if(base.map)m.map=base.map;m.userData.part=base.name;skinMatCache.set(key,m);return m}
+// ---------- tailored clothes: cut in the model's bind pose, weights borrowed from the nearest body vertex ----------
+const TAILOR={};
+function tailor(model,o){const parts={};let ref=null;model.traverse(m=>{if(m.isSkinnedMesh){const n=(T=>T)(m.material.userData.part||'');parts[n]=m;ref=ref||m}});if(!ref)return;
+  const long=o.wear==='coat',bones=ref.skeleton.bones,bi=n=>bones.findIndex(b=>b.name===n||b.name===n.replace('.','')),HIP=bi('Hips'),ABD=bi('Abdomen'),TOR=bi('Torso'),HEAD=bi('Head');
+  const cloth=(k,c,r,x)=>TAILOR[k]||(TAILOR[k]=envReg(new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c),roughness:r,metalness:0,skinning:true,side:THREE.DoubleSide},x||{})),0.6));
+  const suit=cloth('suit','#121216',0.72),lap=cloth('lap','#26262c',0.34),gold=cloth('gold','#c79a45',0.28,{metalness:0.85}),steel=cloth('steel','#b9bcc2',0.25,{metalness:0.85}),blk=cloth('blk','#070708',0.35),white=cloth('white','#e6e4de',0.8),vest=cloth('vest','#16161a',0.7),hair=cloth('hair','#0f0d0d',0.38);
+  const add=(key,mat,make)=>{let g=TAILOR[key];if(!g)g=TAILOR[key]=make();const m=new THREE.SkinnedMesh(g,mat);m.position.copy(ref.position);m.quaternion.copy(ref.quaternion);m.scale.copy(ref.scale);ref.parent.add(m);m.bind(ref.skeleton,ref.bindMatrix);m.castShadow=SHADOWS;m.frustumCulled=false;return m};
+  // body samples for weights
+  let body=null;const samples=()=>{if(body)return body;body=[];for(const n of['Skin','Black','Belt'])if(parts[n]){const g=parts[n].geometry,p=g.attributes.position,I=g.attributes.skinIndex,W=g.attributes.skinWeight;for(let i=0;i<p.count;i++)body.push([p.getX(i),p.getY(i),p.getZ(i),I.getX(i),I.getY(i),I.getZ(i),I.getW(i),W.getX(i),W.getY(i),W.getZ(i),W.getW(i)])}return body};
+  // fix(x,y,z) may return [bone,amount] pairs that are blended over the borrowed weights
+  const rig=(pos,idx,fix,uv)=>{const S=samples(),n=pos.length/3,SI=new Uint16Array(n*4),SW=new Float32Array(n*4);
+    for(let i=0;i<n;i++){const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2];const w={};const f=fix?fix(x,y,z):null;let left=1;if(f)for(const[b,a]of f){w[b]=(w[b]||0)+a;left-=a}
+      if(left>0.001){let B=null,bd=1e9;for(const q of S){if(q[0]*x<-0.0004)continue;const d=(q[0]-x)*(q[0]-x)+(q[1]-y)*(q[1]-y)*1.6+(q[2]-z)*(q[2]-z);if(d<bd){bd=d;B=q}}for(let k=0;k<4;k++)if(B[7+k]>0)w[B[3+k]]=(w[B[3+k]]||0)+B[7+k]*left}
+      const L=Object.entries(w).sort((a,b)=>b[1]-a[1]).slice(0,4),t=L.reduce((a,b)=>a+b[1],0)||1;L.forEach(([b,a],k)=>{SI[i*4+k]=+b;SW[i*4+k]=a/t})}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));if(uv)g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('skinIndex',new THREE.BufferAttribute(SI,4));g.setAttribute('skinWeight',new THREE.BufferAttribute(SW,4));g.setIndex(idx);g.computeVertexNormals();return g};
+  // rows of points, stitched
+  const sheet=(rows,fix)=>{const p=[],x=[],c=rows[0].length;rows.forEach((r,i)=>r.forEach((v,j)=>{p.push(...v);if(i&&j){const a=(i-1)*c+j-1,b=a+1,d=i*c+j-1,e=d+1;x.push(a,d,b,b,d,e)}}));return rig(p,x,fix)};
+  const merge=G=>{const o2=new THREE.BufferGeometry(),A={position:3,skinIndex:4,skinWeight:4,normal:3},D={position:[],skinIndex:[],skinWeight:[],normal:[]},X=[];let b=0;for(const g of G){for(const k in A)D[k].push(...g.attributes[k].array);for(const i of g.index.array)X.push(i+b);b+=g.attributes.position.count}for(const k in A)o2.setAttribute(k,k==='skinIndex'?new THREE.BufferAttribute(new Uint16Array(D[k]),4):new THREE.Float32BufferAttribute(D[k],A[k]));o2.setIndex(X);return o2};
+  const solid=(g,fix)=>{const q=g.index?g:g;const x=q.index?Array.from(q.index.array):[...Array(q.attributes.position.count).keys()];const r=rig(Array.from(q.attributes.position.array),x,fix);r.setAttribute('normal',q.attributes.normal.clone());return r};
+  const mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t)};
+  // pick part of an existing piece by height
+  const split=(m,key,y0,y1)=>{const g=m.geometry,k=key+'g';if(!TAILOR[k]){const q=g.clone(),p=g.attributes.position,I=g.index?Array.from(g.index.array):[...Array(p.count).keys()],X=[];for(let i=0;i<I.length;i+=3){const y=(p.getY(I[i])+p.getY(I[i+1])+p.getY(I[i+2]))/3;if(y>=y0&&y<y1)X.push(I[i],I[i+1],I[i+2])}q.setIndex(X);TAILOR[k]=q}return TAILOR[k]};
+  // wide trousers with a pressed crease
+  add('legs',suit,()=>merge([1,-1].map(sd=>{const R=[],n=22;for(let i=0;i<=16;i++){const t=i/16,y=mix(1.10,0.045,t),f=ss(0.12,1,t),cx=mix(0.205,0.305,ss(0,1,t)),rx=mix(0.200,0.285,f),rz=mix(0.262,0.325,f),cz=mix(-0.055,-0.02,t);R.push([...Array(n+1).keys()].map(j=>{const a=j/n*Math.PI*2,c=Math.cos(a),q=1+0.075*Math.pow(Math.max(0,c),10)+0.05*Math.pow(Math.max(0,-c),10)+0.018*t*Math.sin(a*5+1);return[sd*(cx+Math.sin(a)*rx*q),y,cz+c*rz*q]}))}
+    return sheet(sd>0?R:R.map(r=>r.slice().reverse()),(x,y)=>y>0.98?[[HIP,ss(0.98,1.08,y)*0.8]]:null)})));
+  // jacket skirt or long coat, open at the front
+  const hem=long?0.30:0.74;add(long?'coat2':'coat1',suit,()=>{const R=[],n=34,N=long?16:9;for(let i=0;i<=N;i++){const t=i/N,y=mix(1.40,hem,t),fl=long?Math.pow(t,0.8):Math.pow(t,0.9),rx=mix(0.385,long?0.67:0.600,fl),rz=mix(0.292,long?0.51:0.450,fl),gap=long?mix(0.30,0.62,fl):mix(0.16,0.52,t*t);R.push([...Array(n+1).keys()].map(j=>{const a=gap+(Math.PI*2-2*gap)*j/n,w=1+0.022*t*Math.sin(a*7);return[Math.sin(a)*rx*w,y-(long?0:0.05*t*Math.max(0,Math.cos(a))),-0.045+Math.cos(a)*rz*w]}))}
+    return sheet(R,(x,y)=>{const d=clamp((1.40-y)/(1.40-hem),0,1);return y>1.15?[[ABD,0.55*d],[HIP,0.15*d]]:[[HIP,long?mix(0.62,0.50,d):0.68]]})});
+  // peaked lapels lie just above the chest
+  add('lapels',lap,()=>merge([1,-1].map(sd=>{const z=(x,y)=>0.232-0.55*Math.pow(Math.max(0,x-0.10),2)*1.9-Math.max(0,y-1.72)*0.34,inn=[[0.135,2.045],[0.150,1.96],[0.150,1.84],[0.138,1.70],[0.112,1.54],[0.070,1.36]],out=[[0.205,2.06],[0.285,1.96],[0.345,1.835],[0.255,1.70],[0.175,1.54],[0.082,1.355]];
+    const R=inn.map((p,i)=>{const q=out[i],r=[];for(let k=0;k<=4;k++){const x=mix(p[0],q[0],k/4),y=mix(p[1],q[1],k/4);r.push([sd*x,y,z(x,y)+0.012])}return r});return sheet(sd>0?R:R.map(r=>r.slice().reverse()))})));
+  // pocket flaps
+  add('flaps',lap,()=>merge([1,-1].map(sd=>{const g=boxGeo(0.17,0.055,0.02,0,0,0);g.rotateY(sd*0.62);g.translate(sd*0.315,1.02,0.215);return solid(g,()=>[[HIP,0.9]])})));
+  // belt buckle
+  add(long?'bk2':'bk1',long?steel:gold,()=>{const p=[];for(const[x,y,w,h]of[[0,0.034,0.115,0.014],[0,-0.034,0.115,0.014],[0.052,0,0.014,0.08],[-0.052,0,0.014,0.08],[0.01,0,0.08,0.010]])p.push(boxGeo(w,h,0.022,x,1.125+y,0.238));return solid(mergeGeos(p),()=>[[HIP,1]])});
+  if(parts.Belt)parts.Belt.material=blk;
+  if(parts.Black)parts.Black.material=suit;
+  const Sh=parts.Shirt,De=parts.Details;
+  const front=(key,mat,y0,top,dz)=>add(key,mat,()=>{const R=[],zf=y=>y<1.6?0.214:y<1.8?mix(0.214,0.192,(y-1.6)/0.2):mix(0.192,0.105,Math.pow((y-1.8)/0.28,1.4));for(let i=0;i<=9;i++)R.push([-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1].map(u=>{const y=mix(top(Math.abs(u)),y0,i/9);return[u*0.165,y,zf(y)+dz-0.030*u*u]}));return sheet(R,(x,y)=>y>1.7?[[TOR,0.8]]:null)});
+  if(!long){front('sk1',cloth('sk',o.skin,0.52),1.70,()=>2.08,0.006);front('top1',vest,1.09,u=>1.80+u*u*0.03,0.014);// square-neck top, bare neckline, fine chain
+    if(De)De.visible=false;if(Sh){const up=add('neck',parts.Skin?cloth('sk',o.skin,0.52):white,()=>split(Sh,'nk',1.76,1.99));up.renderOrder=0;Sh.geometry=split(Sh,'tp',0,1.76);Sh.material=vest;const cuffs=0}
+    add('chain',gold,()=>{const c=new THREE.CatmullRomCurve3([[-0.135,2.07,0.03],[-0.105,1.98,0.135],[-0.045,1.90,0.178],[0,1.878,0.190],[0.045,1.90,0.178],[0.105,1.98,0.135],[0.135,2.07,0.03]].map(p=>new THREE.Vector3(...p)));const t=new THREE.TubeGeometry(c,28,0.0048,5,false),r=new THREE.CylinderGeometry(0.027,0.027,0.012,18);r.rotateX(Math.PI/2);r.translate(0,1.85,0.196);t.translate(0,0,0.014);return solid(mergeGeos([t,r]),()=>[[TOR,1]])});
+    add('stone',blk,()=>{const r=new THREE.CylinderGeometry(0.019,0.019,0.012,18);r.rotateX(Math.PI/2);r.translate(0,1.85,0.202);return solid(r,()=>[[TOR,1]])})}
+  else{front('sh2',white,1.55,()=>2.07,0.004);front('vs2',vest,1.09,u=>1.585+u*0.33,0.016);// white shirt, checked tie, buttoned waistcoat
+    if(Sh){const g0=Sh.geometry;Sh.geometry=split(Sh,'ws',1.66,9);Sh.material=white;add('wc',vest,()=>split({geometry:g0},'wv',0,1.66));}
+    if(De)De.visible=false;
+    if(!TAILOR.tie){const t=canvasTex(64,64,g=>{g.fillStyle='#4b4e54';g.fillRect(0,0,64,64);g.fillStyle='rgba(15,16,18,.6)';g.fillRect(0,0,22,64);g.fillRect(0,0,64,22);g.fillStyle='rgba(225,226,230,.7)';g.fillRect(42,0,3,64);g.fillRect(0,42,64,3)},true);TAILOR.tie=envReg(new THREE.MeshStandardMaterial({map:t,roughness:0.6,skinning:true,side:THREE.DoubleSide}),0.5)}
+    add('tieG',TAILOR.tie,()=>{const Y=[[2.02,0.034,0.150],[1.965,0.042,0.176],[1.935,0.028,0.186],[1.80,0.046,0.212],[1.70,0.056,0.222],[1.52,0.052,0.224]],p=[],x=[],u=[];Y.forEach(([y,w,z],i)=>{for(const k of[-1,0,1]){p.push(k*w,y,z+(k?0:0.016));u.push((k*w*0.8-y*0.6)*5.5,(k*w*0.8+y*0.6)*5.5)}if(i)for(const k of[0,1]){const a=(i-1)*3+k,b=a+1,d=i*3+k,e=d+1;x.push(a,d,b,b,d,e)}});return rig(p,x,()=>[[TOR,1]],u)});
+    add('collar',white,()=>merge([1,-1].map(sd=>sheet((sd>0?[[[0.02,2.045,0.150],[0.075,2.075,0.12],[0.15,2.10,0.03]],[[0.055,1.945,0.195],[0.13,1.985,0.165],[0.185,2.045,0.06]]]:[[[-0.15,2.10,0.03],[-0.075,2.075,0.12],[-0.02,2.045,0.150]],[[-0.185,2.045,0.06],[-0.13,1.985,0.165],[-0.055,1.945,0.195]]]),()=>[[TOR,1]]))));
+    add('btns',blk,()=>{const p=[];for(const y of[1.58,1.47,1.36,1.25]){const c=new THREE.CylinderGeometry(0.017,0.017,0.014,12);c.rotateX(Math.PI/2);c.translate(0,y,0.236);p.push(c)}return solid(mergeGeos(p))})}
+  // long straight hair instead of the ponytail
+  if(parts.Hair){const H=parts.Hair,g=H.geometry;if(!TAILOR.hr){const q=g.clone(),p=g.attributes.position,I=g.index?Array.from(g.index.array):[...Array(p.count).keys()],X=[];for(let i=0;i<I.length;i+=3){let mz=0,my=0;for(let k=0;k<3;k++){mz+=p.getZ(I[i+k])/3;my+=p.getY(I[i+k])/3}if(!(mz<-0.545||(mz<-0.44&&my<2.28)))X.push(I[i],I[i+1],I[i+2])}q.setIndex(X);TAILOR.hr=q}H.geometry=TAILOR.hr;H.material=hair;
+    add('drape',hair,()=>{const R=[],n=26,N=14;for(let i=0;i<=N;i++){const t=i/N,y=mix(3.02,1.62,t),op=mix(1.05,1.35,ss(0.2,0.8,t)),rx=(0.52*ss(-0.30,0.16,t)+0.05*Math.sin(t*3))*mix(1,0.80,ss(0.45,1,t)),rz=mix(0.53,0.36,ss(0.25,1,t))*ss(-0.30,0.16,t);R.push([...Array(n+1).keys()].map(j=>{const a=op+(Math.PI*2-2*op)*j/n,w=1+0.02*Math.sin(a*17+t*2);return[Math.sin(a)*rx*w,y-0.05*Math.abs(Math.sin(a*6))*t*t,-0.02+Math.cos(a)*rz*w-0.05*t]}))}
+      return sheet(R,(x,y)=>{const h=ss(1.75,2.35,y);return[[HEAD,h],[TOR,1-h]]})})}
+}
 function skinHuman(h){const o=h.o||{};const T=pickTpl(o);if(!T){h.noSkin=true;return}
   const model=THREE.SkeletonUtils.clone(T.scene);
   const recol={Skin:o.skin||'#c68642',Shirt:o.shirt,Pants:o.shorts?null:o.pants,Hair:o.hair,Belt:o.pants?shadeHex(o.pants,-0.25):null,Face:o.hair||'#1a1210'};
   model.traverse(m=>{if(!m.isMesh)return;const mats=Array.isArray(m.material)?m.material:[m.material];
-    const nm=mats.map(b=>skinMat(b,recol[b.name]||null,b.name==='Face'));m.material=Array.isArray(m.material)?nm:nm[0];
+    const nm=mats.map(b=>skinMat(b,recol[b.name]||null,b.name==='Face',!!(o.female||o.dress)));m.material=Array.isArray(m.material)?nm:nm[0];
     m.castShadow=SHADOWS&&!o.lite;m.frustumCulled=false});
+  if(o.wear)tailor(model,o);
   const wrap=new THREE.Group();model.scale.set(T.scale*BODY.w,T.scale,T.scale*BODY.w);model.position.y=-T.minY*T.scale;wrap.add(model);
   // hide the old box body (keep weapons visible)
   const props=h.eR?h.eR.children.filter(c=>c.userData&&c.userData.prop!==undefined):[];const keepVis=new Set();for(const pr of props)pr.traverse(m=>keepVis.add(m));
@@ -2352,7 +2412,7 @@ const MENUSHOTS=[[icx(3)-1.5,1.9,icx(1)+18,0,0.02,0.75,-9,5.5,70],[icx(4)-14,3.2
 function updateCamera(dt){
   let tx,ty,tz;
   if(state==='sport'){sportCam(dt);return}
-  if(state==='select'){camS.yaw+=dt*0.35;const hx=player.x,hz=player.z;camera.position.set(hx+Math.sin(camS.yaw)*3.9,1.75,hz+Math.cos(camS.yaw)*3.9);camera.lookAt(hx,0.62,hz);camFocus.x=hx;camFocus.z=hz;return}
+  if(state==='select'){camS.yaw+=dt*0.35;const hx=player.x,hz=player.z;camera.position.set(hx+Math.sin(camS.yaw)*3.1,1.5,hz+Math.cos(camS.yaw)*3.1);camera.lookAt(hx,0.86,hz);camFocus.x=hx;camFocus.z=hz;return}
   if(state==='menu'){// slow street-level shots of the city at golden hour, cutting every ten seconds
     menuT+=Math.max(0,dt)||0;const n=Math.floor(menuT/10)%MENUSHOTS.length,k=menuT%10,s=MENUSHOTS[n];cv.style.opacity=k<0.1&&menuT>1||k>9.55?0:1;
     camera.position.set(s[0]+s[3]*k,s[1]+s[4]*k,s[2]+s[5]*k);camera.lookAt(s[0]+s[6],s[7],s[2]+s[8]);camFocus.x=s[0]+s[6]*0.4;camFocus.z=s[2]+s[8]*0.4;return}
@@ -2926,7 +2986,7 @@ function startMission(g){
   mission=m;if(g.big)setupMission(m);giverLock=g.id;big(g.name.toUpperCase(),g.desc,g.col);sfx('pass');
 }
 function endMission(ok,reason){if(!mission)return;const g=mission.g;
-  if(ok){player.money+=g.reward;done[g.id]++;big('MISSION PASSED','+$'+g.reward.toLocaleString(),'#ffb02e');sfx('pass');save()}else{big('MISSION FAILED',reason||'','#d9392f');sfx('fail')}
+  if(ok){const pay=g.reward+heroCut(g.reward);player.money+=pay;done[g.id]++;big('MISSION PASSED','+$'+pay.toLocaleString(),'#ffb02e');sfx('pass');save()}else{big('MISSION FAILED',reason||'','#d9392f');sfx('fail')}
   if(g.big)cleanMission(mission);if(mission.id==='fight')for(const p of peds)if(p.mission){p.mission=false}
   mission=null;cpPillar.visible=cpNext.visible=false}
 function updateMission(dt){
@@ -3019,7 +3079,7 @@ function buildSportsCity(){
 function crowdOn(){crowdWant=true}function crowdOff(){crowdWant=false}
 function cheer(big){play('cheer',big?0.6:0.36,{gap:1})}
 // ---------- athletes ----------
-const KIT={inner:null,scarf:null,sleeves:'short',coat:false,tie:null,collar:false,belt:false};
+const KIT={wear:null,inner:null,scarf:null,sleeves:'short',coat:false,tie:null,collar:false,belt:false};
 function makeAthlete(o,racket,bat){const h=makeHuman(Object.assign({lite:isTouch,sleeves:'short'},o));
   if(racket){const r=new THREE.Group();r.position.y=-0.36;r.userData.prop=0;h.eR.add(r);const hd=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.4,5),M('#222'));hd.position.y=-0.2;r.add(hd);const ring=new THREE.Mesh(new THREE.TorusGeometry(0.12,0.012,5,16),M('#d9392f'));ring.position.y=-0.52;r.add(ring);const str=new THREE.Mesh(new THREE.CircleGeometry(0.115,14),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.35,side:THREE.DoubleSide}));str.position.y=-0.52;r.add(str)}
   if(bat){const b=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.85,0.05),M('#e8d2a0'));b.position.y=-0.75;b.userData.prop=-0.36;h.eR.add(b);const hd=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.3,6),M('#222'));hd.position.y=-0.42;hd.userData.prop=-0.36;h.eR.add(hd)}
@@ -3096,7 +3156,7 @@ function endSport(result,reward){
   let cash=0,note='';if(result==='win'){storyEvent('sportwin',s.id,Math.round(s.diff));cash=o.league!==undefined?lgPrize(s.id):reward;sfx('pass');stats.sportsWins=(stats.sportsWins||0)+1}else if(result==='draw')cash=Math.floor((o.league!==undefined?lgPrize(s.id):reward)/4);else sfx('fail');
   if(o.league!==undefined)note=lgResult(s.id,result);
   const D=daily();if(!LG.dayDone&&D[0]===s.id&&D[2](st,result)){LG.dayDone=true;cash+=25000;note+=(note?' ':'')+"Today's challenge done, +"+fmtMoney(25000)+'.';lgSave()}
-  player.money+=cash;save();openSport(v,{r:result,cash,note,score:s.final||'',lines:s.lines?s.lines():[]})
+  cash+=heroCut(cash);player.money+=cash;save();openSport(v,{r:result,cash,note,score:s.final||'',lines:s.lines?s.lines():[]})
 }
 function lgResult(id,r){const g=LG[id];let n='';if(r==='win'){g.w++;g.pts++;g.streak++;g.best=Math.max(g.best,g.streak);if(g.pts>=2){g.pts=0;if(g.div<5){g.div++;n='Promoted to the '+DIVS[g.div]+'!'}else n='Champions of the '+DIVS[5]+'!'}}else if(r==='lose'){g.l++;g.streak=0;if(g.pts>0)g.pts--}lgSave();return n}
 const KEEPCAPS=/^(TGC|SMG|RPG|HQ|DJ|GP|HM|DM|SM|FM|PC|OK|VIP|[A-Z]{1,2})$/;
@@ -3958,6 +4018,8 @@ const CREW=[
     lines:['I am Khushi. I am studying law, and one day I will fight every case for TGC. And win.','My crazy task: my case files must reach court on time. Score 1,500 in TGC Metro Dash.','Objection! Nobody talks badly about the crew while I am here.','Loyalty is my first law. Trust is my second.']},
   {id:'maxi',name:'TGC Maxi',tag:'CREW · THE MUSCLE',o:{shirt:'#c1121f',sleeves:'none',muscle:true,pants:'#2b2a33',skin:'#a86b3c',hair:'#1b1b1b',hairStyle:'buzz',beard:true,shoes:'#1d1c22'},voice:{pitch:0.82},
     lines:['I train every day, Bhai. The muscle of TGC.','I built the TGC Formula circuit north of the city. Beat me there on HARD.','Nobody touches the crew while I am around.']},
+  {id:'kexi',name:'TGC Kexi',tag:'BUSINESS HEAD',o:{female:true,wear:'power',shirt:'#0c0c0e',coat:true,coatCol:'#0c0c0e',inner:'#141416',pants:'#0c0c0e',sleeves:'long',skin:'#e3b48c',hair:'#0f0d0d',hairStyle:'pony',shoes:'#0c0c0e',belt:true},voice:{female:true,pitch:1.05},
+    lines:['I am Kexi. The crew makes noise, I make the numbers work.','Every car, every match, every mission is an investment. Pick the ones that pay.','Harbour Heist pays well if you plan the exit first. The boat is on the side of the quay.','Never sign anything in a hurry. Never.']},
   {id:'yash',name:'TGC Yash',tag:'OWNER OF TGC',o:{shirt:'#141418',inner:'#f2f2f2',sleeves:'long',pants:'#1f2a44',skin:'#c68642',hair:'#141414',hairStyle:'quiff',beard:true,shoes:'#f2f2f2',sole:'#141418',watch:'#d4af37',belt:true,collar:true},
     lines:['I am Yash, the owner of TGC. We built this city for our brothers and sisters.','Brotherhood, loyalty, trust and faith. Never forget it.']},
   {id:'seal',name:'TGC Seal',tag:'CORE MEMBER',far:'pier',o:{shirt:'#1d3557',inner:'#a8dadc',sleeves:'short',pants:'#d9cfb8',shorts:true,skin:'#c68642',hair:'#1b1b1b',hairStyle:'short',shades:true},
@@ -3984,18 +4046,19 @@ function nearCrew(){if(player.car||inside)return null;const me=heroId();for(cons
 function crewTalk(e){const m=e.m;if(m.giver||(m.id==='yash'&&heroId()==='parth')){bossTalk();return}
   let line=pick(m.lines);player.crewMet=player.crewMet||{};
   if(m.far&&!player.crewMet[m.id]){player.crewMet[m.id]=1;player.money+=2000;line=m.lines[0]+' '+m.lines[1];setTimeout(()=>{big('CREW BONUS','+'+fmtMoney(2000)+' from '+m.name,'#e9e6dc');sfx('cash')},400);save()}
-  showDialog(m.name+' · '+m.tag,line,[{t:'Respect, brother!'}],m.voice||{pitch:1})}
+  showDialog(m.name+' · '+m.tag,line,[{t:m.o.female?'Respect!':'Respect, brother!'}],m.voice||{pitch:1})}
 function crewTick(dt){const me=heroId(),t=player.car||player;
   for(const e of crewEnts){const vis=e.m.id!==me&&!(e.m.id==='yash'&&me!=='parth');e.h.root.visible=vis;const dd=d2(e.x,e.z,t.x,t.z);
     if(vis&&dd<80*80){e.a=Math.atan2(t.x-e.x,t.z-e.z);animHuman(e.h,e,dt);e.h.root.rotation.y=e.a;const p=dd<22*22&&state==='play'&&!inside&&toScreen(e.x,2.4,e.z);if(p){e.el.hidden=false;e.el.style.left=p.x+'px';e.el.style.top=p.y+'px'}else e.el.hidden=true}else e.el.hidden=true}
   const g=giverEnt();if(g){BOSS.x=g.x;BOSS.z=g.z;BOSS.name=g.m.name}}
+const heroCut=n=>Math.round(n*((HEROES[heroIdx]||{}).cut||0));
 function callMe(){const H=HEROES[heroIdx]||{};return H.call||H.name||'Bhai'}
 
 // ---------- v5: intro story ----------
 const INTRO=[
   {k:'A TGC PRODUCTION',h:'WELCOME TO TGC',p:'TGC, The Game Changers, is not just a group. It is a bond. Brotherhood, loyalty, trust and faith. That is what holds us together.'},
   {k:'THE OWNER',h:'TGC YASH',p:'This city was built by TGC Yash, the owner of TGC, together with the TGC core crew. We made it so that our friends and close ones can come in, play and enjoy it together.'},
-  {k:'THE CORE CREW',h:'THE BROTHERHOOD',p:'TGC Parth, our founding member. TGC Shahrukh, TGC Sunny and TGC Khushi, the main crew. TGC Seal, HM, DM and SM. And the whole TGC family: Maxi, Maddie, Aru, Ekkar, Akaza, Anni, Anuj, BNL Anmol, Hasan, Tarshan, Itlex, Jicks, Kratos, Mafia, Mohit, Rahul, Sadik and Sarkar.'},
+  {k:'THE CORE CREW',h:'THE BROTHERHOOD',p:'TGC Parth, our founding member. TGC Shahrukh, TGC Sunny and TGC Khushi, the main crew. TGC Kexi, who runs the business. TGC Seal, HM, DM and SM. And the whole TGC family: Maxi, Maddie, Aru, Ekkar, Akaza, Anni, Anuj, BNL Anmol, Hasan, Tarshan, Itlex, Jicks, Kratos, Mafia, Mohit, Rahul, Sadik and Sarkar.'},
   {k:'THE CITY',h:'CRAZY THINGS HAPPEN HERE',p:'A football stadium, a cricket ground, a badminton arena, the TGC Formula race track, and two endless runners: TGC Village Run and TGC Metro Dash. Shops, a mall, TGC Club, and TGC Exclusive with hypercars nobody can steal. The crew has crazy, hard tasks waiting for you.'},
   {k:'WHAT IS NEXT',h:'MULTIPLAYER IS COMING',p:'Multiplayer is coming very soon. New features arrive day by day, and the TGC crew keeps making every part of the city better. Now go. The crew is waiting for you at TGC HQ.'},
 ];
@@ -4515,7 +4578,8 @@ function resume(){state='play';show(null);mouse.down=mouse.rdown=false;lockWante
 function renderStats(){const got=tokens.filter(t=>t.got).length,md=Object.values(done).filter(v=>v>0).length;
   $('#statgrid').innerHTML=[['Cash','$'+Math.floor(player.money).toLocaleString()],['Missions passed',`${md} of 4`],['Tokens found',`${got} of ${tokens.length}`],['Knockouts',stats.ko],['Cars wrecked',stats.cars],['Highest wanted level',stats.maxStars?stats.maxStars+' of 5':'None'],['Play time',Math.floor(stats.time/60)+'m '+Math.floor(stats.time%60)+'s']].map(([a,b])=>`<div class="stat"><small>${a}</small><b>${b}</b></div>`).join('')}
 let pendingFresh=false,showT=0,showI=0;
-function renderHero(){const H=HEROES[heroIdx];const tc=s=>s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace(/\bTgc\b/g,'TGC').replace(/ Of /g,' of ');$('#heroName').textContent=tc(H.name.replace('TGC ',''));$('#heroRole').textContent=tc(H.role).replace(' · ',', ');$('#heroDesc').textContent=H.desc;$('#heroDots').innerHTML=HEROES.map((_,i)=>`<i class="${i===heroIdx?'on':''}"></i>`).join('')}
+function renderHero(){const H=HEROES[heroIdx];const tc=s=>s.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()).replace(/\bTgc\b/g,'TGC').replace(/ Of /g,' of ');$('#heroName').textContent=tc(H.name.replace('TGC ',''));$('#heroRole').textContent=tc(H.role).replace(' · ',', ');$('#heroDesc').textContent=H.desc;$('#heroLook').hidden=!H.os;if(H.os)$('#heroLook').textContent='Outfit: '+H.looks[H.look];$('#heroDots').innerHTML=HEROES.map((_,i)=>`<i class="${i===heroIdx?'on':''}"></i>`).join('')}
+$('#heroLook').onclick=()=>{const H=HEROES[heroIdx];if(!H.os)return;H.look=(H.look+1)%H.os.length;H.o=H.os[H.look];try{localStorage.setItem('tgc-look',H.look)}catch(e){}setHero(heroIdx);renderHero();sfx('pickup')};
 function openSelect(fresh){initAudio();pendingFresh=fresh;state='select';player.seated=false;player.car=null;player.x=START.x;player.z=START.z-6;player.y=0;player.a=0;player.spd=0;player.down=0;player.dead=false;player.act=null;player.h.root.visible=true;camS.yaw=0;renderHero();show('select')}
 function selectTick(dt){gtime+=dt;showT+=dt;if(showT>2.2){showT=0;showI=(showI+1)%5;player.dance=false;if(showI===1){player.combo=2;player.comboT=0;player.act='punch';player.actT=0;player.actDur=0.42;player.side=-1}else if(showI===2){player.act='kick';player.actT=0;player.actDur=0.55}else if(showI===3)player.dance=true;else if(showI===4){player.act='punch';player.combo=0;player.actT=0;player.actDur=0.3;player.side=1}}
   if(player.act){player.actT+=dt;if(player.actT>=player.actDur)player.act=null}player.weapon=0;animHuman(player.h,player,dt);player.h.root.position.set(player.x,0,player.z);player.h.root.rotation.y=player.a+Math.sin(gtime*0.4)*0.3;
