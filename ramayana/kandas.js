@@ -21,7 +21,7 @@ const garlM=()=>prop('garl',()=>{const L_=[],c1=C3('#f0a020'),c2=C3('#e8e0d0'),c
 const setP=(p,x,y,z,yaw,pose)=>{p.pos.set(x,y,z);p.yaw=yaw;p.gait=0;p.mixTo=null;if(pose)p.setPose(pose,30);p.g.rotation.x=0;p.g.scale.setScalar(1);return p};
 const pBow=(R,dir,pull,show)=>{R.g.rotation.y=R.yaw;R.g.updateMatrixWorld(true);const h=_hd.setFromMatrixPosition(R.B.handL.matrixWorld);BOW.set(h,dir,pull,show);return h},_hd=V3(),_dr=V3();
 const quietH=(x,y,z)=>{H.g.visible=false;H.gait=0;H.vel.set(0,0,0);H.pos.set(x,y,z);H.size=1;H.roll=H.pitch=0;H.setPose('stand',30);G.idle=null;G.mode=null;G.sub=null;G.each=null;boostBlur=0;G.camK=6;J.mesh.visible=false};
-const ringUI=(k,full)=>{const r=$('#aim .f');r.style.strokeDashoffset=170*(1-k);r.style.stroke=full?'#fff':''};
+const ringUI=(k,full)=>{G.full=full;const r=$('#aim .f');r.style.strokeDashoffset=170*(1-k);r.style.stroke=full?'#fff':''};
 const segs=(t,n,on)=>{$('#foe span').textContent=L(S[t]);$('#foe div').innerHTML=Array.from({length:n},(_,i)=>`<u class="${i<on?'':'x'}"></u>`).join('')};
 const smoke=(p,n=1,s=2)=>{for(let i=0;i<n;i++)PT_.add(p.x+rr(-.6,.6),p.y+rr(0,1.8),p.z+rr(-.6,.6),rr(-.6,.6),rr(-.2,1),rr(-.6,.6),rr(.6,1.4)*s,rr(.7,1.5),cSm,0,.55)};
 // ================================================================ Bala: the sacred fire
