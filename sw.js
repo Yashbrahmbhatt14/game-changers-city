@@ -1,8 +1,8 @@
 // Game Changers City: play offline. The page always comes from the network first, so updates arrive at once.
-const V='tgc-26335e6fbf';
+const V='tgc-26335e6fc0';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['/','/js/three.min.js','/js/GLTFLoader.js','/js/SkeletonUtils.js','/icon-192.png','/manifest.webmanifest'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tgc-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/ramayana'))return;
   if(r.mode==='navigate'||u.pathname==='/'||u.pathname.endsWith('.html')){e.respondWith(fetch(r).then(x=>{if(x.ok&&u.pathname==='/'){const c=x.clone();caches.open(V).then(q=>q.put('/',c))}return x}).catch(()=>caches.match('/')));return}
   if(!/^\/(audio|fonts|js|models)\//.test(u.pathname)&&!/^\/(icon|apple)/.test(u.pathname))return;
   e.respondWith(caches.match(r,{ignoreSearch:true}).then(m=>m||fetch(r).then(x=>{if(x.status===200){const c=x.clone();caches.open(V).then(q=>q.put(u.pathname,c))}return x})))});
