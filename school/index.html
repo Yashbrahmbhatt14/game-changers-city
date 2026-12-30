@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo: Central Public English School &amp; Shree Ghanshyam Vidhya Mandir, Ahmedabad</title>
+<meta name="description" content="Demo website prepared by Yash Brahmbhatt for the school's review: Central Public English School (English medium) and Shree Ghanshyam Vidhya Mandir (Gujarati medium), Nava Naroda, Ahmedabad.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f2a5c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="School website demo: CPES & Shree Ghanshyam Vidhya Mandir">
+<meta property="og:description" content="Demo prepared by Yash Brahmbhatt for the school's review.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 58 13v18c0 16-11 26-26 30C17 57 6 47 6 31V13Z' fill='%23f5a623'/%3E%3Cpath d='M18 30c5-3 10-3 14 0 4-3 9-3 14 0v14c-5-3-10-3-14 0-4-3-9-3-14 0Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+:root{--navy:#0f2a5c;--navy-2:#1b3f86;--gold:#f5a623;--gold-d:#b87205;--ink:#14213d;--muted:#5d6b82;--bg:#fbf8f2;--line:#ece6da;--sky:#e8f0ff;--rose:#ffe9e6;--mint:#e3f6ee;--sun:#fff3d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;font-family:inherit;transition:.25s;cursor:pointer;border:0}
+.btn-g{background:var(--gold);color:#1a1200;box-shadow:0 10px 24px -10px rgba(245,166,35,.9)}
+.btn-g:hover{background:#d98c0b;transform:translateY(-2px)}
+.btn-n{background:var(--navy);color:#fff}
+.btn-n:hover{background:var(--navy-2);transform:translateY(-2px)}
+.btn-o{border:1.5px solid currentColor;background:transparent}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);margin-bottom:12px}
+section{padding:92px 0}
+.head{text-align:center;max-width:660px;margin:0 auto 50px}
+.head h2{font-size:clamp(30px,4.4vw,44px);margin-bottom:12px}
+.head p{color:var(--muted)}
+.demo{background:var(--gold);color:#1a1200;text-align:center;font-size:13.5px;font-weight:600;padding:8px 16px}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{display:block;font-family:Fraunces,serif;font-size:18px;color:var(--navy);line-height:1.1}
+.brand small{display:block;font-size:12px;color:var(--muted)}
+.links{display:flex;gap:24px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--navy)}
+.nav .btn{padding:10px 20px;white-space:nowrap}
+@media(max-width:1000px){.links{display:none}}
+@media(max-width:560px){.brand b{font-size:14.5px}.brand small{font-size:10.5px}.brand svg{width:38px;height:38px}.nav .btn{padding:9px 14px;font-size:13px}.nav{height:66px;gap:10px}}
+
+.ticker{background:var(--navy);color:#fff;font-size:14px;overflow:hidden;white-space:nowrap}
+.ticker .in{display:inline-block;padding:9px 0;animation:tk 32s linear infinite}
+.ticker span{margin:0 34px}
+.ticker b{color:var(--gold)}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+.hero{padding:64px 0 110px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,#ffe7b8 0,transparent 65%);right:-160px;top:-160px;z-index:-1}
+.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800;color:var(--navy);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--gold-d)}
+.hero p{font-size:18px;color:var(--muted);max-width:530px;margin-bottom:30px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.badges span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;color:var(--navy)}
+.art{position:relative;aspect-ratio:1/1;max-width:500px;margin-left:auto;width:100%}
+.art .sun{position:absolute;inset:0;border-radius:40px;background:linear-gradient(160deg,#ffd27a,#f5a623 55%,#e2861a);box-shadow:0 40px 80px -40px rgba(15,42,92,.5);overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 18px 40px -16px rgba(15,42,92,.35);display:flex;align-items:center;gap:12px;font-size:13px;animation:fl 5s ease-in-out infinite}
+.chip b{display:block;font-size:15px;color:var(--navy)}
+.chip .i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--sky)}
+.c1{left:-22px;bottom:26px}.c2{right:-14px;top:24px;animation-delay:-2.5s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+@media(max-width:900px){.hero{padding-top:44px}.hero-g{grid-template-columns:1fr}.art{margin:0 auto;max-width:420px}.c1{left:8px}.c2{right:8px}}
+
+.strip{background:var(--navy);color:#fff;border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);padding:30px 16px;margin-top:-60px;position:relative;z-index:2}
+.strip div{text-align:center;padding:0 12px;border-right:1px solid rgba(255,255,255,.14)}
+.strip div:last-child{border:0}
+.strip b{font-family:Fraunces,serif;font-size:26px;color:var(--gold);display:block}
+.strip span{font-size:13px;opacity:.85}
+@media(max-width:720px){.strip{grid-template-columns:1fr 1fr;row-gap:24px}.strip div:nth-child(2){border:0}}
+
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ab h2{font-size:clamp(30px,4vw,42px);margin-bottom:18px}
+.ab p{color:var(--muted);margin-bottom:14px}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.val{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.val .e{font-size:26px;margin-bottom:8px}
+.val h3{font-size:19px;margin-bottom:4px}
+.val p{font-size:14px;margin:0}
+@media(max-width:860px){.ab{grid-template-columns:1fr}}
+
+.med{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.mc{border-radius:28px;padding:34px;position:relative;overflow:hidden}
+.mc.en{background:linear-gradient(150deg,#0f2a5c,#1b3f86);color:#fff}
+.mc.gu{background:linear-gradient(150deg,#f5a623,#e2861a);color:#1a1200}
+.mc .lang{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18);margin-bottom:16px}
+.mc.gu .lang{background:rgba(255,255,255,.4)}
+.mc h3{font-size:clamp(24px,3vw,30px);margin-bottom:6px}
+.mc .gname{font-size:18px;font-weight:600;margin-bottom:14px}
+.mc p{margin-bottom:18px}
+.mc ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.mc li::before{content:"✓  ";font-weight:700}
+.mc .big{position:absolute;right:20px;bottom:-14px;font-family:Fraunces,serif;font-size:120px;opacity:.12;line-height:1}
+@media(max-width:820px){.med{grid-template-columns:1fr}}
+
+.pr{background:#fff}
+.pr-card{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,var(--sky),#fff);border:1px solid var(--line);border-radius:30px;padding:48px}
+.pr-av{width:150px;height:150px;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-family:Fraunces,serif;font-size:58px;font-weight:800;box-shadow:0 0 0 8px #fff,0 20px 40px -20px rgba(15,42,92,.5)}
+.pr-card h2{font-size:clamp(22px,2.8vw,30px);color:var(--navy);margin-bottom:14px}
+.pr-card p{color:var(--muted);margin-bottom:14px}
+.pr-card .sig b{display:block;font-size:17px}
+.pr-card .sig span{color:var(--muted);font-size:14px}
+@media(max-width:760px){.pr-card{grid-template-columns:1fr;padding:30px 24px;text-align:center}.pr-av{margin:0 auto}}
+
+.acad{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ac{border-radius:24px;padding:28px}
+.ac .g{display:inline-block;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;margin-bottom:14px}
+.ac h3{font-size:22px;margin-bottom:8px}
+.ac p{font-size:14.5px;color:#3d4a60}
+.a1{background:var(--sun)}.a2{background:var(--mint)}.a3{background:var(--sky)}.a4{background:var(--rose)}
+@media(max-width:960px){.acad{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.acad{grid-template-columns:1fr}}
+
+.cel{background:var(--navy);color:#fff}
+.cel .head p{color:rgba(255,255,255,.78)}
+.cel .tag{color:var(--gold)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ce{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:26px}
+.ce .e{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;margin-bottom:16px;background:rgba(245,166,35,.18)}
+.ce h3{font-size:20px;margin-bottom:6px}
+.ce p{font-size:14px;color:rgba(255,255,255,.78)}
+@media(max-width:960px){.cg{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cg{grid-template-columns:1fr}.ce{display:grid;grid-template-columns:54px 1fr;column-gap:16px;padding:20px}.ce .e{grid-row:span 2;margin:0}}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.gal figure{border-radius:20px;overflow:hidden;position:relative;display:grid;place-items:center;text-align:center;color:var(--navy);font-weight:600;font-size:14px}
+.gal .e{font-size:40px;display:block;margin-bottom:6px}
+.gal figure:nth-child(1){grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#ffd27a,#f5a623)}
+.gal figure:nth-child(2){background:var(--sky)}.gal figure:nth-child(3){background:var(--mint)}
+.gal figure:nth-child(4){background:var(--rose)}.gal figure:nth-child(5){background:var(--sun)}
+.gnote{text-align:center;margin-top:22px;color:var(--muted);font-size:14px}
+.gnote a{color:var(--navy);font-weight:600;text-decoration:underline}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+
+.adm{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.adm>*{min-width:0}
+.steps{list-style:none;display:grid;gap:14px;margin:22px 0}
+.steps li{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:15px}
+.steps b{width:32px;height:32px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none;font-size:14px}
+.docs{font-size:14px;color:var(--muted)}
+.docs strong{color:var(--ink)}
+form.bf{background:var(--navy);color:#fff;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bf h3{grid-column:1/-1;font-size:26px}
+.bf .sub{grid-column:1/-1;font-size:14px;opacity:.85;margin-top:-6px}
+.bf label{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0;align-content:start}
+.bf .full{grid-column:1/-1}
+.bf input,.bf select,.bf textarea{font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1.5px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;width:100%;min-width:0;color-scheme:dark}
+.bf select option{color:var(--ink);background:#fff}
+.bf ::placeholder{color:rgba(255,255,255,.62)}
+.bf input:focus,.bf select:focus,.bf textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.bf .err{font-size:14px;color:#ffd27a;font-weight:600;text-align:center}
+.bf .err:empty{display:none}
+.bf .note{font-size:12.5px;opacity:.8;text-align:center}
+@media(max-width:860px){.adm{grid-template-columns:1fr}}
+@media(max-width:560px){form.bf{grid-template-columns:1fr;padding:26px 20px}}
+
+.faq{max-width:780px;margin:0 auto}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--gold-d);line-height:1;transition:.2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);font-size:15px;margin-top:10px}
+
+.ct{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}
+.ct>*{min-width:0}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;display:grid;gap:18px;align-content:start}
+.cbox h3{font-size:24px}
+.it{display:flex;gap:14px;align-items:flex-start}
+.it .i{width:44px;height:44px;border-radius:14px;background:var(--sun);display:grid;place-items:center;font-size:20px;flex:none}
+.it small{display:block;color:var(--muted);font-size:12px}
+.it a{font-weight:600;overflow-wrap:anywhere}
+.map{position:relative;border-radius:26px;overflow:hidden;min-height:420px;background:var(--sky);border:1px solid var(--line)}
+.map iframe{position:absolute;inset:0;z-index:1;width:100%;height:100%;border:0}
+.map .fb{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:24px}
+.map .fb b{font-family:Fraunces,serif;font-size:22px;color:var(--navy)}
+@media(max-width:860px){.ct{grid-template-columns:1fr}.cbox{padding:26px 20px}}
+
+footer{background:#0a1d40;color:rgba(255,255,255,.75);padding:56px 0 30px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:34px}
+footer h4{color:#fff;font-size:15px;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:var(--gold)}
+.fb2{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+
+.wa{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(37,211,102,.7);z-index:60}
+.mbar{display:none}
+@media(max-width:760px){
+  section{padding:68px 0}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+  .mbar .btn{padding:13px 10px}
+  .wa{display:none}
+  body{padding-bottom:76px}
+}
+.js .reveal{opacity:0;transform:translateY(24px);transition:.8s}
+.js .reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div class="demo">Demo website by Yash Brahmbhatt, for the school's review. Not the official website yet.</div>
+<div class="ticker"><div class="in">
+  <span>📢 <b>Admissions open</b> · K.G. to Class 12 · English &amp; Gujarati medium</span>
+  <span>🏆 Annual sports and writing competitions</span>
+  <span>🇮🇳 Republic Day &amp; Independence Day celebrations</span>
+  <span>🪔 Diwali rangoli competition</span>
+  <span aria-hidden="true">📢 <b>Admissions open</b> · K.G. to Class 12 · English &amp; Gujarati medium</span>
+  <span aria-hidden="true">🏆 Annual sports and writing competitions</span>
+  <span aria-hidden="true">🇮🇳 Republic Day &amp; Independence Day celebrations</span>
+  <span aria-hidden="true">🪔 Diwali rangoli competition</span>
+</div></div>
+
+<nav>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 58 13v18c0 16-11 26-26 30C17 57 6 47 6 31V13Z" fill="#f5a623"/><path d="M18 30c5-3 10-3 14 0 4-3 9-3 14 0v14c-5-3-10-3-14 0-4-3-9-3-14 0Z" fill="#fff"/><path d="m32 13 3 5 5 .5-4 3.5 1 5-5-2.5-5 2.5 1-5-4-3.5 5-.5Z" fill="#0f2a5c"/></svg>
+      <span><b>Central Public English School</b><small>&amp; Shree Ghanshyam Vidhya Mandir</small></span>
+    </a>
+    <div class="links"><a href="#about">About</a><a href="#mediums">Mediums</a><a href="#academics">Academics</a><a href="#events">Celebrations</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div>
+    <a class="btn btn-n" href="#admissions">Enquire Now</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-g">
+    <div class="reveal">
+      <span class="tag">GSEB · English &amp; Gujarati Medium</span>
+      <h1>Nurturing young minds with <em>knowledge</em>, discipline &amp; confidence.</h1>
+      <p>Central Public English School and Shree Ghanshyam Vidhya Mandir in Nava Naroda, Ahmedabad give every child quality education, strong values and the confidence to shine, from K.G. to Class 12.</p>
+      <div class="cta">
+        <a class="btn btn-g" href="#admissions">Admission Enquiry</a>
+        <a class="btn btn-o tel-link" href="#contact" style="color:var(--navy)">📞 Call the School</a>
+      </div>
+      <div class="badges"><span>📘 GSEB Board</span><span>🗣️ English Medium</span><span>🗣️ ગુજરાતી માધ્યમ</span><span>👫 Co-Education</span></div>
+    </div>
+    <div class="art reveal">
+      <div class="sun">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="300" cy="90" r="46" fill="#fff6dc" opacity=".9"/>
+          <path d="M0 300 Q100 260 200 285 T400 270 V400 H0Z" fill="#2f9e6e"/>
+          <path d="M0 330 Q120 300 240 325 T400 315 V400 H0Z" fill="#25875c"/>
+          <rect x="95" y="165" width="210" height="140" rx="6" fill="#fff"/>
+          <polygon points="85,170 200,105 315,170" fill="#0f2a5c"/>
+          <rect x="182" y="235" width="36" height="70" rx="4" fill="#0f2a5c"/>
+          <g fill="#bcd2ff"><rect x="115" y="190" width="34" height="28" rx="4"/><rect x="163" y="190" width="34" height="28" rx="4"/><rect x="211" y="190" width="34" height="28" rx="4"/><rect x="259" y="190" width="28" height="28" rx="4"/><rect x="115" y="240" width="34" height="28" rx="4"/><rect x="250" y="240" width="34" height="28" rx="4"/></g>
+          <line x1="200" y1="105" x2="200" y2="60" stroke="#0f2a5c" stroke-width="4"/>
+          <rect x="200" y="60" width="38" height="8" fill="#ff9933"/><rect x="200" y="68" width="38" height="8" fill="#fff"/><rect x="200" y="76" width="38" height="8" fill="#138808"/>
+          <circle cx="219" cy="72" r="3" fill="#0a3a8a"/>
+          <g fill="#0f2a5c"><circle cx="130" cy="322" r="9"/><rect x="123" y="330" width="14" height="22" rx="5"/><circle cx="270" cy="322" r="9"/><rect x="263" y="330" width="14" height="22" rx="5"/></g>
+          <g fill="#f5a623"><rect x="121" y="333" width="18" height="12" rx="3"/><rect x="261" y="333" width="18" height="12" rx="3"/></g>
+        </svg>
+      </div>
+      <div class="chip c1"><div class="i">📘</div><div><b>Two mediums</b>English &amp; Gujarati</div></div>
+      <div class="chip c2"><div class="i" style="background:#fff3d6">🏆</div><div><b>Sports &amp; Culture</b>For every child</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="strip reveal">
+    <div><b>GSEB</b><span>State board</span></div>
+    <div><b>2</b><span>English &amp; Gujarati medium</span></div>
+    <div><b>Co-Ed</b><span>Boys &amp; girls</span></div>
+    <div><b>K.G. – 12</b><span>One school journey</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap ab">
+    <div class="reveal">
+      <span class="tag">About the school</span>
+      <h2>A school that feels like family</h2>
+      <p>We are a co-educational school in eastern Ahmedabad. We believe every child is unique, and our teachers work closely with each student to help them learn, grow and succeed.</p>
+      <p>Alongside strong academics, we give equal importance to values, discipline, sports and culture, so that our students grow into confident, responsible citizens.</p>
+    </div>
+    <div class="vals reveal">
+      <div class="val"><div class="e">📚</div><h3>Quality education</h3><p>Concept-based teaching with regular practice.</p></div>
+      <div class="val"><div class="e">🧭</div><h3>Discipline &amp; values</h3><p>Respect, honesty and responsibility every day.</p></div>
+      <div class="val"><div class="e">🌟</div><h3>Confidence</h3><p>Stage activities and events build self-belief.</p></div>
+      <div class="val"><div class="e">🤝</div><h3>Caring teachers</h3><p>Personal attention and contact with parents.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mediums" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Two mediums, one campus</span><h2>Choose the language your child learns best in</h2></div>
+    <div class="med">
+      <div class="mc en reveal">
+        <span class="lang">English Medium</span>
+        <h3>Central Public English School</h3>
+        <div class="gname">CPES</div>
+        <p>English-medium education that builds strong basics, communication and confidence.</p>
+        <ul><li>GSEB board</li><li>K.G. to Class 12</li><li>Co-educational</li></ul>
+        <span class="big" aria-hidden="true">A</span>
+      </div>
+      <div class="mc gu reveal">
+        <span class="lang">ગુજરાતી માધ્યમ · Gujarati Medium</span>
+        <h3>Shree Ghanshyam Vidhya Mandir</h3>
+        <div class="gname" lang="gu">શ્રી ઘનશ્યામ વિદ્યા મંદિર</div>
+        <p>Gujarati-medium education with strong values, culture and good learning, in the mother tongue.</p>
+        <ul><li>GSEB board</li><li>K.G. to Class 12 (Commerce)</li><li>Co-educational</li></ul>
+        <span class="big" aria-hidden="true">અ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pr">
+  <div class="wrap">
+    <div class="pr-card reveal">
+      <div class="pr-av">J</div>
+      <div>
+        <span class="tag">Principal's message · sample text</span>
+        <h2>Jagdish Sir's message will appear here</h2>
+        <p>This space is for a short welcome from the principal to parents and students, along with his photo: the school's values, what makes it special, and an invitation to visit.</p>
+        <div class="sig"><b>Jagdish Sir</b><span>Principal, Central Public English School &amp; Shree Ghanshyam Vidhya Mandir</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="academics">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Academics</span><h2>Learning that grows with your child</h2><p>A step-by-step journey from K.G. to higher secondary, following the Gujarat board (GSEB), in English and Gujarati medium.</p></div>
+    <div class="acad">
+      <div class="ac a1 reveal"><span class="g">K.G. – Class 5</span><h3>Pre-primary &amp; Primary</h3><p>Playful K.G. classes and a strong foundation in reading, writing and numbers.</p></div>
+      <div class="ac a2 reveal"><span class="g">Class 6 – 8</span><h3>Upper Primary</h3><p>Deeper concepts in science, maths and languages, with projects and teamwork.</p></div>
+      <div class="ac a3 reveal"><span class="g">Class 9 – 10</span><h3>Secondary</h3><p>Focused GSEB board preparation, regular tests and personal guidance.</p></div>
+      <div class="ac a4 reveal"><span class="g">Class 11 – 12</span><h3>Higher Secondary</h3><p>Stream-based study and guidance to prepare for college and careers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="cel">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Celebrations &amp; activities</span><h2>School life beyond the classroom</h2><p>Festivals, national days and competitions that teach teamwork, creativity and pride in our culture.</p></div>
+    <div class="cg">
+      <div class="ce reveal"><div class="e">🎭</div><h3>Annual Function</h3><p>Dance, drama and music on the school stage.</p></div>
+      <div class="ce reveal"><div class="e">🇮🇳</div><h3>Republic Day</h3><p>Flag hoisting and patriotic songs on 26 January.</p></div>
+      <div class="ce reveal"><div class="e">🎖️</div><h3>Independence Day</h3><p>Speeches, skits and patriotic programmes.</p></div>
+      <div class="ce reveal"><div class="e">🪢</div><h3>Raksha Bandhan</h3><p>Celebrating the bond of care and friendship.</p></div>
+      <div class="ce reveal"><div class="e">🪔</div><h3>Diwali &amp; Rangoli</h3><p>Rangoli competition and festive celebrations.</p></div>
+      <div class="ce reveal"><div class="e">🎄</div><h3>Christmas</h3><p>Decorations and fun activities for everyone.</p></div>
+      <div class="ce reveal"><div class="e">🏃</div><h3>Sports Competitions</h3><p>Races and team games that build team spirit.</p></div>
+      <div class="ce reveal"><div class="e">✍️</div><h3>Writing Competitions</h3><p>Contests that sharpen expression and handwriting.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Gallery</span><h2>Moments from our school</h2><p>The school's own photos will be placed here.</p></div>
+    <div class="gal reveal">
+      <figure><div><span class="e">🎭</span>Annual Function</div></figure>
+      <figure><div><span class="e">🇮🇳</span>Republic Day</div></figure>
+      <figure><div><span class="e">🪔</span>Diwali Rangoli</div></figure>
+      <figure><div><span class="e">🏃</span>Sports Day</div></figure>
+      <figure><div><span class="e">🎄</span>Christmas</div></figure>
+    </div>
+    <p class="gnote">See photos and videos on Instagram: <a href="https://www.instagram.com/central_public_english_school/" target="_blank" rel="noopener">CPES</a> and <a href="https://www.instagram.com/shree.ghanshyam7/" target="_blank" rel="noopener">Shree Ghanshyam Vidhya Mandir</a>.</p>
+  </div>
+</section>
+
+<section id="admissions" style="background:#fff">
+  <div class="wrap adm">
+    <div class="reveal">
+      <span class="tag">Admissions</span>
+      <h2 style="font-size:clamp(30px,4vw,42px)">Admissions are open</h2>
+      <ul class="steps">
+        <li><b>1</b><span>Send an enquiry using this form, WhatsApp or a phone call.</span></li>
+        <li><b>2</b><span>Visit the school, meet the principal and see the campus.</span></li>
+        <li><b>3</b><span>Submit the admission form and documents.</span></li>
+        <li><b>4</b><span>Confirm the admission and get ready for the first day!</span></li>
+      </ul>
+      <p class="docs"><strong>Usually needed:</strong> birth certificate, Aadhaar card, passport-size photographs, previous report card and leaving certificate. The school office will confirm the final list.</p>
+    </div>
+    <form class="bf reveal" id="enq" novalidate>
+      <h3>Admission enquiry</h3>
+      <p class="sub">Fill in the details. They open as a ready message to the principal on WhatsApp.</p>
+      <label>Parent's name<input name="parent" placeholder="Full name" autocomplete="name"></label>
+      <label>Mobile number<input name="phone" type="tel" inputmode="numeric" placeholder="10-digit mobile" autocomplete="tel"></label>
+      <label>Student's name<input name="child" placeholder="Student's full name"></label>
+      <label>Medium<select name="med"><option>English Medium (CPES)</option><option>Gujarati Medium (Shree Ghanshyam Vidhya Mandir)</option></select></label>
+      <label>Admission for<select name="cls"><option>Jr. K.G.</option><option>Sr. K.G.</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></label>
+      <label>Previous school<input name="prev" placeholder="Optional"></label>
+      <label>Preferred visit date<input name="visit" type="date"></label>
+      <label>Area / locality<input name="area" placeholder="e.g. Nikol"></label>
+      <label class="full">Message<textarea name="msg" rows="2" placeholder="Optional"></textarea></label>
+      <p class="err full" role="alert"></p>
+      <button class="btn btn-g full" type="submit">Send enquiry on WhatsApp</button>
+      <p class="note full">This page does not store your details. They go only through WhatsApp when you press send.</p>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">FAQ</span><h2>Questions parents ask</h2></div>
+    <div class="faq reveal">
+      <details><summary>Which board does the school follow?</summary><p>The Gujarat Secondary and Higher Secondary Education Board (GSEB).</p></details>
+      <details><summary>Is the school English or Gujarati medium?</summary><p>Both. Central Public English School is English medium, and Shree Ghanshyam Vidhya Mandir is Gujarati medium, on the same campus.</p></details>
+      <details><summary>Which classes does the school have?</summary><p>From Jr. K.G. to Class 12. Contact the principal to confirm seats and streams for a particular class.</p></details>
+      <details><summary>Can we visit the school before admission?</summary><p>Yes. Please call or WhatsApp first to fix a convenient time.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="head reveal"><span class="tag">Contact</span><h2>Visit or reach us</h2></div>
+    <div class="ct reveal">
+      <div class="cbox">
+        <h3>CPES &amp; Shree Ghanshyam Vidhya Mandir</h3>
+        <div class="it"><div class="i">📍</div><div><small>Address</small>27, Harikrishna Haridarshan Society, Kathwada Road, Haridarshan Cross Road, Nava Naroda, Ahmedabad 382330</div></div>
+        <div class="it"><div class="i">📞</div><div><small>Call / WhatsApp the principal</small><a class="tel-link" href="tel:+919712296669">+91 97122 96669</a></div></div>
+        <div class="it"><div class="i">📸</div><div><small>Instagram</small><a href="https://www.instagram.com/central_public_english_school/" target="_blank" rel="noopener">@central_public_english_school</a><br><a href="https://www.instagram.com/shree.ghanshyam7/" target="_blank" rel="noopener">@shree.ghanshyam7</a></div></div>
+        <div class="cta"><a class="btn btn-n dir-link" href="#" target="_blank" rel="noopener">Get Directions</a><a class="btn btn-g wa-link" href="#">WhatsApp</a></div>
+      </div>
+      <div class="map"><div class="fb"><span style="font-size:40px">📍</span><b>Haridarshan Cross Road, Nava Naroda</b><a class="btn btn-n dir-link" href="#" target="_blank" rel="noopener">Open in Google Maps</a></div><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to the school" src="https://maps.google.com/maps?q=Shree%20Ghanshyam%20Vidhya%20Mandir%2C%20Kathwada%20Road%2C%20Nava%20Naroda%2C%20Ahmedabad%20382330&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><h4>Central Public English School &amp; Shree Ghanshyam Vidhya Mandir</h4><p>GSEB, English and Gujarati medium, co-educational school in Nava Naroda, Ahmedabad.</p></div>
+      <div><h4>Quick links</h4><ul><li><a href="#about">About</a></li><li><a href="#academics">Academics</a></li><li><a href="#events">Celebrations</a></li><li><a href="#admissions">Admissions</a></li></ul></div>
+      <div><h4>Reach us</h4><ul><li>Haridarshan Cross Road, Nava Naroda, Ahmedabad 382330</li><li><a class="tel-link" href="tel:+919712296669">+91 97122 96669</a></li></ul></div>
+    </div>
+    <div class="fb2"><span>Demo for the school's review. Text and details are to be confirmed by the school.</span><span>Website by Yash Brahmbhatt</span></div>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-o tel-link" href="tel:+919712296669" style="color:var(--navy)">📞 Call</a><a class="btn btn-g wa-link" href="#">WhatsApp</a></div>
+<a class="wa wa-link" href="#" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<script>
+  const WA = "919712296669"; // principal's WhatsApp number
+  const PLACE = encodeURIComponent("Shree Ghanshyam Vidhya Mandir, Kathwada Road, Nava Naroda, Ahmedabad 382330");
+  const $$ = s => document.querySelectorAll(s);
+  $$(".wa-link").forEach(a => { a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello, I would like to know about admissions at your school."); a.target = "_blank"; a.rel = "noopener"; });
+  $$(".tel-link").forEach(a => a.href = "tel:+" + WA);
+  $$(".dir-link").forEach(a => a.href = "https://www.google.com/maps/search/?api=1&query=" + PLACE);
+
+  const f = document.getElementById("enq"), err = f.querySelector(".err");
+  f.addEventListener("submit", e => {
+    e.preventDefault(); err.textContent = "";
+    const v = n => f.elements[n].value.trim();
+    const stop = (n, t) => { err.textContent = t; f.elements[n].focus(); };
+    if (!v("parent")) return stop("parent", "Please enter the parent's name.");
+    if (!/^(91|0)?[6-9]\d{9}$/.test(v("phone").replace(/\D/g, ""))) return stop("phone", "Please enter a correct 10-digit mobile number.");
+    if (!v("child")) return stop("child", "Please enter the student's name.");
+    const d = v("visit") && new Date(v("visit") + "T00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    const lines = ["*New admission enquiry*", "", "Parent: " + v("parent"), "Mobile: " + v("phone"), "Student: " + v("child"), "Medium: " + v("med"), "Admission for: " + v("cls"),
+      v("prev") && "Previous school: " + v("prev"), d && "Preferred visit: " + d, v("area") && "Area: " + v("area"), v("msg") && "Message: " + v("msg")];
+    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(lines.filter((x, i) => x || i === 1).join("\n")), "_blank");
+  });
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .08 });
+  $$(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
