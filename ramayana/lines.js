@@ -178,3 +178,19 @@ Object.assign(S,{kh:['The army of Khara','खर की सेना'],dus:['Dus
  hKb1:['Aim high, at his chest. Step out of the red circle when he stamps','ऊँचा निशाना लगाएँ, उसकी छाती पर। जब वह पैर पटके, लाल घेरे से हट जाएँ'],
  hKb2:['Shoot the rocks he throws, or move away','उसके फेंके पत्थरों को बाण से तोड़ें, या हट जाएँ'],
  hKb3:['He is wounded and angry. He comes faster now','वह घायल और क्रोधित है। अब वह और तेज़ आएगा']});
+Object.assign(WHO,{z:['Meghnad','मेघनाद']});
+Object.assign(T,{
+mg1:['n','Ravana’s son Meghnad had once defeated Indra, king of the gods. That is why they called him Indrajit.','रावण के पुत्र मेघनाद ने एक बार देवराज इन्द्र को भी हरा दिया था। इसीलिए उसे इन्द्रजीत कहा जाता था।'],
+mg2:['w','He has gone to the Nikumbhila grove for a secret yagna. If the fire is completed, no one will be able to defeat him. We must strike first.','वह गुप्त यज्ञ के लिए निकुम्भिला वन गया है। यदि यज्ञ पूरा हो गया, तो उसे कोई नहीं हरा सकेगा। हमें पहले वार करना होगा।'],
+mg3:['l','Brother, give me your blessing. I will go.','भैया, आशीर्वाद दीजिए। मैं जाऊँगा।'],
+mg4:['a','Go, Lakshmana. Dharma walks beside you.','जाओ लक्ष्मण। धर्म तुम्हारे साथ है।'],
+mg5:['z','You break my yagna, Lakshmana? Then see what the son of Ravana can do. Not even Indra could see my arrows.','मेरा यज्ञ भंग करते हो, लक्ष्मण? तो देखो रावण का पुत्र क्या कर सकता है। इन्द्र भी मेरे बाण नहीं देख पाया।'],
+mg6:['n','Lakshmana fitted the arrow of Indra and said: “If Rama is truly righteous, let this arrow strike.” Meghnad fell.','लक्ष्मण ने इन्द्र का बाण चढ़ाया और कहा: “यदि श्रीराम सच्चे धर्मात्मा हैं, तो यह बाण लक्ष्य भेदे।” मेघनाद धराशायी हो गया।'],
+mg7:['a','Brother, today you have won this war for all of us.','भाई, आज तुमने हम सबके लिए यह युद्ध जीत लिया।'],
+mg8:['r','My son… Kumbhakarna, Meghnad, all gone. Now there is no one left but me.','मेरा पुत्र… कुम्भकर्ण, मेघनाद, सब चले गए। अब मेरे सिवा कोई नहीं बचा।']});
+S.p.push(['Meghnad','मेघनाद']);
+Object.assign(S.d,{22:['Duel Indrajit, the warrior no one could see','उस योद्धा से युद्ध करें जिसे कोई देख नहीं सकता था']});
+Object.assign(S,{megh:['Meghnad','मेघनाद'],
+ hMg1:['Shoot him, and shoot down his arrows before they land','उसे बाण मारें, और उसके बाणों को गिरने से पहले गिराएँ'],
+ hMg2:['He has vanished. Watch for the shimmer: he shows himself when he shoots','वह अदृश्य हो गया। चमक पर नज़र रखें: बाण चलाते समय वह दिखता है'],
+ hMg3:['The serpent arrows, Nagapasha. Shoot them down, then use the Astra','नागपाश के सर्प-बाण। उन्हें गिराएँ, फिर अस्त्र चलाएँ']});
