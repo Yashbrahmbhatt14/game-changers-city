@@ -194,3 +194,24 @@ Object.assign(S,{megh:['Meghnad','मेघनाद'],
  hMg1:['Shoot him, and shoot down his arrows before they land','उसे बाण मारें, और उसके बाणों को गिरने से पहले गिराएँ'],
  hMg2:['He has vanished. Watch for the shimmer: he shows himself when he shoots','वह अदृश्य हो गया। चमक पर नज़र रखें: बाण चलाते समय वह दिखता है'],
  hMg3:['The serpent arrows, Nagapasha. Shoot them down, then use the Astra','नागपाश के सर्प-बाण। उन्हें गिराएँ, फिर अस्त्र चलाएँ']});
+
+Object.assign(WHO,{x:['Sushena','सुषेण']});
+Object.assign(T,{
+sj1:['n','Before he fell, Meghnad had hurled the Shakti. It struck Lakshmana, and he did not wake.','गिरने से पहले मेघनाद ने शक्ति-बाण चलाया था। वह लक्ष्मण को लगा, और वे मूर्छित हो गए।'],
+sj2:['a','Lakshmana… without you, what is victory to me?','लक्ष्मण… तुम्हारे बिना यह विजय मेरे किस काम की?'],
+sj3:['x','There is one hope. On Dronagiri in the Himalayas grows the Sanjeevani herb. It must be here before the sun rises.','एक ही आशा है। हिमालय के द्रोणगिरि पर संजीवनी बूटी उगती है। उसे सूर्योदय से पहले यहाँ लाना होगा।'],
+sj4:['h','Then it will be here before the sun rises. Jai Shri Ram!','तो वह सूर्योदय से पहले यहाँ होगी। जय श्री राम!'],
+sj5:['h','Every herb on this mountain glows. Which one is the Sanjeevani?','इस पर्वत की हर बूटी चमक रही है। इनमें संजीवनी कौन-सी है?'],
+sj6:['h','There is no time to search. Then I will carry the whole mountain.','खोजने का समय नहीं है। तो मैं पूरा पर्वत ही उठा ले चलूँगा।'],
+sj7:['n','Hanuman set the mountain down before the first light. Sushena found the herb, and Lakshmana opened his eyes.','पहली किरण से पहले हनुमान जी ने पर्वत रख दिया। सुषेण ने बूटी पहचानी, और लक्ष्मण ने आँखें खोलीं।'],
+sj8:['l','Brother, why do you weep? I was only asleep.','भैया, आप क्यों रो रहे हैं? मैं तो बस सो गया था।'],
+sj9:['a','Hanuman, you have given me back my brother. I can never repay you.','हनुमान, तुमने मुझे मेरा भाई लौटा दिया। मैं यह ऋण कभी नहीं चुका सकता।'],
+sj10:['h','It was your name that carried the mountain, my Lord.','प्रभु, पर्वत तो आपके नाम ने उठाया है।']});
+S.p.push(['Sanjeevani','संजीवनी']);
+Object.assign(S.d,{23:['Race the dawn and carry the mountain back','भोर से पहले पर्वत उठाकर लौटें']});
+Object.assign(S,{dawn:['Night left','रात शेष'],
+ hSj1:['Fly north to Dronagiri, the glowing mountain. Dodge the fire arrows','उत्तर में चमकते द्रोणगिरि की ओर उड़ें। अग्नि-बाणों से बचें'],
+ hSj2:['Hold to grow, and lift the mountain','दबाए रखें, विराट रूप लें और पर्वत उठाएँ'],
+ hSj3:['Carry it back to Lanka before the sun rises','सूर्योदय से पहले इसे लंका ले चलें'],
+ hSj4:['The sky grows light. Try again, faster','आकाश उजला होने लगा। फिर से, और तेज़']});
+Object.assign(S,{hits4:['Pushpaka','पुष्पक'],hJ1:['Fly into Ravana’s flying palace, the Pushpaka','रावण के उड़ते महल, पुष्पक विमान पर झपटें']});
