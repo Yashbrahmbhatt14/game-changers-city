@@ -94,7 +94,7 @@ function*pSadhu(){savePart(20);yield*need('rama','lakshmana','sitab','sage','rav
   V.setPose('torch',14);G.shake=1;A.play('s_whoosh',.9,.7);yield*fadeTo(1,.7);s.visible=false;V.g.visible=false;yield*say('sd14');G.each=null}
 // ================================================================ Yuddha: Kumbhakarna
 function*pKumbh(){savePart(21);yield*need('rama','lakshmana','guard','ravana');clearCh();const g=zone('kim',kimZ),Hf=g.userData.H,X=KP.x,Z=KP.z;quietH(X,8,Z);G.gy=Hf;G.ctl=0;TOD.set(.66);G.todT=.72;G.dim=.8;A.music('m_dark');BOW=BOW||bowM();
-  const R=setP(ramaP(),X,Hf(X,Z+12),Z+12,Math.PI,'stand'),K_=setP(lakP(),X-3,Hf(X-3,Z+15),Z+15,Math.PI,'stand');const Kb=kumP();Kb.g.visible=true;Kb.g.rotation.set(0,0,0);const KS=6.2;Kb.g.scale.setScalar(KS);
+  const R=setP(ramaP(),X,Hf(X,Z+12),Z+12,Math.PI,'stand'),K_=setP(lakP(),X-3,Hf(X-3,Z+15),Z+15,Math.PI,'stand');const Kb=kumP();Kb.g.visible=true;Kb.g.rotation.set(0,0,0);const KS=8.2;Kb.g.scale.setScalar(KS);
   const k0=V3(X+4,0,Z-34);Kb.pos.set(k0.x,Hf(k0.x,k0.z),k0.z);Kb.yaw=0;Kb.setPose('stand',30);for(let i=0;i<10;i++){const a=i/10*TAU;FIRE.add(X+Math.cos(a)*24,Hf(X+Math.cos(a)*24,Z+Math.sin(a)*24),Z+Math.sin(a)*24,1.3)}
   const amb=dt=>{if(rnd()<.25)PT_.add(X+rr(-30,30),Hf(X,Z)+rr(0,8),Z+rr(-40,20),rr(-.4,.4),rr(.2,1),rr(-.4,.4),rr(.08,.2),rr(2,4),cFl,2,.9)};G.each=amb;G.focus=R.pos;G.shp=40;
   cut(fix([X+14,Hf(X,Z)+4,Z+22],[X,Hf(X,Z)+2,Z],[-.3,0,-.1]));G.fov=46;yield*fadeTo(0,1.4);yield*say('kb1');yield*say('kb2');
@@ -102,7 +102,7 @@ function*pKumbh(){savePart(21);yield*need('rama','lakshmana','guard','ravana');c
   cut(fix([R.pos.x+1.6,R.pos.y+1.7,R.pos.z+2.6],[R.pos.x,R.pos.y+1.55,R.pos.z],[0,0,0]));G.fov=38;A.play('s_conch',.6);yield*say('kb5');K_.g.visible=false;
   // the fight: arrows into the giant; step out of the circle where he stamps; shoot down the rocks he throws
   const RG_=RNG();RG_.L.forEach(r=>r.hide());const hp0=Math.ceil(DF(22,32,44));let hp=hp0,ch=0,st=0,stamp=null,rocks=[],rcd=4,scd=3,fell=0,ph=1;const home=V3(X,0,Z+12);
-  const boss={r:2.1,urg:()=>.8,at(dt,v){return v.set(Kb.pos.x,Kb.pos.y+KS*1.25,Kb.pos.z)},hit(pw,d,c){if(fell)return;hp-=pw>.85?2:1;ch=Math.min(1,ch+.07*DF(1.4,1,.8));burst(c,16,cSpk,{v:11,s:.8,k:2,r:.5});A.play('s_boom',.45,1.1);st=.35;segs('kum',10,Math.ceil(hp/hp0*10));if(hp<=hp0*.5&&ph===1){ph=2;A.play('s_roar',1,.5);G.shake=1.2;UI.hint('hKb3');G.sub=(function*(){yield*wait(4);UI.hint(null)})()}if(hp<=0)fell=1}};
+  const boss={r:2.8,urg:()=>.8,at(dt,v){return v.set(Kb.pos.x,Kb.pos.y+KS*1.25,Kb.pos.z)},hit(pw,d,c){if(fell)return;hp-=pw>.85?2:1;ch=Math.min(1,ch+.07*DF(1.4,1,.8));burst(c,16,cSpk,{v:11,s:.8,k:2,r:.5});A.play('s_boom',.45,1.1);st=.35;segs('kum',10,Math.ceil(hp/hp0*10));if(hp<=hp0*.5&&ph===1){ph=2;A.play('s_roar',1,.5);G.shake=1.2;UI.hint('hKb3');G.sub=(function*(){yield*wait(4);UI.hint(null)})()}if(hp<=0)fell=1}};
   const live=()=>[boss].concat(rocks.filter(r=>r.r>0));const bow=archer({R,home:[home.x,home.z],rMin:0,rMax:14,ground:Hf,foes:live});AIM.yaw=Math.PI;AIM.pit=.45;
   const volley=()=>{ch=0;A.play('s_conch',.7);A.play('s_whoosh',.9,.7);G.shake=.6;const h=_hd.clone();for(let i=0;i<5;i++){const a=h.clone(),b=boss.at(0,V3()).add(V3(rr(-1.5,1.5),rr(-2,2),0));ARW.add({a,b,T:.55+i*.07,s:1.6,h:3+i,c:[5,3.4,1.2],ps:1.7,hit(){if(!fell){hp-=2.5;burst(b,20,cSpk,{v:12,s:.8,k:2,r:.6});segs('kum',10,Math.max(0,Math.ceil(hp/hp0*10)));if(hp<=0)fell=1}}})}};
   G.idle=dt=>{bow.tick(dt);if(G.ctl&&IN.boostP&&ch>=1)volley();G.btns={a:'draw',b:ch>=1?'bAstra':null,g:ch>=1}};
