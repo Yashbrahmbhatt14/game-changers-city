@@ -217,3 +217,31 @@ Object.assign(S,{dawn:['Night left','रात शेष'],
 Object.assign(S,{hits4:['Pushpaka','पुष्पक'],hJ1:['Fly into Ravana’s flying palace, the Pushpaka','रावण के उड़ते महल, पुष्पक विमान पर झपटें']});
 
 Object.assign(S,{bThunder:['Thunder Shot','वज्र प्रहार'],hM5:['Rage is full. Press Leap for a Thunder Shot, or G for the Gada Storm','क्रोध पूर्ण है। वज्र प्रहार के लिए ‘छलाँग’ दबाएँ, या गदा प्रहार के लिए G']});
+
+// ---- Angad in the court of Ravana (the planted foot is told in the Ramcharitmanas of Tulsidas)
+WHO.g=['Angad','अंगद'];
+S.p.push(['Angad’s foot','अंगद का पैर']);
+Object.assign(S.d,{24:['Plant your foot in Ravana’s court and let no one move it','रावण की सभा में पैर जमाएँ और किसी को हिलाने न दें']});
+Object.assign(S,{angS:['Hold firm','अडिग रहें'],bFirm:['Hold firm','अडिग रहें'],
+hAn1:['Hold when they pull and the circle glows. Let go to breathe','जब वे खींचें और घेरा चमके, तब दबाए रखें। साँस लेने के लिए छोड़ें'],
+hAn2:['Hold only while they pull','केवल उनके खींचने पर दबाए रखें'],
+hAnR:['Breathe. Rama’s name gives strength. Try again','साँस लें। श्रीराम का नाम बल देता है। फिर प्रयास करें'],
+pathQ:['Whose path will you walk?','आप किसके पथ पर चलेंगे?'],
+pathN:['You can change this at any time.','इसे कभी भी बदला जा सकता है।'],
+pR:['With Shri Rama','श्रीराम के साथ'],pRd:['The whole story in order, from his youth to his return to Ayodhya. Best if you are new.','पूरी कथा क्रम से, बाल्यकाल से अयोध्या वापसी तक। पहली बार खेल रहे हैं तो यहीं से आरम्भ करें।'],
+pH:['With Hanuman ji','हनुमान जी के साथ'],pHd:['Begin with the great leap over the ocean, then the search for Sita, and on to the war.','समुद्र लाँघने से आरम्भ करें, फिर सीता माता की खोज, और आगे युद्ध तक।'],
+nPt:['parts','भाग'],pt:['Part','भाग'],rec:['Start here','यहाँ से आरम्भ करें'],goW:['Start','आरम्भ करें'],goC:['Continue','जारी रखें'],listT:['The journey, step by step','यात्रा, एक-एक चरण']});
+S.parts=['All parts','सभी भाग'];
+Object.assign(T,{
+an1:['n','The army stood at the gates. Still Rama wished to spare Lanka, and sent one last message of peace with Angad, the son of Vali.','सेना द्वार पर खड़ी थी। फिर भी श्रीराम लंका को बचाना चाहते थे। उन्होंने बालिपुत्र अंगद को शान्ति का अन्तिम सन्देश देकर भेजा।'],
+an2:['g','Ravana, I come from Shri Rama. Return Sita with honour, and no one here need die.','रावण, मैं श्रीराम का दूत हूँ। सीता माता को सम्मान सहित लौटा दो, तो यहाँ किसी को प्राण न देने पड़ेंगे।'],
+an3:['r','A young vanara gives me advice? I have made the gods bow. I bow to no one.','एक युवा वानर मुझे सीख देता है? मैंने देवताओं को झुकाया है। मैं किसी के आगे नहीं झुकता।'],
+an4:['g','Then here is my foot. If anyone in this court can move it, Rama will turn back.','तो यह रहा मेरा पैर। यदि इस सभा में कोई इसे हिला दे, तो श्रीराम लौट जाएँगे।'],
+an5:['r','Throw him out!','इसे उठाकर बाहर फेंक दो!'],
+an6:['n','The first warrior came forward, smiling.','पहला योद्धा मुस्कुराता हुआ आगे आया।'],
+an7:['n','Then four came together.','फिर चार एक साथ आए।'],
+an8:['n','Now the strongest in Lanka took hold of it.','अब लंका के सबसे बलवान योद्धाओं ने उसे पकड़ा।'],
+an9:['r','Useless, all of you. I will do it myself.','सब निकम्मे हो। मैं स्वयं इसे हटाऊँगा।'],
+an10:['g','Do not hold my feet, king. Hold the feet of Shri Rama, and you will be saved.','राजन, मेरे पैर मत पकड़ो। श्रीराम के चरण पकड़ो, तो तुम्हारा कल्याण होगा।'],
+an11:['n','Ravana stood still. Then, without a word, he went back to his throne.','रावण ठिठक गया। फिर बिना कुछ कहे अपने सिंहासन पर लौट गया।'],
+an12:['n','Peace had been refused. Angad returned to Rama, and the war began.','शान्ति ठुकरा दी गई। अंगद श्रीराम के पास लौटे, और युद्ध आरम्भ हुआ।']});
