@@ -41,7 +41,7 @@ function*armyFight(o){G.gy=o.Hf;const R=o.R,X=o.X,Z=o.Z,Hf=o.Hf,goal=o.goal,P=ar
     for(let i=0;i<DF(1,2,4);i++)mk(e.a+rr(-.6,.6));G.left=0;while(E.includes(e)||fly.length){yield;yield*down()}who=null;while(E.length){const dt=yield;yield*down()}yield*wait(.4)}
   bow.stop();G.idle=null;G.each=o.amb||null;RG_.L.forEach(r=>r.hide());SP.length=0;UI.show('#foe',0);UI.hint(null);UI.show('#hud',0);UI.show('#btn',0);G.ctl=0;G.sub=null}
 // ================================================================ Aranya: Shurpanakha, and the army of Khara
-function*pShur(){savePart(19);yield*need('rama','lakshmana','sitab','guard','ravana');clearCh();const g=zone('panch',pvZ),Hf=g.userData.H,X=PV.x,Z=PV.z;quietH(X,8,Z);G.ctl=0;TOD.set(.62);G.todT=.70;A.music('m_dawn');BOW=BOW||bowM();
+function*pShur(){savePart(19);yield*need('rama','lakshmana','sitab','guard','ravana');clearCh();armyPool();const g=zone('panch',pvZ),Hf=g.userData.H,X=PV.x,Z=PV.z;quietH(X,8,Z);G.ctl=0;TOD.set(.62);G.todT=.70;A.music('m_dawn');BOW=BOW||bowM();
   const R=setP(ramaP(),X-.5,Hf(X-.5,Z+2),Z+2,.3,'stand'),K_=setP(lakP(),X-3.0,Hf(X-3,Z+.4),Z+.4,.8,'stand'),s=sitaS(1);s.visible=true;s.position.set(X+1.0,Hf(X+1,Z+1.6),Z+1.6);s.rotation.y=.2;
   const Sh=shurP();const s0=V3(X+9,0,Z+16);Sh.pos.set(s0.x,Hf(s0.x,s0.z),s0.z);Sh.yaw=Math.atan2(R.pos.x-s0.x,R.pos.z-s0.z);Sh.setPose('stand',30);Sh.gait=0;
   const amb=dt=>{Sh.tick(dt);if(rnd()<.12)petals(V3(X,Hf(X,Z),Z),1,16,rnd()<.5?C_or:cPet)};G.each=amb;G.focus=R.pos;G.shp=18;
@@ -76,7 +76,7 @@ function*pSadhu(){savePart(20);yield*need('rama','lakshmana','sitab','sage','rav
   G.idle=walk;G.gy=Hf;G.base=1;G.pace=.9;H.size=1;H.pos.set(pts[0].x,pts[0].y+1.05,pts[0].z);H.yaw=G.cy=Math.atan2(pts[1].x-pts[0].x,pts[1].z-pts[0].z);G.wv=0;G.cir=g.userData.cir;G.box=null;G.lim=[X,Z,60];H.g.visible=false;
   let at=1,lastP=pts[0].clone();const draw=dt=>{amb(dt);K_.pos.set(H.pos.x,H.pos.y-1.05,H.pos.z);K_.yaw=H.yaw;K_.gait=H.gait;K_.rate=H.rate;const q=V3(H.pos.x,Hf(H.pos.x,H.pos.z),H.pos.z);const along=q.distanceTo(lastP);if(at>1&&along>.55&&along<3){FIRE.add(q.x,q.y,q.z,.22);lastP.copy(q)}};G.each=draw;
   cut(walkCam);G.camK=7;G.fov=52;UI.show('#hud',0);UI.show('#btn',1);btnName('bRun');G.ctl=1;yield*fadeTo(0,.5);UI.hint('hLr','move');mark(pts[1].clone().setY(pts[1].y+.5));
-  while(at<=N){yield;const p=pts[at%N];if(Math.hypot(H.pos.x-p.x,H.pos.z-p.z)<2.0){if(at===1)lastP.copy(pts[0]);for(let k=0;k<=4;k++){const a=pts[(at-1)%N],b=p,x=mix(a.x,b.x,k/4),z=mix(a.z,b.z,k/4);FIRE.add(x,Hf(x,z),z,.24)}A.play('s_chime',.35,1+at*.03);at++;const nx=pts[at%N];mark(at<=N?nx.clone().setY(nx.y+.5):null)}}
+  while(at<=N){yield;const p=pts[at%N];if(Math.hypot(H.pos.x-p.x,H.pos.z-p.z)<2.5){if(at===1)lastP.copy(pts[0]);for(let k=0;k<=4;k++){const a=pts[(at-1)%N],b=p,x=mix(a.x,b.x,k/4),z=mix(a.z,b.z,k/4);FIRE.add(x,Hf(x,z),z,.24)}A.play('s_chime',.35,1+at*.03);at++;const nx=pts[at%N];mark(at<=N?nx.clone().setY(nx.y+.5):null)}}
   UI.hint(null);mark(null);G.ctl=0;G.idle=null;H.gait=0;UI.show('#btn',0);A.play('s_conch',.6,1.2);G.each=amb;cut(fix([C.x+11,Hf(C.x,C.z)+5,C.z+13],[C.x,Hf(C.x,C.z)+.5,C.z],[-.3,.05,-.2]));G.fov=44;burst(V3(C.x,Hf(C.x,C.z)+.3,C.z),40,cSpk,{v:5,s:.5,k:2,r:RR});yield*say('sd6');
   // Lakshmana runs into the forest
   {const a=K_.pos.clone(),yw=Math.atan2(-1,-1);K_.yaw=yw;let t=0;while(t<1.4){t+=yield;K_.pos.x=a.x+Math.sin(yw)*t*7;K_.pos.z=a.z+Math.cos(yw)*t*7;K_.pos.y=Hf(K_.pos.x,K_.pos.z);K_.gait=1;K_.rate=10}K_.g.visible=false}

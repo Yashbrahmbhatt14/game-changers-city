@@ -1,5 +1,7 @@
 // unpack a sculpt: quantised positions, normals, colours, material index and bone weights
-function unpack(d){const B=(s,T)=>{const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return new T(u.buffer)};const g=new THREE.BufferGeometry(),q=B(d.p,Uint16Array),p=new Float32Array(q.length);for(let i=0;i<q.length;i++)p[i]=d.lo[i%3]+(d.hi[i%3]-d.lo[i%3])*q[i]/65535;
+// figures of the same kind share one set of points; only the first has to be unpacked
+const UNP=new WeakMap();function unpack(d){let g=UNP.get(d);if(!g)UNP.set(d,g=unpack0(d));const c=new THREE.BufferGeometry();for(const k in g.attributes)c.setAttribute(k,g.attributes[k]);c.setIndex(g.index);return c}
+function unpack0(d){const B=(s,T)=>{const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return new T(u.buffer)};const g=new THREE.BufferGeometry(),q=B(d.p,Uint16Array),p=new Float32Array(q.length);for(let i=0;i<q.length;i++)p[i]=d.lo[i%3]+(d.hi[i%3]-d.lo[i%3])*q[i]/65535;
   g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(B(d.nr,Int8Array),3,true));g.setAttribute('color',new THREE.BufferAttribute(B(d.c,Uint8Array),3,true));const m=B(d.m,Uint8Array),mf=new Float32Array(m);g.setAttribute('kind',new THREE.BufferAttribute(mf,1));
   g.setIndex(new THREE.BufferAttribute(B(d.i,d.n>65535?Uint32Array:Uint16Array),1));if(d.si){g.setAttribute('skinIndex',new THREE.BufferAttribute(B(d.si,Uint8Array),4));const w=B(d.sw,Uint8Array);
     // rounding can leave the four weights a little off 1, which pushes points out of place and tears the outline: give the difference to the largest
