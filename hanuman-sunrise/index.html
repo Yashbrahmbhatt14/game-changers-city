@@ -11,4 +11,10 @@ article{width:46vw}small,label{font:600 11px system-ui;letter-spacing:.24em;text
 <section hidden><header><div><label>Score</label><br><b id="score">0</b></div><aside><label>To Lanka</label><progress max="1080" value="0"></progress></aside><b id="rings">0 / 18</b><button id="pause" aria-label="Pause">Ⅱ</button></header><div id="tip"></div><nav><div><button data-k="a">◁</button> <button data-k="d">▷</button></div><div><button data-k="w">▲</button> <button data-k="s">▼</button> <button data-k="shift" id="boost">Boost</button></div></nav></section>
 <main><article><small>TGC Verse　 ✦　 Sundara Kanda</small><h1>HANUMAN</h1><h2>The Leap of Faith</h2><p>Carry Rama’s message to Lanka. Fly through the 18 golden rings for points and finish quickly for a time bonus.</p><button id="start" disabled>Preparing the dawn…</button><footer></footer></article></main>
 <script>window.onerror=(msg)=>{document.querySelector('footer').textContent='Could not start. '+msg}</script>
-<script src="three.min.js"></script><script src="world.js"></script><script src="hero.js"></script><script src="finish.js"></script><script src="flight.js"></script></html>
+<script>
+const probe=document.createElement('canvas');
+const gl=probe.getContext('webgl2')||probe.getContext('webgl');
+if(gl)gl.getExtension('WEBGL_lose_context')?.loseContext();
+for(const file of gl?['three.min','world','hero','finish','flight']:['lite'])
+ document.write('<script src="'+file+'.js"><\/script>');
+</script></html>
