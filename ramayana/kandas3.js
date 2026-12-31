@@ -65,3 +65,6 @@ function*pSanj(){savePart(23);yield*need('rama','lakshmana','sage');clearCh();co
   {let t=0;while(t<1.4){const dt=yield;t+=dt;K_.g.rotation.x=-1.45*(1-sm(0,1.4,t))}}K_.setPose('stand',8);R.setPose('stand',8);cut(fix([K_.pos.x+1.8,K_.pos.y+1.7,K_.pos.z+2.2],[K_.pos.x,K_.pos.y+1.5,K_.pos.z],[0,0,0]));G.fov=36;yield*say('sj8');
   cut(fix([R.pos.x-1.8,R.pos.y+1.7,R.pos.z+2],[R.pos.x,R.pos.y+1.5,R.pos.z],[0,0,0]));yield*say('sj9');cut(fix([H.pos.x-1.6,H.pos.y+.6,H.pos.z-2.4],[H.pos.x,H.pos.y+.5,H.pos.z],[0,0,0]));yield*say('sj10');yield*fadeTo(1,1)}
 MORE.push(pSanj);
+
+// Sita in royal red and gold for the return to Ayodhya (TGC Character Studio design), scaled to stand beside our Rama
+const sitaRoyal=()=>prop('sitaR',()=>{const g=new THREE.Group(),m=tgcStudio(3);const b=new THREE.Box3().setFromObject(m),h=b.max.y-b.min.y,k=1.66/h;m.scale.setScalar(k);m.position.y=-b.min.y*k;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false}});g.add(m);scene.add(g);return g});
