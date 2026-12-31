@@ -131,3 +131,50 @@ Object.assign(S,{fights:['Fights','युद्ध'],dn:[['Easy','आसान']
  hM5:['The Gada Storm is ready. Press it, or G','गदा प्रहार तैयार है। दबाएँ, या G कुंजी'],
  hM6:['Jambumali. Guard against his great blows, then strike','जम्बुमाली। उसके भारी वारों से रक्षा करें, फिर प्रहार करें']});
 Object.assign(T,{d9:['n','The ground shakes. Jambumali, son of Prahasta, steps into the grove with a club of iron.','धरती काँप उठी। प्रहस्त का पुत्र जम्बुमाली लोहे का मुद्गर लिए वाटिका में आ पहुँचा।']});
+Object.assign(WHO,{e:['Shurpanakha','शूर्पणखा'],o:['The holy man','साधु'],w:['Vibhishana','विभीषण'],g:['Kumbhakarna','कुम्भकर्ण']});
+Object.assign(T,{
+w1:['n','At Panchavati a rakshasi saw Rama and wanted him for herself. She was Shurpanakha, the sister of Ravana.','पंचवटी में एक राक्षसी ने श्रीराम को देखा और उन्हें पाना चाहा। वह रावण की बहन शूर्पणखा थी।'],
+w2:['e','Prince, why live in a hut with this frail woman? Take me as your wife, and the forest will be yours.','हे राजकुमार, इस दुर्बल स्त्री के साथ कुटिया में क्यों रहते हो? मुझे अपनी पत्नी बना लो, यह पूरा वन तुम्हारा होगा।'],
+w3:['a','I am married, and I keep one wife. Ask my brother Lakshmana.','मैं विवाहित हूँ और एक ही पत्नी रखता हूँ। मेरे भाई लक्ष्मण से पूछो।'],
+w4:['l','I serve my brother. Would you be the wife of a servant?','मैं अपने भाई का सेवक हूँ। क्या तुम एक सेवक की पत्नी बनोगी?'],
+w5:['e','Then I will tear her apart, and nothing will stand between us!','तो मैं इसे ही चीर डालूँगी, फिर हमारे बीच कोई नहीं रहेगा!'],
+w6:['n','Lakshmana stepped between them. With one stroke of his sword he cut off her nose and her ears.','लक्ष्मण बीच में आ गए। तलवार के एक ही वार से उन्होंने उसकी नाक और कान काट दिए।'],
+w7:['e','Khara! Dushana! My brothers, come and avenge me!','खर! दूषण! मेरे भाइयो, आओ और मेरा बदला लो!'],
+w8:['n','Fourteen thousand rakshasas came out of Janasthana. Rama sent Sita to a cave with Lakshmana, and stood alone before the house.','जनस्थान से चौदह हज़ार राक्षस निकल पड़े। श्रीराम ने लक्ष्मण के साथ सीता को गुफा में भेजा और कुटिया के आगे अकेले खड़े रहे।'],
+w9:['a','Let them come. Not one of them will reach this door.','आने दो। इनमें से एक भी इस द्वार तक नहीं पहुँचेगा।'],
+w10:['n','Dushana, the general of the army, comes forward with his iron spears.','सेना का सेनापति दूषण लोहे के भाले लिए आगे आया।'],
+w11:['n','Now Khara himself, the brother of Ravana, drives forward in fury.','अब स्वयं रावण का भाई खर क्रोध में आगे बढ़ा।'],
+w12:['n','In a single afternoon the whole army of Janasthana fell. Shurpanakha fled across the sea to Lanka.','एक ही दोपहर में जनस्थान की पूरी सेना गिर गई। शूर्पणखा समुद्र पार लंका भाग गई।'],
+w13:['e','Brother, a man called Rama has destroyed Khara and all his army. And with him lives a woman more beautiful than any in the three worlds.','भैया, राम नाम के एक मनुष्य ने खर और उसकी पूरी सेना को नष्ट कर दिया। और उसके साथ ऐसी स्त्री है जैसी तीनों लोकों में नहीं।'],
+w14:['r','Then Maricha will become a deer of gold, and I will bring her to Lanka.','तो मारीच सोने का मृग बनेगा, और मैं उसे लंका ले आऊँगा।'],
+sd1:['n','At the house, Sita heard a voice from the forest: “Lakshmana! Sita!” It sounded exactly like Rama.','कुटिया में सीता ने वन से एक पुकार सुनी: “लक्ष्मण! सीता!” स्वर बिल्कुल श्रीराम जैसा था।'],
+sd2:['i','Your brother is in danger. Go to him, Lakshmana. Go now!','आपके भाई संकट में हैं। लक्ष्मण, उनके पास जाइए। अभी जाइए!'],
+sd3:['l','Mother, no one in the three worlds can harm Rama. That voice is a trick of the rakshasas.','माता, तीनों लोकों में कोई श्रीराम को हानि नहीं पहुँचा सकता। यह राक्षसों का छल है।'],
+sd4:['i','You stand here while he calls for help? If you will not go, I will go myself!','वे सहायता के लिए पुकार रहे हैं और आप यहाँ खड़े हैं? आप नहीं जाएँगे तो मैं स्वयं जाऊँगी!'],
+sd5:['l','I will go. But first I will draw a line around this house. Whoever comes, mother, do not step across it.','मैं जाता हूँ। पर पहले इस कुटिया के चारों ओर एक रेखा खींचता हूँ। माता, कोई भी आए, इसे पार मत करना।'],
+sd6:['n','The line glowed like fire in the earth. No one who meant harm could cross it. Then Lakshmana ran into the forest.','धरती पर रेखा अग्नि की तरह चमक उठी। बुरी नीयत वाला कोई इसे पार नहीं कर सकता था। फिर लक्ष्मण वन में दौड़ गए।'],
+sd7:['n','A holy man in saffron came out of the trees, with a staff, a water pot and a begging bowl.','पेड़ों के बीच से भगवा वस्त्र पहने एक साधु निकला, हाथ में दण्ड, कमण्डल और भिक्षापात्र।'],
+sd8:['o','Bhiksham dehi. Daughter, a hungry sage stands at your door.','भिक्षां देहि। पुत्री, एक भूखा साधु तुम्हारे द्वार पर खड़ा है।'],
+sd9:['i','Welcome, holy one. Here is fruit and cool water. Please, take them.','स्वागत है, महात्मा। ये फल और शीतल जल लीजिए।'],
+sd10:['o','I cannot take alms across a line. Step out and give them as a host should, or a hungry guest’s curse will fall on your house.','रेखा के पार से मैं भिक्षा नहीं लेता। बाहर आकर अतिथि-धर्म से दो, नहीं तो भूखे अतिथि का शाप इस घर पर पड़ेगा।'],
+sd11:['n','Sita would never turn away a guest. She stepped across the line.','सीता किसी अतिथि को कभी खाली हाथ नहीं लौटातीं। उन्होंने रेखा पार कर ली।'],
+sd12:['r','Look at me, Sita. I am Ravana, king of golden Lanka. Leave this forest and be my queen.','मुझे देखो सीता। मैं स्वर्णलंका का राजा रावण हूँ। यह वन छोड़ो और मेरी रानी बनो।'],
+sd13:['i','Rama is a lion, and you are a jackal at his door. You will pay for this, Ravana.','श्रीराम सिंह हैं, और तुम उनके द्वार पर आए सियार हो। इसका दण्ड तुम्हें मिलेगा, रावण।'],
+sd14:['n','Ravana seized her, and his chariot rose into the sky, flying south.','रावण ने उन्हें पकड़ लिया और उसका रथ आकाश में उठकर दक्षिण की ओर उड़ चला।'],
+kb1:['n','Vibhishana had begged his brother Ravana to return Sita. Ravana drove him out, and Vibhishana came over the sea to Rama.','विभीषण ने अपने भाई रावण से सीता को लौटाने की विनती की थी। रावण ने उन्हें निकाल दिया, और विभीषण समुद्र पार कर श्रीराम की शरण में आए।'],
+kb2:['w','Rama, Ravana has woken our brother Kumbhakarna. He sleeps for six months and wakes with a hunger nothing can fill.','श्रीराम, रावण ने हमारे भाई कुम्भकर्ण को जगा दिया है। वह छह महीने सोता है और ऐसी भूख के साथ जागता है जो कभी शान्त नहीं होती।'],
+kb3:['n','It took drums, elephants and mountains of food to wake him. Now he walks to the battlefield, taller than the walls of Lanka.','उसे जगाने में नगाड़े, हाथी और भोजन के पहाड़ लगे। अब वह लंका की दीवारों से भी ऊँचा, रणभूमि की ओर चल पड़ा है।'],
+kb4:['g','Brother, you did wrong to take her. But you are my brother, and I will fight for you.','भैया, तुमने उन्हें हरकर अधर्म किया। पर तुम मेरे भाई हो, इसलिए मैं तुम्हारे लिए लड़ूँगा।'],
+kb5:['a','Lakshmana, keep the vanaras back. I will face him.','लक्ष्मण, वानरों को पीछे रखो। उसका सामना मैं करूँगा।'],
+kb6:['n','The earth shook as Kumbhakarna fell. In Lanka, Ravana wept for his brother.','कुम्भकर्ण के गिरते ही धरती काँप उठी। लंका में रावण अपने भाई के लिए रो पड़ा।'],
+kb7:['r','My brother has fallen. Then I will go to war myself.','मेरा भाई गिर गया। अब मैं स्वयं युद्ध में उतरूँगा।'],
+y1:['n','Ravana’s chariot raced south with Sita. Old Jatayu, king of the vultures, saw it from the sky.','रावण का रथ सीता को लिए दक्षिण की ओर भागा। गिद्धराज वृद्ध जटायु ने उसे आकाश से देखा।']});
+S.p.push(['Shurpanakha','शूर्पणखा'],['The holy man at the door','द्वार पर साधु'],['Kumbhakarna','कुम्भकर्ण']);
+Object.assign(S.d,{19:['Stand alone against the army of Khara','खर की सेना के सामने अकेले डटे रहें'],20:['Draw the Lakshmana Rekha around the house','कुटिया के चारों ओर लक्ष्मण रेखा खींचें'],21:['Bring down the giant brother of Ravana','रावण के विशाल भाई को धराशायी करें']});
+S.kan[2][2]=19;
+Object.assign(S,{kh:['The army of Khara','खर की सेना'],dus:['Dushana','दूषण'],kha:['Khara','खर'],kum:['Kumbhakarna','कुम्भकर्ण'],
+ hKh:['Shoot him, and shoot down his spears. Use the Astra when it is ready','उसे बाण मारें, और उसके भाले गिराएँ। अस्त्र तैयार हो तो चलाएँ'],
+ hLr:['Walk through each mark round the house','कुटिया के चारों ओर हर चिह्न से होकर चलें'],
+ hKb1:['Aim high, at his chest. Step out of the red circle when he stamps','ऊँचा निशाना लगाएँ, उसकी छाती पर। जब वह पैर पटके, लाल घेरे से हट जाएँ'],
+ hKb2:['Shoot the rocks he throws, or move away','उसके फेंके पत्थरों को बाण से तोड़ें, या हट जाएँ'],
+ hKb3:['He is wounded and angry. He comes faster now','वह घायल और क्रोधित है। अब वह और तेज़ आएगा']});
