@@ -1,0 +1,4 @@
+SOUND CREDITS (TGC Ramayana)
+
+- Footsteps s_f1 to s_f6: Kenney (kenney.nl), CC0, from the Game Changers City sound set.
+- All other sounds in this folder were made for this game.
