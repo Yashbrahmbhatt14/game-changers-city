@@ -1,0 +1,5 @@
+TGC Ramayana: The Path of Dharma
+
+The bodies of the people and the vanaras are shaped from the MakeHuman base mesh (makehumancommunity.org), released as CC0 1.0 public domain.
+Their faces, hair, clothes, ornaments and skin, the horses, chariots, creatures and places were made for this game.
+three.js r128 (threejs.org) is used under the MIT licence.
