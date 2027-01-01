@@ -1,5 +1,5 @@
 'use strict';
-const VER='?v=fa612d07';const ORDER=[13,14,15,19,16,20,17,18,0,1,2,3,4,5,6,7,8,9,10,24,21,22,23,11,12];const $=q=>document.querySelector(q),TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart'in window&&innerWidth<1000;
+const VER='?v=c0be4da5';const ORDER=[13,14,15,19,16,20,17,18,0,1,2,3,4,5,6,7,8,9,10,24,21,22,23,11,12];const $=q=>document.querySelector(q),TOUCH=matchMedia('(pointer:coarse)').matches||'ontouchstart'in window&&innerWidth<1000;
 let sv={lang:0,part:0,q:-1,snd:1,mus:1};try{Object.assign(sv,JSON.parse(localStorage.getItem('dharma1')||'{}'))}catch(e){}if(sv.max!==undefined)sv.any=1;else if(!sv.any)sv.part=0;
 const save=()=>{try{localStorage.setItem('dharma1',JSON.stringify(sv))}catch(e){}},L=a=>a[sv.lang];
 // ---------------------------------------------------------------- picture
