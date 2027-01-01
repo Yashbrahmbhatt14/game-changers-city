@@ -1,31 +1,30 @@
 'use strict';
 // Fighting: the bow that aims freely, and the mace on foot. Then the picture cards that lead from part to part.
 // ================================================================ the bow
-// left thumb moves, right thumb aims (also while it holds the draw button), arrows really fly and really strike
+// left thumb moves, right thumb aims (also while it holds the draw button), arrows really fly and really strike.
+// The player aims. Nothing turns toward a foe and no arrow bends, except by difficulty: Easy (for children) leans to the foe, Medium gives a light pull close to the target and only while the player is aiming, Hard gives nothing
 // one rule for every bow: hold to draw and let go to shoot. A quick tap also counts: the draw finishes by itself and the arrow flies
 const DRAW={p:0,q:0,h:0,reset(){this.p=this.q=this.h=0;IN.actP=0},tick(dt,T,min=.92){if(IN.act||IN.actP){this.q=0;this.h=1;this.p=Math.min(1,this.p+dt/T);return 0}if(this.h||this.q){if(this.p>=min){const f=this.p;this.reset();return f}this.h=0;this.q=1;this.p=Math.min(1,this.p+dt/T*1.7)}return 0}};
-const AIM={on:0,yaw:0,pit:.1,idle:9,pull:0,snap:null,best:null,D:V3(),R:null,drag(dx,dy,k){const s=k*(this.pull>.1?.72:1);this.yaw-=dx*s;this.pit=clamp(this.pit-dy*s,-.22,1.15);this.idle=0;this.snap=null}};
+const AIM={on:0,yaw:0,pit:.1,idle:9,pull:0,snap:null,best:null,D:V3(),R:null,plane:null,drag(dx,dy,k){k*=clamp(.62+Math.hypot(dx,dy)*.05,.62,1.15)*(this.pull>.1?.62:1);this.idle=0;if(this.plane){this.plane(dx,dy,k/.0058);return}const s=k;this.yaw-=dx*s;this.pit=clamp(this.pit-dy*s,-.22,1.15);}};
 const _l=V3(),_t1=V3(),_t2=V3(),_rt=V3();
 const aimDir=(v,y,p)=>v.set(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p));
 // o: R, home [x,z], rMin, rMax, foes() -> [{at(t)->V3,r,hit(power,dir,pos),urg}], ground(x,z)
-function archer(o){const R=o.R;AIM.on=1;AIM.R=R;AIM.pull=0;DRAW.reset();AIM.idle=9;AIM.snap=null;R.hold=1;R.setPose('aim0',30);const mv=V3();let hot=0;const el=$('#aim');el.classList.add('mid');
+function archer(o){const R=o.R;AIM.on=1;AIM.plane=null;AIM.R=R;AIM.pull=0;DRAW.reset();AIM.idle=9;const wide=()=>DF(1.75,1.45,1.25);R.hold=1;R.setPose('aim0',30);const mv=V3();let hot=0;const el=$('#aim');el.classList.add('mid');
   const lead=(f,sp)=>{f.at(0,_l);let t=_l.distanceTo(_hd.lengthSq()?_hd:R.pos)/sp;f.at(t,_l);t=_l.distanceTo(_hd)/sp;return f.at(t,_l)};
   const cam_=()=>{aimDir(AIM.D,AIM.yaw,AIM.pit);const D=AIM.D,fx=Math.sin(AIM.yaw),fz=Math.cos(AIM.yaw),w=innerWidth<innerHeight?1.45:1,d=(3.5-AIM.pull*.55)*w;cp.set(R.pos.x-D.x*d-fz*.82,R.pos.y+1.95-D.y*d*.8,R.pos.z-D.z*d+fx*.82);const g=G.gy(cp.x,cp.z)+.45;if(cp.y<g)cp.y=g;cl.copy(cp).addScaledVector(D,20)};
-  const shoot=(p,extra)=>{const sp=60+55*p,F=extra||AIM.best;const a=_hd.clone();let b;if(F&&(extra||AIM.ok))b=lead(F,sp).clone();else b=cp.clone().addScaledVector(AIM.D,75);const d=b.sub(a).normalize(),len=150;A.play('s_whoosh',.45,1.5+p*.4);const pp=a.clone();ARW.add({a,b:a.clone().addScaledVector(d,len),T:len/sp,s:.9+p*.25,c:p>.9?[4.2,2.8,1]:[3,1.7,.6],on(q){const s=q.p.clone().sub(pp),L2=s.lengthSq()||1;for(const f of o.foes()){f.at(0,_t1);const k=clamp(_t2.copy(_t1).sub(pp).dot(s)/L2),e=_t2.copy(pp).addScaledVector(s,k).distanceTo(_t1);if(e<f.r*1.2){q.t=q.T+1;hot=.22;f.hit(p,d,_t1.clone());return}}if(q.p.y<G.gy(q.p.x,q.p.z)){q.t=q.T+1;burst(q.p,5,cDust,{v:4,s:.6,a:.5})}pp.copy(q.p)}})};
+  // the arrow leaves the hand, not the eye: it is sent to the point under the sight, at the depth of whatever stands there
+  const shoot=p=>{const sp=80+70*p,a=_hd.clone();let dp=46;for(const f of o.foes()){f.at(0,_t1).sub(cp);const k=_t1.dot(AIM.D);if(k>2&&_t1.addScaledVector(AIM.D,-k).length()<f.r*3+1){dp=k;break}}const b=cp.clone().addScaledVector(AIM.D,dp);const d=b.sub(a).normalize(),len=150;A.play('s_whoosh',.45,1.5+p*.4);const pp=a.clone();ARW.add({a,b:a.clone().addScaledVector(d,len),T:len/sp,s:.9+p*.25,c:p>.9?[4.2,2.8,1]:[3,1.7,.6],on(q){const s=q.p.clone().sub(pp),L2=s.lengthSq()||1;for(const f of o.foes()){f.at(0,_t1);const k=clamp(_t2.copy(_t1).sub(pp).dot(s)/L2),e=_t2.copy(pp).addScaledVector(s,k).distanceTo(_t1);if(e<f.r*wide()){q.t=q.T+1;hot=.22;f.hit(p,d,_t1.clone());return}}if(q.p.y<G.gy(q.p.x,q.p.z)){q.t=q.T+1;burst(q.p,5,cDust,{v:4,s:.6,a:.5})}pp.copy(q.p)}})};
   return{shoot,cam:cam_,tick(dt){const c=G.ctl;AIM.idle+=dt;hot-=dt;
       // arrow keys aim, W A S D moves
       if(c){const kx=(K.ArrowRight?1:0)-(K.ArrowLeft?1:0),ky=(K.ArrowUp?1:0)-(K.ArrowDown?1:0);if(kx||ky){AIM.yaw-=kx*dt*1.5;AIM.pit=clamp(AIM.pit+ky*dt*1.0,-.22,1.15);AIM.idle=0}}
       const ix=c?clamp(IN.x-((K.ArrowRight?1:0)-(K.ArrowLeft?1:0)),-1,1):0,iy=c?clamp(IN.y-((K.ArrowUp?1:0)-(K.ArrowDown?1:0)),-1,1):0,fx=Math.sin(AIM.yaw),fz=Math.cos(AIM.yaw),sp=AIM.pull>.05?4.2:7.4;
       mv.x=mix(mv.x,(fx*iy-fz*ix)*sp,1-Math.exp(-dt*9));mv.z=mix(mv.z,(fz*iy+fx*ix)*sp,1-Math.exp(-dt*9));let x=R.pos.x+mv.x*dt-o.home[0],z=R.pos.z+mv.z*dt-o.home[1];const r=Math.hypot(x,z)||1,q=clamp(r,o.rMin,o.rMax)/r;x=x*q+o.home[0];z=z*q+o.home[1];if(G.cir)for(const c of G.cir){const dx=x-c[0],dz=z-c[1],l=Math.hypot(dx,dz),q=c[2]+.55;if(l<q&&l>.01){x=c[0]+dx/l*q;z=c[1]+dz/l*q}}R.pos.set(x,o.ground(x,z),z);const v=Math.hypot(mv.x,mv.z);R.gait=v>.4?Math.min(.8,v/8):0;R.rate=9*(iy<-.3?-1:1);R.yaw=AIM.yaw;
-      // help: find who is nearest the sight, and lean toward them gently
-      const L_=o.foes();cam_();let b=null,ba=9,ur=null;for(const f of L_){lead(f,115);const a=Math.acos(clamp(_t1.copy(_l).sub(cp).normalize().dot(AIM.D),-1,1));f.ang=a;if(a<ba){ba=a;b=f}if(!ur||f.urg()>ur.urg())ur=f}
-      const turn=(f,k,cap)=>{lead(f,115);_t1.copy(_l).sub(cp);const y=Math.atan2(_t1.x,_t1.z),p=Math.asin(clamp(_t1.y/_t1.length(),-1,1));let dy=((y-AIM.yaw+Math.PI*3)%TAU)-Math.PI,dp=p-AIM.pit;const s=1-Math.exp(-dt*k),m=cap*dt;AIM.yaw+=clamp(dy*s,-m,m);AIM.pit=clamp(AIM.pit+clamp(dp*s,-m,m),-.22,1.15)};
-      if(c){if(AIM.snap){if(!L_.includes(AIM.snap.f)||(AIM.snap.t-=dt)<0)AIM.snap=null;else turn(AIM.snap.f,14,9)}
-        else if(b&&ba<.20)turn(b,AIM.idle<.12?1.6:5,AIM.idle<.12?.5:.85);else if(ur&&AIM.idle>.8)turn(ur,2.6,.95);
-        if(G.tapAt){const[tx,ty]=G.tapAt;let f=null,fd=130;for(const e of L_){e.at(0,_t1).project(cam);if(_t1.z>1)continue;const d=Math.hypot((_t1.x*.5+.5)*innerWidth-tx,(.5-_t1.y*.5)*innerHeight-ty);if(d<fd){fd=d;f=e}}if(f){AIM.snap={f,t:.7};DRAW.q=1}}}
-      G.tapAt=null;AIM.best=b;b&&b.at(0,_t1);const dist=b?_t1.distanceTo(cp):1;AIM.ok=b&&ba<.045+b.r*1.1/dist;
+      // who is nearest the sight (for the ring's colour) and who is most urgent (for the marker). Neither moves the aim
+      const L_=o.foes();cam_();let b=null,ba=9,ur=null;for(const f of L_){lead(f,150);const a=Math.acos(clamp(_t1.copy(_l).sub(cp).normalize().dot(AIM.D),-1,1));f.ang=a;if(a<ba){ba=a;b=f}if(!ur||f.urg()>ur.urg())ur=f}
+      const hp=DF(2,1,0),tf=hp&&b&&ba<(hp>1?.26:AIM.idle<.25?.10:0)?b:hp>1&&AIM.idle>1.1?ur:null;if(c&&tf){const nr=tf===b;lead(tf,150);_t1.copy(_l).sub(cp);const y=Math.atan2(_t1.x,_t1.z),p=Math.asin(clamp(_t1.y/_t1.length(),-1,1)),dy=((y-AIM.yaw+Math.PI*3)%TAU)-Math.PI,s=1-Math.exp(-dt*(hp>1?5:3)),m=(hp>1?(nr?.85:.95):.30)*dt;AIM.yaw+=clamp(dy*s,-m,m);AIM.pit=clamp(AIM.pit+clamp((p-AIM.pit)*s,-m,m),-.22,1.15)}
+      G.tapAt=null;AIM.best=b;b&&b.at(0,_t1);const dist=b?_t1.distanceTo(cp):1;AIM.ok=b&&ba<Math.atan2(b.r*wide(),dist);
       if(c){const f=DRAW.tick(dt,.6,.6);if(f)shoot(f);AIM.pull=DRAW.p}else{DRAW.reset();AIM.pull=0}
-      ringUI(AIM.pull,AIM.pull>.9);el.classList.toggle('lock',!!AIM.ok);el.classList.toggle('hot',hot>0);el.style.opacity=c?1:'';G.fov=mix(56,48,AIM.pull);mark(c&&ur&&ur!==b?ur.at(0,_mk).setY(_mk.y+1.6):null);
+      ringUI(AIM.pull,AIM.pull>.9);el.classList.toggle('lock',!!AIM.ok);el.classList.toggle('hot',hot>0);el.style.opacity=c?1:'';G.fov=mix(56,48,AIM.pull);mark(c&&ur&&ur.ang>.30?ur.at(0,_mk).setY(_mk.y+1.6):null);
       R.mixTo=['aim1',AIM.pull];R.ap=AIM.pit*.9;aimDir(_dr,AIM.yaw,AIM.pit);pBow(R,_dr,AIM.pull,AIM.pull>.05)},
     stop(){AIM.on=0;DRAW.reset();AIM.R=null;R.hold=0;R.ap=0;R.gait=0;R.mixTo=null;AIM.pull=0;BOW.g.visible=false;el.classList.remove('mid','lock','hot');el.style.opacity='';UI.show('#aim',0);G.btns=null;mark(null)}}}
 let BOW2=null;
