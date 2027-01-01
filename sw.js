@@ -1,5 +1,5 @@
 // Grand TGC Arena: play offline. The page always comes from the network first, so updates arrive at once.
-const V='tgc-c12718022b';
+const V='tgc-bafab35d9e';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(['/','/js/three.min.js','/js/GLTFLoader.js','/js/SkeletonUtils.js','/icon-192.png','/manifest.webmanifest'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('tgc-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/ramayana'))return;
